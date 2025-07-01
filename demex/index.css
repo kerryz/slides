@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "questa", "serif"; 
+  --font-sans: "questa-sans", "sans-serif"; 
+  --font-display: "questa-grande", "sans-serif"; 
+  --color-darkblue: #0D1B2A;
+  --color-red: #DE495A;
+  --color-lightblue: #56B3E4;
+  --color-teal: #0D5F65;
+}
