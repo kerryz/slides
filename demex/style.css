@@ -32,7 +32,6 @@
     min-height: 8%;
     max-height: 15%;
     box-sizing: border-box;
-    flex-shrink: 0;
 }
 .header h1 {
     font-family: "questa-grande", sans-serif;
@@ -42,21 +41,22 @@
     line-height: 1.2;
 }
 
-.content-area {
+.content-area-column {
     padding: 1.6% 4.7% 2.5% 4.7%;
     flex: 1;
-    overflow-y: auto;
+    overflow: hidden;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
 }
-.content-area-flex {
+.content-area-row {
     padding: 1.6% 4.7% 2.5% 4.7%;
     flex: 1;
-    display: flex;
-    gap: 3%;
-    overflow-y: auto;
+    overflow: hidden;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    gap: 3%;
 }
 
 .features-section {
