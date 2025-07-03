@@ -44,6 +44,15 @@ p {
     overflow-wrap: break-word;
     hyphens: auto;
 }
+ul {
+    list-style: disc;
+    list-style-position: inside;
+}
+ul>li {
+    padding: 0.9% 0;  /* y, x */
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+    line-height: 1.5;
+}
 
 /* 
     Slide container
@@ -117,6 +126,7 @@ p {
     margin-bottom: 1.5%;
     margin-right: 1.5%; 
 }
+
 .group-row {
     display: flex;
     flex-direction: row;
@@ -148,14 +158,13 @@ p {
     border-left: 3px solid var(--color-darkblue);
     min-height: 0;
     color: var(--color-darkblue);
+    padding: min(2.5%, 20px);
 }
 .text-box {
     display: flex;
-    flex: 1;
     flex-direction: column;
     border-radius: 7px;
     min-width: 0;
-    padding: min(2.5%, 20px);
 }
 .text-box-highlight {
     display: flex;
@@ -173,86 +182,11 @@ p {
     overflow-wrap: break-word;
 }
 
-
 .icon {
     font-size: clamp(1.1rem, 1.7vw, 1.4rem);
-    color: var(--color-darkblue);
-    margin-inline: max(2.5%, 20px);
+    margin-inline-end: max(2.5%, 20px);
     margin-top: 0.2%;
     width: 3.5%;
     text-align: center;
     flex-shrink: 0;
-}
-
-
-
-
-
-
-
-/* 
-    Try to remove all classes below, and use the general classes above instead.
-*/
-.feature-group {
-    margin-bottom: 2%;
-    flex: 1;
-}
-.feature-group-title {
-    font-size: clamp(1.1rem, 1.7vw, 1.4rem);
-    font-weight: bold;
-    color: var(--color-darkblue);
-    margin-bottom: 1.2%;
-    display: flex;
-    align-items: center;
-}
-.feature-group-icon {
-    font-size: clamp(1.1rem, 1.7vw, 1.4rem);
-    color: var(--color-darkblue);
-    margin-right: 2.5%;
-    margin-top: 0.2%;
-    width: 3.5%;
-    text-align: center;
-    flex-shrink: 0;
-}
-.feature-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-.feature-list li {
-    padding: 0.9% 0;
-    padding-left: 2.3%;
-    position: relative;
-    font-size: clamp(0.8rem, 1.2vw, 1rem);
-    color: var(--color-darkblue);
-    line-height: 1.5;
-}
-.feature-list li:before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    color: var(--color-blue);
-    font-weight: bold;
-    font-size: clamp(0.9rem, 1.4vw, 1.1rem);
-}
-.feature-list li:last-child {
-    border-bottom: none;
-}
-
-
-.app-mockup {
-    width: 150px;
-    height: 350px;
-    border-radius: 7px;
-    box-shadow: 0 0.8% 2.3% rgba(0,0,0,0.2);
-    overflow: hidden;
-    border: 0.2% solid var(--color-darkblue);
-    flex-shrink: 0;
-}
-.mockup-label {
-    text-align: center;
-    margin-top: 1.2%;
-    font-size: clamp(0.7rem, 1.1vw, 0.9rem);
-    color: #64748B;
-    font-style: italic;
 }
