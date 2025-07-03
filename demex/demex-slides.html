@@ -1,279 +1,323 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inleverans: Plock-app med etikettutskrift</title>
-    
-    <link rel="stylesheet" href="tailwind.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://use.typekit.net/poa6lwb.css">
-    <!-- Icons from Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Inleverans: Plock-app med etikettutskrift</title>
+	
+	<link rel="stylesheet" href="tailwind.css">
+	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="https://use.typekit.net/poa6lwb.css">
+	<!-- Icons from Font Awesome -->
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-
-    <!---------------------------------------------------------------------------------->
-    <!-- Inleverans -->
-    <!---------------------------------------------------------------------------------->
-    <section class="slide-container">
-        
-        <!-- Header -->
-        <div class="header">
-            <h1>Inleverans: Plock-app med etikettutskrift och lagersaldouppdatering</h1>
-        </div>
-        
-        <!-- Content -->
-        <div class="content-container">
-
-            <!-- Features -->
-            <div class="content-text">
-
-                <div class="group-column flex-1">
-                  <div class="box-border-left">
-                    <i class="icon fas fa-qrcode"></i>
-                    <div class="text-box">
-                        <h3>Ordernummer → Artikellista</h2>
-                        <p>
-                            Visa artikellista direkt i mobil-app genom att skanna/skriva in inköpsordernummer
-                        </p>
-                    </div>
-                </div>
-                
-                <div class="box-border-left">
-                    <i class="icon fas fa-print"></i>
-                    <div class="text-box">
-                        <h3>Mobil etikettutskrift</h2>
-                        <p>
-                            Bärbar skrivare med QR-/streckkod för alla kolli/artiklar vid inleveransen
-                        </p>
-                    </div>
-                </div>
-                
-                <div class="box-border-left">
-                    <i class="icon fas fa-map-marker-alt"></i>
-                    <div class="text-box">
-                        <h3>Registrera lagerplats</h2>
-                        <p>
-                            Zon/hylla registreras direkt i appen – inget dubbelarbete i Monitor
-                        </p>
-                    </div>
-                </div>
-                
-                <div class="box-border-left">
-                    <i class="icon fas fa-sync-alt"></i>
-                    <div class="text-box">
-                        <h3>Automatisk uppdatering</h2>
-                        <p>
-                            Lagersaldo uppdateras i realtid automatiskt
-                        </p>
-                    </div>
-                </div>
-              </div>
-                
-                <div class="group-column">
-                  <div class="text-box-highlight">
-                      <h3>
-                          <i class="fas fa-check-circle" style="margin-right: 10px;"></i>
-                          Resultat
-                      </h2>
-                      <p>
-                          Alla kolli/artiklar får etikett vid inleveransen med fullständig spårbarhet
-                      </p>
-                  </div>
-                </div>
-
-            </div>
-            
-            <!-- Visual -->
-            <div class="content-visual">
-                <div class="group-column">
-                    <img src="https://private-us-east-1.manuscdn.com/sessionFile/1XRLC4kRM2yjR4FsqPbZ0V/sandbox/slides_resource_imeywl99tcgy6qfbenkfb-a5240049-e2b-prod-aws_1751310698240_na1fn_L2hvbWUvdWJ1bnR1L2RpZ2l0YWxfZWRnZV9wcmVzZW50YXRpb24vYXNzZXRzL2FwcF93aXJlZnJhbWU.jpg?x-oss-process=image/resize,w_1560,h_1560/format,webp&Expires=1767225600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvMVhSTEM0a1JNMnlqUjRGc3FQYlowVi9zYW5kYm94L3NsaWRlc19yZXNvdXJjZV9pbWV5d2w5OXRjZ3k2cWZiZW5rZmItYTUyNDAwNDktZTJiLXByb2QtYXdzXzE3NTEzMTA2OTgyNDBfbmExZm5fTDJodmJXVXZkV0oxYm5SMUwyUnBaMmwwWVd4ZlpXUm5aVjl3Y21WelpXNTBZWFJwYjI0dllYTnpaWFJ6TDJGd2NGOTNhWEpsWm5KaGJXVS5qcGc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xNTYwLGhfMTU2MC9mb3JtYXQsd2VicCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc2NzIyNTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=o7sCMEct-AuOU3evJpRekfJubIUlr9A18ilKTfpo0rf0tD1BA1Eav4mDU6xXtN7BJ~Y6fPrntJVwTiHrlscZ7kle~hEP8E0JjVwfmFsMkkKIFjJk1oiugNufEZA-QZo5tcdJvXKDWG3prwoqa3N5t0shZrce6P69acO9iRolCrCGO5ISEmpXHClWBR7yle619SjMCKwSUTqEVUIL2aSd6W6oUeYyOcT1yx78HDOn~s6PDmTNWvW2393HcU3o6o42WeVc5LHOj4glqUbCb3wUjFtjRrqAX-yO3AH~FPyR9dVfEXGqK7qbqjFvNMeXvyqhnk-CsDhGtGes-OYFupFD~Q__" alt="Plock-app wireframe" style="width: 150px; height: 350px; object-fit: cover;">
-                    <div class="text-box"><i>Plock-app för inleverans</i></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!---------------------------------------------------------------------------------->
-    <!-- Plockning -->
-    <!---------------------------------------------------------------------------------->
-    <section class="slide-container">
-        <div class="header">
-          <h1>Plockning: Plock-app för tillverknings- och kundordrar</h1>
-        </div>
-        
-        <div class="content-container">
-
-          <div class="content-text">
-
-            <div class="group-grid-2 flex-1">
-              <div class="box-border-left">
-                <i class="icon fas fa-mobile-alt"></i>
-                <div class="text-box">
-                  <h3>Digital plocklista</h2>
-                  <p>
-                    Skanna QR eller ordernummer, papperslistan blir överflödig
-                  </p>
-                </div>
-              </div>
-              
-              <div class="box-border-left">
-                <i class="icon fas fa-lock"></i>
-                <div class="text-box">
-                  <h3>Orderlåsning</h2>
-                  <p>
-                    Visar vem som plockar, undviker dubbelplock
-                  </p>
-                </div>
-              </div>
-              
-              <div class="box-border-left">
-                <i class="icon fas fa-barcode"></i>
-                <div class="text-box">
-                  <h3>Artikelskanning</h2>
-                  <p>
-                    Vid plock → direkt feedback "rätt/fel artikel/antal"
-                  </p>
-                </div>
-              </div>
-              
-              <div class="box-border-left">
-                <i class="icon fas fa-layer-group"></i>
-                <div class="text-box">
-                  <h3>Batch-plock</h2>
-                  <p>
-                    Flera ordrar samtidigt och konsolidering i slutet
-                  </p>
-                </div>
-              </div>
-              
-              <div class="box-border-left">
-                <i class="icon fas fa-stopwatch"></i>
-                <div class="text-box">
-                  <h3>Tidsmätning & KPI</h2>
-                  <p>
-                    Plocktid loggas automatiskt för uppföljning
-                  </p>
-                </div>
-              </div>
-              
-              <div class="box-border-left">
-                <i class="icon fas fa-camera"></i>
-                <div class="text-box">
-                  <h3>Foto/video-funktion</h2>
-                  <p>
-                    När order är packad; lagras centralt och är sökbart (ersätter WhatsApp-trådar)
-                  </p>
-                </div>
-              </div>
-            </div>
-            
-            <div class="group-grid-2">
-              <div class="text-box-highlight">
-                <h3>
-                  <i class="fas fa-chart-line" style="margin-right: 10px;"></i>
-                  Effektivitetsvinst
-                </h2>
-                <p>
-                  Eliminerar pappershantering och manuella fel. Automatisk KPI-mätning ger insikt i processeffektivitet.
-                </p>
-              </div>
-
-              <div class="text-box-highlight" style="background-color: var(--color-teal);">
-                <h3>
-                  <i class="fas fa-shield-alt" style="margin-right: 10px;"></i>
-                  Kvalitetssäkring
-                </h3>
-                <p>
-                  Direkt feedback vid skanning förhindrar fel. Centraliserad dokumentation ersätter informella kanaler.
-                </p>
-              </div>
-            </div>
-
-            <div class="group-column">
-              <div class="text-box-highlight" style="color: var(--color-gray); background: var(--color-lightblue-tint);">
-                <p>
-                  <i class="fab fa-apple" style="margin-right: 10px;"></i>iOS
-                  &nbsp; &amp; &nbsp;
-                  <i class="fab fa-android" style="margin-right: 10px;"></i>Android 
-                  - Utveckla stöd för båda plattformarna
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-    </section>
-
-    <!---------------------------------------------------------------------------------->
-    <!-- Utleveransplanering -->
-    <!---------------------------------------------------------------------------------->
-    <section class="slide-container">
-        <div class="header">
-            <h1>Utleveransplanering: Webbdashboard för kundordrar med status</h1>
-        </div>
-        
-        <div class="content-container">
-            <div class="content-text">
-
-            <div class="group-column flex-1">
-              <div class="group-column" style="margin-bottom: 3%;">
-                  <h2>
-                      <i class="fas fa-eye icon"></i>
-                      Komplett översikt
-                  </h2>
-                  <ul>
-                      <li>Se alla relevanta ordrar och artiklar samt deras status i en enda vy</li>
-                      <li>Slipp öppna varenda order och räkna manuellt</li>
-                      <li>Samla alla ordrar per kund sorterat på närmaste leveransdatum</li>
-                  </ul>
-              </div>
-              
-              <div class="group-column" style="margin-bottom: 3%;">
-                  <h2>
-                      <i class="fas fa-palette icon"></i>
-                      Smart färgkodning
-                  </h2>
-                  <ul>
-                      <li>Färgkodning (klar, varning, försenad) på alla artiklar i ordern</li>
-                      <li>Visar övriga ordrar för samma kund som kan samlastas</li>
-                  </ul>
-              </div>
-              
-              <div class="group-column" style="margin-bottom: 3%;">
-                  <h2>
-                      <i class="fas fa-bell icon"></i>
-                      Automatiska notifikationer
-                  </h2>
-                  <ul>
-                      <li>SMS/mail/Teams när en order blir redo eller försenad</li>
-                      <li>Utskrift med alla ordrar för samma kund som är redo att plockas</li>
-                  </ul>
-              </div>
-            </div>
-
-            <div class="group-column">
-                <div class="text-box-highlight">
-                    <h3>
-                        <i class="fas fa-chart-line"></i>
-                        Effektivitetsvinst
-                    </h3>
-                    <p>
-                        Kan ta bort kolumnen "Plockat" om Plock-appen ska användas för ännu större effektivitet
-                    </p>
-                </div>
-            </div>
-          </div>
-            
-            <!-- Visual -->
-            <div class="content-visual">
-                <div class="group-column">
-                    <img src="https://private-us-east-1.manuscdn.com/sessionFile/1XRLC4kRM2yjR4FsqPbZ0V/sandbox/slides_resource_imeywl99tcgy6qfbenkfb-a5240049-e2b-prod-aws_1751310740293_na1fn_L2hvbWUvdWJ1bnR1L2RpZ2l0YWxfZWRnZV9wcmVzZW50YXRpb24vYXNzZXRzL2Rhc2hib2FyZF93aXJlZnJhbWU.png?x-oss-process=image/resize,w_1560,h_1560/format,webp&Expires=1767225600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvMVhSTEM0a1JNMnlqUjRGc3FQYlowVi9zYW5kYm94L3NsaWRlc19yZXNvdXJjZV9pbWV5d2w5OXRjZ3k2cWZiZW5rZmItYTUyNDAwNDktZTJiLXByb2QtYXdzXzE3NTEzMTA3NDAyOTNfbmExZm5fTDJodmJXVXZkV0oxYm5SMUwyUnBaMmwwWVd4ZlpXUm5aVjl3Y21WelpXNTBZWFJwYjI0dllYTnpaWFJ6TDJSaGMyaGliMkZ5WkY5M2FYSmxabkpoYldVLnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE1NjAsaF8xNTYwL2Zvcm1hdCx3ZWJwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzY3MjI1NjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=vUpC8HYjSvlFmBMe6belrcoSPgtkXez7Pt40jaPEL5zAyBtGJ9hKsnJcCnKqT6YF9N7OsDOe~k8O2Sbs-AvhCsQ-oEp6kg16QUXl2DgCAFShqO5n~4d8S7RTTFhdW9T0wsPZH7NH79VrFAZAtlEwBg3NPJTtWJVbVhdV1EAEAGljled91Io7wInaUAOVQ6bbX5LM4iOkjeOUFj9pk1C0wXYRpJEwdtZ0aDswuCGoKIkRfpGrtqZ-sI8KWlCbTy0Kx40eyCSmNEIni2aL6ywtAGLyQAYX54p3Tagyr8uvfcvPA6GsXHITMyJVRjjKKmch~zDOhA2nymv8QyPbKrP6mw__" alt="Dashboard wireframe" style="width: 300px; height: 350px; object-fit: cover;">
-                    <div class="text-box"><i>Webbdashboard för kundordrar med status</i></div>
-            </div>
-        </div>
-    </section>
-    
+	<!----------------------------------------------------------------------------->
+	<!-- Title -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<div class="title-container">
+			<img src="../static/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+			<div class="group-column items-center" style="margin-bottom: 5%;">
+				<h1>Digitaliserad Produktion</h1>
+				<h1>Från Inleverans till Utleverans</h1>
+			</div>
+			<div class="group-column items-center">
+				<h2>Lösningförslag för Demex</h2>
+				<h2>av Digital Edge</h2>
+			</div>
+			<div class="group-column items-center">
+				<h3>2025-07</h3>
+			</div>
+		</div>
+	</section>
+	
+	<!----------------------------------------------------------------------------->
+	<!-- Chapter: Plock-appen -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<div class="chapter-container">
+			<img src="../static/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+			<h1>Plock-appen</h1>
+		</div>
+	</section>
+	
+	<!----------------------------------------------------------------------------->
+	<!-- Inleverans -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../static/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		
+		<!-- Header -->
+		<div class="header">
+			<h1>Inleverans: Plock-app med etikettutskrift och lagersaldouppdatering</h1>
+		</div>
+		
+		<!-- Content -->
+		<div class="content-container">
+			
+			<!-- Features -->
+			<div class="content-text">
+				
+				<div class="group-column flex-1">
+					<div class="box-border-left">
+						<i class="icon fas fa-qrcode"></i>
+						<div class="text-box">
+							<h3>Ordernummer → Artikellista</h3>
+							<p>
+								Visa artikellista direkt i mobil-app genom att skanna/skriva in inköpsordernummer
+							</p>
+						</div>
+					</div>
+					
+					<div class="box-border-left">
+						<i class="icon fas fa-print"></i>
+						<div class="text-box">
+							<h3>Mobil etikettutskrift</h3>
+							<p>
+								Bärbar skrivare med QR-/streckkod för alla kolli/artiklar vid inleveransen
+							</p>
+						</div>
+					</div>
+					
+					<div class="box-border-left">
+						<i class="icon fas fa-map-marker-alt"></i>
+						<div class="text-box">
+							<h3>Registrera lagerplats</h3>
+							<p>
+								Zon/hylla registreras direkt i appen – inget dubbelarbete i Monitor
+							</p>
+						</div>
+					</div>
+					
+					<div class="box-border-left">
+						<i class="icon fas fa-sync-alt"></i>
+						<div class="text-box">
+							<h3>Automatisk uppdatering</h3>
+							<p>
+								Lagersaldo uppdateras i realtid automatiskt
+							</p>
+						</div>
+					</div>
+				</div>
+				
+				<div class="group-column">
+					<div class="text-box-highlight">
+						<h3>
+							<i class="fas fa-check-circle" style="margin-right: 10px;"></i>
+							Resultat
+						</h3>
+						<p>
+							Alla kolli/artiklar får etikett vid inleveransen med fullständig spårbarhet
+						</p>
+					</div>
+				</div>
+				
+			</div>
+			
+			<!-- Visual -->
+			<div class="content-visual">
+				<div class="group-column">
+					<img src="https://private-us-east-1.manuscdn.com/sessionFile/1XRLC4kRM2yjR4FsqPbZ0V/sandbox/slides_resource_imeywl99tcgy6qfbenkfb-a5240049-e2b-prod-aws_1751310698240_na1fn_L2hvbWUvdWJ1bnR1L2RpZ2l0YWxfZWRnZV9wcmVzZW50YXRpb24vYXNzZXRzL2FwcF93aXJlZnJhbWU.jpg?x-oss-process=image/resize,w_1560,h_1560/format,webp&Expires=1767225600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvMVhSTEM0a1JNMnlqUjRGc3FQYlowVi9zYW5kYm94L3NsaWRlc19yZXNvdXJjZV9pbWV5d2w5OXRjZ3k2cWZiZW5rZmItYTUyNDAwNDktZTJiLXByb2QtYXdzXzE3NTEzMTA2OTgyNDBfbmExZm5fTDJodmJXVXZkV0oxYm5SMUwyUnBaMmwwWVd4ZlpXUm5aVjl3Y21WelpXNTBZWFJwYjI0dllYTnpaWFJ6TDJGd2NGOTNhWEpsWm5KaGJXVS5qcGc~eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsd18xNTYwLGhfMTU2MC9mb3JtYXQsd2VicCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc2NzIyNTYwMH19fV19&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=o7sCMEct-AuOU3evJpRekfJubIUlr9A18ilKTfpo0rf0tD1BA1Eav4mDU6xXtN7BJ~Y6fPrntJVwTiHrlscZ7kle~hEP8E0JjVwfmFsMkkKIFjJk1oiugNufEZA-QZo5tcdJvXKDWG3prwoqa3N5t0shZrce6P69acO9iRolCrCGO5ISEmpXHClWBR7yle619SjMCKwSUTqEVUIL2aSd6W6oUeYyOcT1yx78HDOn~s6PDmTNWvW2393HcU3o6o42WeVc5LHOj4glqUbCb3wUjFtjRrqAX-yO3AH~FPyR9dVfEXGqK7qbqjFvNMeXvyqhnk-CsDhGtGes-OYFupFD~Q__" alt="Plock-app wireframe" style="width: 150px; height: 350px; object-fit: cover;">
+					<div class="text-box"><i>Plock-app för inleverans</i></div>
+				</div>
+			</div>
+		</div>
+	</section>
+	
+	<!----------------------------------------------------------------------------->
+	<!-- Plockning -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../static/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Plockning: Plock-app för tillverknings- och kundordrar</h1>
+		</div>
+		
+		<div class="content-container">
+			
+			<div class="content-text">
+				
+				<div class="group-grid-2 flex-1">
+					<div class="box-border-left">
+						<i class="icon fas fa-mobile-alt"></i>
+						<div class="text-box">
+							<h3>Digital plocklista</h3>
+							<p>
+								Skanna QR eller ordernummer, papperslistan blir överflödig
+							</p>
+						</div>
+					</div>
+					
+					<div class="box-border-left">
+						<i class="icon fas fa-lock"></i>
+						<div class="text-box">
+							<h3>Orderlåsning</h3>
+							<p>
+								Visar vem som plockar, undviker dubbelplock
+							</p>
+						</div>
+					</div>
+					
+					<div class="box-border-left">
+						<i class="icon fas fa-barcode"></i>
+						<div class="text-box">
+							<h3>Artikelskanning</h3>
+							<p>
+								Vid plock → direkt feedback "rätt/fel artikel/antal"
+							</p>
+						</div>
+					</div>
+					
+					<div class="box-border-left">
+						<i class="icon fas fa-layer-group"></i>
+						<div class="text-box">
+							<h3>Batch-plock</h3>
+							<p>
+								Flera ordrar samtidigt och konsolidering i slutet
+							</p>
+						</div>
+					</div>
+					
+					<div class="box-border-left">
+						<i class="icon fas fa-stopwatch"></i>
+						<div class="text-box">
+							<h3>Tidsmätning & KPI</h3>
+							<p>
+								Plocktid loggas automatiskt för uppföljning
+							</p>
+						</div>
+					</div>
+					
+					<div class="box-border-left">
+						<i class="icon fas fa-camera"></i>
+						<div class="text-box">
+							<h3>Foto/video-funktion</h3>
+							<p>
+								När order är packad; lagras centralt och är sökbart (ersätter WhatsApp-trådar)
+							</p>
+						</div>
+					</div>
+				</div>
+				
+				<div class="group-grid-2">
+					<div class="text-box-highlight">
+						<h3>
+							<i class="fas fa-chart-line" style="margin-right: 10px;"></i>
+							Effektivitetsvinst
+						</h3>
+						<p>
+							Eliminerar pappershantering och manuella fel. Automatisk KPI-mätning ger insikt i processeffektivitet.
+						</p>
+					</div>
+					
+					<div class="text-box-highlight" style="background-color: var(--color-teal);">
+						<h3>
+							<i class="fas fa-shield-alt" style="margin-right: 10px;"></i>
+							Kvalitetssäkring
+						</h3>
+						<p>
+							Direkt feedback vid skanning förhindrar fel. Centraliserad dokumentation ersätter informella kanaler.
+						</p>
+					</div>
+				</div>
+				
+				<div class="group-column">
+					<div class="text-box-highlight" style="color: var(--color-gray); background: var(--color-lightblue-tint);">
+						<p>
+							<i class="fab fa-apple" style="margin-right: 10px;"></i>iOS
+							&nbsp; &amp; &nbsp;
+							<i class="fab fa-android" style="margin-right: 10px;"></i>Android 
+							- Utveckla stöd för båda plattformarna
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	
+	<!----------------------------------------------------------------------------->
+	<!-- Chapter: Utleveransplanering -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../static/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="chapter-container" style="background-color: var(--color-purple);">
+			<div class="group-column items-center">
+				<h1>Utleveransplanering</h1>
+				<h1>Webbdashboard för Kundordrar med Status</h1>
+			</div>
+		</div>
+	</section>
+	<!----------------------------------------------------------------------------->
+	<!-- Utleveransplanering -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../static/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Utleveransplanering: Webb-dashboard för kundordrar med status</h1>
+		</div>
+		
+		<div class="content-container">
+			<div class="content-text">
+				
+				<div class="group-column flex-1">
+					<div class="group-column" style="margin-bottom: 3%;">
+						<h2>
+							<i class="fas fa-eye icon"></i>
+							Komplett översikt
+						</h2>
+						<ul>
+							<li>Se alla relevanta ordrar och artiklar samt deras status i en enda vy</li>
+							<li>Slipp öppna varenda order och räkna manuellt</li>
+							<li>Samla alla ordrar per kund sorterat på närmaste leveransdatum</li>
+						</ul>
+					</div>
+					
+					<div class="group-column" style="margin-bottom: 3%;">
+						<h2>
+							<i class="fas fa-palette icon"></i>
+							Smart färgkodning
+						</h2>
+						<ul>
+							<li>Färgkodning (klar, varning, försenad) på alla artiklar i ordern</li>
+							<li>Visar övriga ordrar för samma kund som kan samlastas</li>
+						</ul>
+					</div>
+					
+					<div class="group-column" style="margin-bottom: 3%;">
+						<h2>
+							<i class="fas fa-bell icon"></i>
+							Automatiska notifikationer
+						</h2>
+						<ul>
+							<li>SMS/mail/Teams när en order blir redo eller försenad</li>
+							<li>Utskrift med alla ordrar för samma kund som är redo att plockas</li>
+						</ul>
+					</div>
+				</div>
+				
+				<div class="group-column">
+					<div class="text-box-highlight">
+						<h3>
+							<i class="fas fa-chart-line"></i>
+							Effektivitetsvinst
+						</h3>
+						<p>
+							Kan ta bort kolumnen "Plockat" om Plock-appen ska användas för ännu större effektivitet
+						</p>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Visual -->
+			<div class="content-visual">
+				<div class="group-column">
+					<img src="https://private-us-east-1.manuscdn.com/sessionFile/1XRLC4kRM2yjR4FsqPbZ0V/sandbox/slides_resource_imeywl99tcgy6qfbenkfb-a5240049-e2b-prod-aws_1751310740293_na1fn_L2hvbWUvdWJ1bnR1L2RpZ2l0YWxfZWRnZV9wcmVzZW50YXRpb24vYXNzZXRzL2Rhc2hib2FyZF93aXJlZnJhbWU.png?x-oss-process=image/resize,w_1560,h_1560/format,webp&Expires=1767225600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvMVhSTEM0a1JNMnlqUjRGc3FQYlowVi9zYW5kYm94L3NsaWRlc19yZXNvdXJjZV9pbWV5d2w5OXRjZ3k2cWZiZW5rZmItYTUyNDAwNDktZTJiLXByb2QtYXdzXzE3NTEzMTA3NDAyOTNfbmExZm5fTDJodmJXVXZkV0oxYm5SMUwyUnBaMmwwWVd4ZlpXUm5aVjl3Y21WelpXNTBZWFJwYjI0dllYTnpaWFJ6TDJSaGMyaGliMkZ5WkY5M2FYSmxabkpoYldVLnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE1NjAsaF8xNTYwL2Zvcm1hdCx3ZWJwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzY3MjI1NjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=vUpC8HYjSvlFmBMe6belrcoSPgtkXez7Pt40jaPEL5zAyBtGJ9hKsnJcCnKqT6YF9N7OsDOe~k8O2Sbs-AvhCsQ-oEp6kg16QUXl2DgCAFShqO5n~4d8S7RTTFhdW9T0wsPZH7NH79VrFAZAtlEwBg3NPJTtWJVbVhdV1EAEAGljled91Io7wInaUAOVQ6bbX5LM4iOkjeOUFj9pk1C0wXYRpJEwdtZ0aDswuCGoKIkRfpGrtqZ-sI8KWlCbTy0Kx40eyCSmNEIni2aL6ywtAGLyQAYX54p3Tagyr8uvfcvPA6GsXHITMyJVRjjKKmch~zDOhA2nymv8QyPbKrP6mw__" alt="Dashboard wireframe" style="width: 300px; height: 350px; object-fit: cover;">
+					<div class="text-box"><i>Webbdashboard för kundordrar med status</i></div>
+				</div>
+			</div>
+		</div>
+	</section>
+	
 </body>
 </html>
-
