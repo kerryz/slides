@@ -3,6 +3,7 @@
     --font-sans: "questa-sans", "sans-serif"; 
     --font-display: "questa-grande", "sans-serif"; 
     --color-darkblue: #22537C;
+    --color-darkblue-2: #0D1B2A;
     --color-blue: #377DBA;
     --color-red: #DE495A;
     --color-lightblue: #56B3E4;
@@ -21,6 +22,13 @@ body {
     color: var(--color-darkblue);
     background-color: var(--color-white);
 }
+
+/* Prevent image stretching */
+img {
+    object-fit: contain;
+    height: auto;
+}
+
 h1 {
     font-family: "questa-grande", sans-serif;
     font-size: clamp(1.5rem, 2.5vw, 2rem);
@@ -91,6 +99,8 @@ ul>li {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    background-color: var(--color-darkblue-2);
+    color: var(--color-white);
 }
 .title-container h1 {
     font-size: clamp(1.5rem, 2.5vw, 3rem);
@@ -103,13 +113,11 @@ ul>li {
     font-weight: bold;
     line-height: 1.2;
     margin: 0;
-    color: var(--color-black);
 }
 .title-container h3 {
     font-size: clamp(0.9rem, 1.4vw, 1.1rem);
     font-weight: bold;
     line-height: 1.2;
-    color: var(--color-black);
 }
 
 /*
@@ -229,12 +237,10 @@ ul>li {
     flex-direction: row;
     margin-bottom: 1.5%;
     margin-right: 1.5%;
-    gap: 1.5%;
     flex-wrap: wrap;
 }
-.group-grid-2 {
+.group-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
     gap: 1.5%;
     margin-bottom: 1.5%;
     margin-right: 1.5%; 
@@ -260,7 +266,6 @@ ul>li {
 .text-box {
     display: flex;
     flex-direction: column;
-    border-radius: 7px;
     min-width: 0;
 }
 .text-box-highlight {
@@ -273,6 +278,21 @@ ul>li {
     background-color: var(--color-lightblue);
     color: var(--color-white);
     text-align: center;
+    margin-bottom: 1.5%;
+    margin-right: 1.5%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+.box-center {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    border-radius: 7px;
+    min-width: 0;
+    padding: min(2.5%, 20px);
+    text-align: center;
+    align-items: center;
+    justify-content: center;
     margin-bottom: 1.5%;
     margin-right: 1.5%;
     word-wrap: break-word;

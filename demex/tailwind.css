@@ -6,9 +6,11 @@
     --font-serif: "questa", "serif";
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
-    --color-black: #000;
-    --color-white: #fff;
+    --color-black: #000000;
+    --color-white: #FFFFFF;
     --spacing: 0.25rem;
+    --text-5xl: 3rem;
+    --text-5xl--line-height: 1;
     --default-font-family: var(--font-sans);
     --default-font-feature-settings: var(--font-sans--font-feature-settings);
     --default-font-variation-settings: var(--font-sans--font-variation-settings);
@@ -16,10 +18,15 @@
     --default-mono-font-feature-settings: var(--font-mono--font-feature-settings);
     --default-mono-font-variation-settings: var(--font-mono--font-variation-settings);
     --font-display: "questa-grande", "sans-serif";
-    --color-darkblue: #0D1B2A;
+    --color-darkblue: #22537C;
+    --color-darkblue-2: #0D1B2A;
+    --color-blue: #377DBA;
     --color-red: #DE495A;
     --color-lightblue: #56B3E4;
+    --color-lightblue-tint: #f8fbff;
     --color-teal: #0D5F65;
+    --color-purple: #A593E0;
+    --color-gray: #64748B;
   }
 }
 @layer base {
@@ -167,11 +174,44 @@
   .absolute {
     position: absolute;
   }
-  .top-8 {
-    top: calc(var(--spacing) * 8);
+  .inset-0 {
+    inset: calc(var(--spacing) * 0);
   }
-  .right-8 {
-    right: calc(var(--spacing) * 8);
+  .top-\[40\%\] {
+    top: 40%;
+  }
+  .top-\[100\%\] {
+    top: 100%;
+  }
+  .top-\[110\%\] {
+    top: 110%;
+  }
+  .top-\[120\%\] {
+    top: 120%;
+  }
+  .top-\[130\%\] {
+    top: 130%;
+  }
+  .right-0 {
+    right: calc(var(--spacing) * 0);
+  }
+  .bottom-0 {
+    bottom: calc(var(--spacing) * 0);
+  }
+  .bottom-\[40\%\] {
+    bottom: 40%;
+  }
+  .left-\[50\%\] {
+    left: 50%;
+  }
+  .-z-10 {
+    z-index: calc(10 * -1);
+  }
+  .z-0 {
+    z-index: 0;
+  }
+  .z-10 {
+    z-index: 10;
   }
   .container {
     width: 100%;
@@ -191,17 +231,67 @@
       max-width: 96rem;
     }
   }
+  .mb-10 {
+    margin-bottom: calc(var(--spacing) * 10);
+  }
   .flex {
     display: flex;
   }
-  .w-24 {
-    width: calc(var(--spacing) * 24);
+  .h-auto {
+    height: auto;
+  }
+  .max-h-\[90\%\] {
+    max-height: 90%;
+  }
+  .max-h-\[100\%\] {
+    max-height: 100%;
+  }
+  .max-h-\[120\%\] {
+    max-height: 120%;
+  }
+  .max-h-\[150\%\] {
+    max-height: 150%;
+  }
+  .max-h-\[200\%\] {
+    max-height: 200%;
+  }
+  .w-50 {
+    width: calc(var(--spacing) * 50);
+  }
+  .w-\[140\%\] {
+    width: 140%;
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-none {
+    max-width: none;
   }
   .flex-1 {
     flex: 1;
   }
+  .flex-2 {
+    flex: 2;
+  }
   .flex-shrink {
     flex-shrink: 1;
+  }
+  .flex-grow {
+    flex-grow: 1;
+  }
+  .-translate-x-1\/2 {
+    --tw-translate-x: calc(calc(1/2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .-translate-y-1\/2 {
+    --tw-translate-y: calc(calc(1/2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .flex-col {
     flex-direction: column;
@@ -212,22 +302,58 @@
   .items-center {
     align-items: center;
   }
+  .justify-center {
+    justify-content: center;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
-  .bg-black {
-    background-color: var(--color-black);
+  .text-5xl {
+    font-size: var(--text-5xl);
+    line-height: var(--tw-leading, var(--text-5xl--line-height));
   }
-  .bg-teal {
-    background-color: var(--color-teal);
+  .opacity-50 {
+    opacity: 50%;
   }
-  .text-center {
-    text-align: center;
+  .lg\:top-\[50\%\] {
+    @media (width >= 64rem) {
+      top: 50%;
+    }
   }
-  .text-white {
-    color: var(--color-white);
+  .lg\:left-\[60\%\] {
+    @media (width >= 64rem) {
+      left: 60%;
+    }
   }
+  .lg\:w-230 {
+    @media (width >= 64rem) {
+      width: calc(var(--spacing) * 230);
+    }
+  }
+  .lg\:opacity-80 {
+    @media (width >= 64rem) {
+      opacity: 80%;
+    }
+  }
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
 }
 @property --tw-border-style {
   syntax: "*";
