@@ -1,0 +1,9 @@
+---
+description: presentation slides using html and css
+globs: *.html
+alwaysApply: false
+---
+- Try to only use the existing css classes defined in style.css
+- If none of the style.css classes fit and you need to add new styling, do so in the following priority order:
+    1. If the style.css class doesn't already define the property you want to use, then use Tailwind.css class
+    2. If the style.css class already defines the property, use in-line html style to override it

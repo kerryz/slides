@@ -307,3 +307,11 @@ ul>li {
     text-align: center;
     flex-shrink: 0;
 }
+
+/*
+    Screenshot styling
+*/
+.screenshot-shadow {
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
