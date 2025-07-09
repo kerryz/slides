@@ -70,7 +70,7 @@
 					<tr class="sticky top-0 bg-zinc-300 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 z-20">
 						<th class="w-20 border border-l-0 border-zinc-400 dark:border-zinc-500">
 							<div class="flex justify-between items-center p-2">
-								<p class="text-sm">Rad</p>
+								<p class="text-sm">Ta med</p>
 							</div>
 						</th>
 						<th class=" border border-zinc-400 dark:border-zinc-500">
@@ -377,9 +377,9 @@
 					</tr>
 					<tr
 						class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 dark:border-zinc-900 border border-b-8">
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2 cursor-pointer"
-							rowspan="1">
-							<p class="truncate font-bold">1</p>
+						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2"
+							rowspan="2">
+							<input type="checkbox" class="w-5 h-5 accent-zinc-600 dark:accent-zinc-400">
 						</td>
 						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
 							<p class="truncate">1001</p>
@@ -405,48 +405,221 @@
 								<p class="font-bold p-2">9</p>
 							</div>
 						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
+						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 pb-2">
 							<div class="flex flex-wrap space-x-2 w-full max-w-full">
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">B1001 Bom Standard</p>
+									<div
+										class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-green-500 text-green-900 border border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 2</p>
+										<p class="leading-none">Tillg. saldo: 6</p>
+										<p class="leading-none">Artikelnr: B1001</p>
+										<p class="leading-none">Benämning: Bom Standard</p>
+										<p class="leading-none">Lev.datum: 25-07-25</p>
+									</div>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">F1001 Fot</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">F2001 Fotocell</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">G1001 Grind Standard</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">L1001 Lås</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">P1001 Panel</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">S1001 Stolpe</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">S2001 Skruv</p>
 								</div>
 							</div>
 						</td>
 					</tr>
+					<tr class="bg-zinc-300 dark:bg-zinc-700 border-zinc-700 dark:border-zinc-900 border-b-8">
+						<td colspan="8" class="p-2 py-2">
+							<table class="max-w-full w-full table-fixed shadow">
+								<tr class="bg-zinc-400 text-zinc-800">
+									<th class="w-1/45 border border-zinc-500 px-3 py-2 truncate">Ta med</th>
+									<th class="w-1/22 border border-zinc-500 px-3 py-2 truncate">Ordernummer</th>
+									<th class="w-1/22 border border-zinc-500 px-3 py-2 truncate">Kund</th>
+									<th class="w-1/22 border border-zinc-500 px-3 py-2 truncate">Kundorderdatum</th>
+									<th class="w-1/22 border border-zinc-500 px-3 py-2 truncate">Tillv. start</th>
+									<th class="w-1/22 border border-zinc-500 px-3 py-2 truncate">Tillv. färdig</th>
+									<th class="w-1/22 border border-zinc-500 px-3 py-2 truncate">Fraktdatum</th>
+									<th class="w-1/22 border border-zinc-500 px-3 py-2 truncate">Kundorderstatus</th>
+									<th class="w-1/3 border border-zinc-500 px-3 py-2 truncate">Artikelstatus</th>
+								</tr>
+								<tr class="bg-white odd:bg-zinc-50">
+									<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2">
+										<input type="checkbox" class="w-5 h-5 accent-zinc-600 dark:accent-zinc-400">
+									</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">1057</td>
+									<td class="border border-zinc-400 text-center px-1 py-2 font-bold">Kund1</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">25-07-05</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">25-07-10</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">25-07-20</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">25-08-01</td>
+									<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
+										<div
+											class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1">
+											<p class="font-bold p-2">9</p>
+										</div>
+									</td>
+									<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 pb-2">
+										<div class="flex flex-wrap space-x-2 w-full max-w-full">
+											<div
+												class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">P2001 Pollare Rhino 140</p>
+												<div
+													class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-green-500 text-green-900 border border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
+													<p class="leading-none">Ant. att lev.: 2</p>
+													<p class="leading-none">Tillg. saldo: 6</p>
+													<p class="leading-none">Artikelnr: P2001</p>
+													<p class="leading-none">Benämning: Pollare Rhino 140</p>
+													<p class="leading-none">Lev.datum: 25-08-01</p>
+												</div>
+											</div>
+											<div
+												class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">P3001 Pump</p>
+											</div>
+											<div
+												class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">H1001 Lackerad Hylsa</p>
+											</div>
+											<div
+												class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">S1001 Präglad Stålplatta</p>
+											</div>
+											<div
+												class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">S2002 Skruv</p>
+											</div>
+										</div>
+									</td>
+								</tr>
+								<tr class="bg-white odd:bg-zinc-50">
+									<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2">
+										<input type="checkbox" class="w-5 h-5 accent-zinc-600 dark:accent-zinc-400">
+									</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">1058</td>
+									<td class="border border-zinc-400 text-center px-1 py-2 font-bold">Kund1</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">25-07-05</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">25-07-10</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">25-07-20</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">25-08-01</td>
+									<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
+										<div
+											class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1">
+											<p class="font-bold p-2">9</p>
+										</div>
+									</td>
+									<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 pb-2">
+										<div class="flex flex-wrap space-x-2 w-full max-w-full">
+											<div
+												class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">14551 Överliggarebeslag änd</p>
+												<div
+													class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-green-500 text-green-900 border border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
+													<p class="leading-none">Ant. att lev.: 2</p>
+													<p class="leading-none">Tillg. saldo: 6</p>
+													<p class="leading-none">Artikelnr: 14551</p>
+													<p class="leading-none">Benämning: Överliggarebeslag änd</p>
+													<p class="leading-none">Lev.datum: 25-08-01</p>
+												</div>
+											</div>
+											<div
+												class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">A5531 Lock </p>
+											</div>
+											<div
+												class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">A5532 Räckeshållare</p>
+											</div>
+											<div
+												class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">A5520 Stolpe Smidig</p>
+											</div>
+											<div
+												class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">A1427 Rör Ø44x1,5 L=7000 </p>
+											</div>
+										</div>
+									</td>
+								</tr>
+								<tr class="bg-white odd:bg-zinc-50">
+									<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2">
+										<input type="checkbox" class="w-5 h-5 accent-zinc-600 dark:accent-zinc-400">
+									</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">1059</td>
+									<td class="border border-zinc-400 text-center px-1 py-2 font-bold">Kund1</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">25-07-10</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">25-07-20</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">25-08-01</td>
+									<td class="border border-zinc-400 text-center px-1 py-2">25-08-10</td>
+									<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
+										<div
+											class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1">
+											<p class="font-bold p-2">2</p>
+										</div>
+									</td>
+									<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 pb-2">
+										<div class="flex flex-wrap space-x-2 w-full max-w-full">
+											<div
+												class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">S1002 Stolpe</p>
+												<span class="text-xs self-end text-zinc-300">(1/0)</span>
+												<div
+													class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-zinc-600 text-zinc-200 border border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
+													<p class="leading-none">Ant. att lev.: 1</p>
+													<p class="leading-none">Tillg. saldo: 0</p>
+													<p class="leading-none">Artikelnr: S1002</p>
+													<p class="leading-none">Benämning: Stolpe</p>
+													<p class="leading-none">Lev.datum: 25-08-01</p>
+												</div>
+											</div>
+											<div
+												class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">S1001 Strålkastare</p>
+												<span class="text-xs self-end text-zinc-300">(4/2)</span>
+											</div>
+											<div
+												class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">E1001 Elkabel</p>
+											</div>
+											<div
+												class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">K1001 Kontrollpanel</p>
+											</div>
+											<div
+												class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
+												<p class="font-bold p-2">S2003 Skruv</p>
+											</div>
+										</div>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
 					<tr
 						class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 dark:border-zinc-900 border border-b-8">
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2 cursor-pointer"
-							rowspan="1">
-							<p class="truncate font-bold">2</p>
+						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2">
+							<input type="checkbox" class="w-5 h-5 accent-zinc-600 dark:accent-zinc-400">
 						</td>
 						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
 							<p class="truncate">1002</p>
@@ -472,38 +645,38 @@
 								<p class="font-bold p-2">9</p>
 							</div>
 						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
+						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 pb-2">
 							<div class="flex flex-wrap space-x-2 w-full max-w-full">
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">B1002 Bom Industri</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">F1001 Fot</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">F2001 Fotocell</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">G1002 Grind Industri</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">L1001 Lås</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">P1001 Panel</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">S1001 Stolpe</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">S2001 Skruv</p>
 								</div>
 							</div>
@@ -511,9 +684,9 @@
 					</tr>
 					<tr
 						class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 dark:border-zinc-900 border border-b-8">
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2 cursor-pointer"
+						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2"
 							rowspan="1">
-							<p class="truncate font-bold">3</p>
+							<input type="checkbox" class="w-5 h-5 accent-zinc-600 dark:accent-zinc-400">
 						</td>
 						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
 							<p class="truncate">1003</p>
@@ -539,38 +712,38 @@
 								<p class="font-bold p-2">9</p>
 							</div>
 						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
+						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 pb-2">
 							<div class="flex flex-wrap space-x-2 w-full max-w-full">
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">B1003 Bom Steel</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">F1001 Fot</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">F2001 Fotocell</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">G1003 Grind Steel</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">L1001 Lås</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">P1001 Panel</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">S1001 Stolpe</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">S2001 Skruv</p>
 								</div>
 							</div>
@@ -578,9 +751,9 @@
 					</tr>
 					<tr
 						class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 dark:border-zinc-900 border border-b-8">
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2 cursor-pointer"
-							rowspan="2">
-							<p class="truncate font-bold">4</p>
+						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2"
+							rowspan="1">
+							<input type="checkbox" class="w-5 h-5 accent-zinc-600 dark:accent-zinc-400">
 						</td>
 						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
 							<p class="truncate">1004</p>
@@ -606,260 +779,58 @@
 								<p class="font-bold p-2">2</p>
 							</div>
 						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
+						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 pb-2">
 							<div class="flex flex-wrap space-x-2 w-full max-w-full">
 								<div
-									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">B1004 Bom Arena</p>
+									<span class="text-xs self-end text-zinc-300">(2/0)</span>
+									<div
+										class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-zinc-600 text-zinc-200 border border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 2</p>
+										<p class="leading-none">Tillg. saldo: 0</p>
+										<p class="leading-none">Artikelnr: B1004</p>
+										<p class="leading-none">Benämning: Bom Arena</p>
+										<p class="leading-none">Lev.datum: 25-07-25</p>
+									</div>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">F1001 Fot</p>
+									<span class="text-xs self-end text-zinc-300">(30/25)</span>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">F2001 Fotocell</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">G1004 Grind Arena</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">L1001 Lås</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">P1001 Panel</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">S1001 Stolpe</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">S2001 Skruv</p>
 								</div>
 							</div>
 						</td>
 					</tr>
-					<tr class="bg-zinc-300 dark:bg-zinc-700 border-zinc-700 dark:border-zinc-900 border-b-8">
-						<td colspan="4" class="p-2 py-2">
-							<table class="max-w-full w-full table-fixed shadow">
-								<tr class="bg-zinc-400 text-zinc-800">
-									<th class="w-1/8 border border-zinc-500 px-3 py-2 truncate">Artikel</th>
-									<th class="w-1/12 border border-zinc-500 px-3 py-2 truncate">Ant. att lev.</th>
-									<th class="w-1/12 border border-zinc-500 px-3 py-2 truncate">Tillg. saldo</th>
-									<th class="w-1/8 border border-zinc-500 px-3 py-2 truncate">Kommentar</th>
-								</tr>
-								<tr class="bg-white odd:bg-zinc-50">
-									<td class="border border-zinc-400 text-center px-1 py-2">
-										<div
-											class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-center items-center space-x-2">
-											<p class="font-bold p-2">B1004 Bom Arena</p>
-										</div>
-									</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">2</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">0</td>
-									<td class="border border-zinc-400">
-										<div class="flex justify-between items-center px-2 py-2 w-full h-full">
-											<div class="flex-1">
-												<p class="text-zinc-300">—</p>
-											</div>
-											<div class="flex-shrink-0 flex space-x-1"><button
-													class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-3 py-1"><svg
-														xmlns="http://www.w3.org/2000/svg"
-														class="w-4 fill-current cursor-pointer text-zinc-800" viewBox="0 0 50 50">
-														<path
-															d="M 35.6875 2 C 35.460938 2.03125 35.25 2.144531 35.09375 2.3125 L 9.09375 28.28125 C 8.996094 28.390625 8.917969 28.515625 8.875 28.65625 L 2.0625 46.65625 C 1.929688 47.019531 2.019531 47.429688 2.296875 47.703125 C 2.570313 47.980469 2.980469 48.070313 3.34375 47.9375 L 21.34375 41.125 C 21.484375 41.082031 21.609375 41.003906 21.71875 40.90625 L 23 39.625 C 23.238281 39.523438 23.429688 39.332031 23.53125 39.09375 L 47.6875 14.90625 C 47.984375 14.664063 48.121094 14.277344 48.035156 13.902344 C 47.949219 13.53125 47.65625 13.238281 47.285156 13.152344 C 46.910156 13.066406 46.523438 13.203125 46.28125 13.5 L 22.34375 37.40625 C 21.625 37.074219 20.527344 36.703125 19.125 36.75 C 19.289063 36.304688 19.535156 36.039063 19.625 35.5 C 19.84375 34.199219 19.726563 32.601563 18.5625 31.4375 C 17.394531 30.269531 15.785156 30.160156 14.46875 30.40625 C 14.003906 30.492188 13.777344 30.730469 13.375 30.875 C 13.390625 30.734375 13.433594 30.710938 13.4375 30.5625 C 13.460938 29.695313 13.257813 28.621094 12.59375 27.65625 L 36.5 3.71875 C 36.796875 3.433594 36.886719 2.992188 36.726563 2.613281 C 36.570313 2.234375 36.191406 1.992188 35.78125 2 C 35.75 2 35.71875 2 35.6875 2 Z M 11.09375 29.15625 C 11.34375 29.613281 11.449219 30.058594 11.4375 30.5 C 11.421875 31.179688 11.203125 31.765625 11.0625 32.15625 C 10.910156 32.578125 11.054688 33.046875 11.417969 33.308594 C 11.78125 33.570313 12.273438 33.558594 12.625 33.28125 C 12.910156 33.058594 13.863281 32.550781 14.8125 32.375 C 15.761719 32.199219 16.605469 32.292969 17.15625 32.84375 C 17.710938 33.398438 17.816406 34.246094 17.65625 35.1875 C 17.496094 36.128906 17.003906 37.082031 16.8125 37.34375 C 16.535156 37.695313 16.523438 38.1875 16.785156 38.550781 C 17.046875 38.914063 17.515625 39.058594 17.9375 38.90625 C 19.207031 38.519531 20.195313 38.65625 20.875 38.875 L 20.40625 39.34375 L 9.375 43.53125 L 6.5 40.625 L 10.65625 29.59375 Z">
-														</path>
-													</svg></button> </div>
-										</div>
-									</td>
-								</tr>
-								<tr class="bg-white odd:bg-zinc-50">
-									<td class="border border-zinc-400 text-center px-1 py-2">
-										<div
-											class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-center items-center space-x-2">
-											<p class="font-bold p-2">F1001 Fot</p>
-										</div>
-									</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">30</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">25</td>
-									<td class="border border-zinc-400">
-										<div class="flex justify-between items-center px-2 py-2 w-full h-full">
-											<div class="flex-1">
-												<p class="text-zinc-300">—</p>
-											</div>
-											<div class="flex-shrink-0 flex space-x-1"><button
-													class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-3 py-1"><svg
-														xmlns="http://www.w3.org/2000/svg"
-														class="w-4 fill-current cursor-pointer text-zinc-800" viewBox="0 0 50 50">
-														<path
-															d="M 35.6875 2 C 35.460938 2.03125 35.25 2.144531 35.09375 2.3125 L 9.09375 28.28125 C 8.996094 28.390625 8.917969 28.515625 8.875 28.65625 L 2.0625 46.65625 C 1.929688 47.019531 2.019531 47.429688 2.296875 47.703125 C 2.570313 47.980469 2.980469 48.070313 3.34375 47.9375 L 21.34375 41.125 C 21.484375 41.082031 21.609375 41.003906 21.71875 40.90625 L 23 39.625 C 23.238281 39.523438 23.429688 39.332031 23.53125 39.09375 L 47.6875 14.90625 C 47.984375 14.664063 48.121094 14.277344 48.035156 13.902344 C 47.949219 13.53125 47.65625 13.238281 47.285156 13.152344 C 46.910156 13.066406 46.523438 13.203125 46.28125 13.5 L 22.34375 37.40625 C 21.625 37.074219 20.527344 36.703125 19.125 36.75 C 19.289063 36.304688 19.535156 36.039063 19.625 35.5 C 19.84375 34.199219 19.726563 32.601563 18.5625 31.4375 C 17.394531 30.269531 15.785156 30.160156 14.46875 30.40625 C 14.003906 30.492188 13.777344 30.730469 13.375 30.875 C 13.390625 30.734375 13.433594 30.710938 13.4375 30.5625 C 13.460938 29.695313 13.257813 28.621094 12.59375 27.65625 L 36.5 3.71875 C 36.796875 3.433594 36.886719 2.992188 36.726563 2.613281 C 36.570313 2.234375 36.191406 1.992188 35.78125 2 C 35.75 2 35.71875 2 35.6875 2 Z M 11.09375 29.15625 C 11.34375 29.613281 11.449219 30.058594 11.4375 30.5 C 11.421875 31.179688 11.203125 31.765625 11.0625 32.15625 C 10.910156 32.578125 11.054688 33.046875 11.417969 33.308594 C 11.78125 33.570313 12.273438 33.558594 12.625 33.28125 C 12.910156 33.058594 13.863281 32.550781 14.8125 32.375 C 15.761719 32.199219 16.605469 32.292969 17.15625 32.84375 C 17.710938 33.398438 17.816406 34.246094 17.65625 35.1875 C 17.496094 36.128906 17.003906 37.082031 16.8125 37.34375 C 16.535156 37.695313 16.523438 38.1875 16.785156 38.550781 C 17.046875 38.914063 17.515625 39.058594 17.9375 38.90625 C 19.207031 38.519531 20.195313 38.65625 20.875 38.875 L 20.40625 39.34375 L 9.375 43.53125 L 6.5 40.625 L 10.65625 29.59375 Z">
-														</path>
-													</svg></button> </div>
-										</div>
-									</td>
-								</tr>
-								<tr class="bg-white odd:bg-zinc-50">
-									<td class="border border-zinc-400 text-center px-1 py-2">
-										<div
-											class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-center items-center space-x-2">
-											<p class="font-bold p-2">F2001 Fotocell</p>
-										</div>
-									</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">2</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">23</td>
-									<td class="border border-zinc-400">
-										<div class="flex justify-between items-center px-2 py-2 w-full h-full">
-											<div class="flex-1">
-												<p class="text-zinc-300">—</p>
-											</div>
-											<div class="flex-shrink-0 flex space-x-1"><button
-													class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-3 py-1"><svg
-														xmlns="http://www.w3.org/2000/svg"
-														class="w-4 fill-current cursor-pointer text-zinc-800" viewBox="0 0 50 50">
-														<path
-															d="M 35.6875 2 C 35.460938 2.03125 35.25 2.144531 35.09375 2.3125 L 9.09375 28.28125 C 8.996094 28.390625 8.917969 28.515625 8.875 28.65625 L 2.0625 46.65625 C 1.929688 47.019531 2.019531 47.429688 2.296875 47.703125 C 2.570313 47.980469 2.980469 48.070313 3.34375 47.9375 L 21.34375 41.125 C 21.484375 41.082031 21.609375 41.003906 21.71875 40.90625 L 23 39.625 C 23.238281 39.523438 23.429688 39.332031 23.53125 39.09375 L 47.6875 14.90625 C 47.984375 14.664063 48.121094 14.277344 48.035156 13.902344 C 47.949219 13.53125 47.65625 13.238281 47.285156 13.152344 C 46.910156 13.066406 46.523438 13.203125 46.28125 13.5 L 22.34375 37.40625 C 21.625 37.074219 20.527344 36.703125 19.125 36.75 C 19.289063 36.304688 19.535156 36.039063 19.625 35.5 C 19.84375 34.199219 19.726563 32.601563 18.5625 31.4375 C 17.394531 30.269531 15.785156 30.160156 14.46875 30.40625 C 14.003906 30.492188 13.777344 30.730469 13.375 30.875 C 13.390625 30.734375 13.433594 30.710938 13.4375 30.5625 C 13.460938 29.695313 13.257813 28.621094 12.59375 27.65625 L 36.5 3.71875 C 36.796875 3.433594 36.886719 2.992188 36.726563 2.613281 C 36.570313 2.234375 36.191406 1.992188 35.78125 2 C 35.75 2 35.71875 2 35.6875 2 Z M 11.09375 29.15625 C 11.34375 29.613281 11.449219 30.058594 11.4375 30.5 C 11.421875 31.179688 11.203125 31.765625 11.0625 32.15625 C 10.910156 32.578125 11.054688 33.046875 11.417969 33.308594 C 11.78125 33.570313 12.273438 33.558594 12.625 33.28125 C 12.910156 33.058594 13.863281 32.550781 14.8125 32.375 C 15.761719 32.199219 16.605469 32.292969 17.15625 32.84375 C 17.710938 33.398438 17.816406 34.246094 17.65625 35.1875 C 17.496094 36.128906 17.003906 37.082031 16.8125 37.34375 C 16.535156 37.695313 16.523438 38.1875 16.785156 38.550781 C 17.046875 38.914063 17.515625 39.058594 17.9375 38.90625 C 19.207031 38.519531 20.195313 38.65625 20.875 38.875 L 20.40625 39.34375 L 9.375 43.53125 L 6.5 40.625 L 10.65625 29.59375 Z">
-														</path>
-													</svg></button> </div>
-										</div>
-									</td>
-								</tr>
-								<tr class="bg-white odd:bg-zinc-50">
-									<td class="border border-zinc-400 text-center px-1 py-2">
-										<div
-											class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-center items-center space-x-2">
-											<p class="font-bold p-2">G1001 Grind Arena</p>
-										</div>
-									</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">2</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">6</td>
-									<td class="border border-zinc-400">
-										<div class="flex justify-between items-center px-2 py-2 w-full h-full">
-											<div class="flex-1">
-												<p class="text-zinc-300">—</p>
-											</div>
-											<div class="flex-shrink-0 flex space-x-1"><button
-													class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-3 py-1"><svg
-														xmlns="http://www.w3.org/2000/svg"
-														class="w-4 fill-current cursor-pointer text-zinc-800" viewBox="0 0 50 50">
-														<path
-															d="M 35.6875 2 C 35.460938 2.03125 35.25 2.144531 35.09375 2.3125 L 9.09375 28.28125 C 8.996094 28.390625 8.917969 28.515625 8.875 28.65625 L 2.0625 46.65625 C 1.929688 47.019531 2.019531 47.429688 2.296875 47.703125 C 2.570313 47.980469 2.980469 48.070313 3.34375 47.9375 L 21.34375 41.125 C 21.484375 41.082031 21.609375 41.003906 21.71875 40.90625 L 23 39.625 C 23.238281 39.523438 23.429688 39.332031 23.53125 39.09375 L 47.6875 14.90625 C 47.984375 14.664063 48.121094 14.277344 48.035156 13.902344 C 47.949219 13.53125 47.65625 13.238281 47.285156 13.152344 C 46.910156 13.066406 46.523438 13.203125 46.28125 13.5 L 22.34375 37.40625 C 21.625 37.074219 20.527344 36.703125 19.125 36.75 C 19.289063 36.304688 19.535156 36.039063 19.625 35.5 C 19.84375 34.199219 19.726563 32.601563 18.5625 31.4375 C 17.394531 30.269531 15.785156 30.160156 14.46875 30.40625 C 14.003906 30.492188 13.777344 30.730469 13.375 30.875 C 13.390625 30.734375 13.433594 30.710938 13.4375 30.5625 C 13.460938 29.695313 13.257813 28.621094 12.59375 27.65625 L 36.5 3.71875 C 36.796875 3.433594 36.886719 2.992188 36.726563 2.613281 C 36.570313 2.234375 36.191406 1.992188 35.78125 2 C 35.75 2 35.71875 2 35.6875 2 Z M 11.09375 29.15625 C 11.34375 29.613281 11.449219 30.058594 11.4375 30.5 C 11.421875 31.179688 11.203125 31.765625 11.0625 32.15625 C 10.910156 32.578125 11.054688 33.046875 11.417969 33.308594 C 11.78125 33.570313 12.273438 33.558594 12.625 33.28125 C 12.910156 33.058594 13.863281 32.550781 14.8125 32.375 C 15.761719 32.199219 16.605469 32.292969 17.15625 32.84375 C 17.710938 33.398438 17.816406 34.246094 17.65625 35.1875 C 17.496094 36.128906 17.003906 37.082031 16.8125 37.34375 C 16.535156 37.695313 16.523438 38.1875 16.785156 38.550781 C 17.046875 38.914063 17.515625 39.058594 17.9375 38.90625 C 19.207031 38.519531 20.195313 38.65625 20.875 38.875 L 20.40625 39.34375 L 9.375 43.53125 L 6.5 40.625 L 10.65625 29.59375 Z">
-														</path>
-													</svg></button> </div>
-										</div>
-									</td>
-								</tr>
-								<tr class="bg-white odd:bg-zinc-50">
-									<td class="border border-zinc-400 text-center px-1 py-2">
-										<div
-											class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-center items-center space-x-2">
-											<p class="font-bold p-2">L1001 Lås</p>
-										</div>
-									</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">2</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">13</td>
-									<td class="border border-zinc-400">
-										<div class="flex justify-between items-center px-2 py-2 w-full h-full">
-											<div class="flex-1">
-												<p class="text-zinc-300">—</p>
-											</div>
-											<div class="flex-shrink-0 flex space-x-1"><button
-													class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-3 py-1"><svg
-														xmlns="http://www.w3.org/2000/svg"
-														class="w-4 fill-current cursor-pointer text-zinc-800" viewBox="0 0 50 50">
-														<path
-															d="M 35.6875 2 C 35.460938 2.03125 35.25 2.144531 35.09375 2.3125 L 9.09375 28.28125 C 8.996094 28.390625 8.917969 28.515625 8.875 28.65625 L 2.0625 46.65625 C 1.929688 47.019531 2.019531 47.429688 2.296875 47.703125 C 2.570313 47.980469 2.980469 48.070313 3.34375 47.9375 L 21.34375 41.125 C 21.484375 41.082031 21.609375 41.003906 21.71875 40.90625 L 23 39.625 C 23.238281 39.523438 23.429688 39.332031 23.53125 39.09375 L 47.6875 14.90625 C 47.984375 14.664063 48.121094 14.277344 48.035156 13.902344 C 47.949219 13.53125 47.65625 13.238281 47.285156 13.152344 C 46.910156 13.066406 46.523438 13.203125 46.28125 13.5 L 22.34375 37.40625 C 21.625 37.074219 20.527344 36.703125 19.125 36.75 C 19.289063 36.304688 19.535156 36.039063 19.625 35.5 C 19.84375 34.199219 19.726563 32.601563 18.5625 31.4375 C 17.394531 30.269531 15.785156 30.160156 14.46875 30.40625 C 14.003906 30.492188 13.777344 30.730469 13.375 30.875 C 13.390625 30.734375 13.433594 30.710938 13.4375 30.5625 C 13.460938 29.695313 13.257813 28.621094 12.59375 27.65625 L 36.5 3.71875 C 36.796875 3.433594 36.886719 2.992188 36.726563 2.613281 C 36.570313 2.234375 36.191406 1.992188 35.78125 2 C 35.75 2 35.71875 2 35.6875 2 Z M 11.09375 29.15625 C 11.34375 29.613281 11.449219 30.058594 11.4375 30.5 C 11.421875 31.179688 11.203125 31.765625 11.0625 32.15625 C 10.910156 32.578125 11.054688 33.046875 11.417969 33.308594 C 11.78125 33.570313 12.273438 33.558594 12.625 33.28125 C 12.910156 33.058594 13.863281 32.550781 14.8125 32.375 C 15.761719 32.199219 16.605469 32.292969 17.15625 32.84375 C 17.710938 33.398438 17.816406 34.246094 17.65625 35.1875 C 17.496094 36.128906 17.003906 37.082031 16.8125 37.34375 C 16.535156 37.695313 16.523438 38.1875 16.785156 38.550781 C 17.046875 38.914063 17.515625 39.058594 17.9375 38.90625 C 19.207031 38.519531 20.195313 38.65625 20.875 38.875 L 20.40625 39.34375 L 9.375 43.53125 L 6.5 40.625 L 10.65625 29.59375 Z">
-														</path>
-													</svg></button> </div>
-										</div>
-									</td>
-								</tr>
-								<tr class="bg-white odd:bg-zinc-50">
-									<td class="border border-zinc-400 text-center px-1 py-2">
-										<div
-											class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-center items-center space-x-2">
-											<p class="font-bold p-2">P1001 Panel</p>
-										</div>
-									</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">14</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">43</td>
-									<td class="border border-zinc-400">
-										<div class="flex justify-between items-center px-2 py-2 w-full h-full">
-											<div class="flex-1">
-												<p class="text-zinc-300">—</p>
-											</div>
-											<div class="flex-shrink-0 flex space-x-1"><button
-													class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-3 py-1"><svg
-														xmlns="http://www.w3.org/2000/svg"
-														class="w-4 fill-current cursor-pointer text-zinc-800" viewBox="0 0 50 50">
-														<path
-															d="M 35.6875 2 C 35.460938 2.03125 35.25 2.144531 35.09375 2.3125 L 9.09375 28.28125 C 8.996094 28.390625 8.917969 28.515625 8.875 28.65625 L 2.0625 46.65625 C 1.929688 47.019531 2.019531 47.429688 2.296875 47.703125 C 2.570313 47.980469 2.980469 48.070313 3.34375 47.9375 L 21.34375 41.125 C 21.484375 41.082031 21.609375 41.003906 21.71875 40.90625 L 23 39.625 C 23.238281 39.523438 23.429688 39.332031 23.53125 39.09375 L 47.6875 14.90625 C 47.984375 14.664063 48.121094 14.277344 48.035156 13.902344 C 47.949219 13.53125 47.65625 13.238281 47.285156 13.152344 C 46.910156 13.066406 46.523438 13.203125 46.28125 13.5 L 22.34375 37.40625 C 21.625 37.074219 20.527344 36.703125 19.125 36.75 C 19.289063 36.304688 19.535156 36.039063 19.625 35.5 C 19.84375 34.199219 19.726563 32.601563 18.5625 31.4375 C 17.394531 30.269531 15.785156 30.160156 14.46875 30.40625 C 14.003906 30.492188 13.777344 30.730469 13.375 30.875 C 13.390625 30.734375 13.433594 30.710938 13.4375 30.5625 C 13.460938 29.695313 13.257813 28.621094 12.59375 27.65625 L 36.5 3.71875 C 36.796875 3.433594 36.886719 2.992188 36.726563 2.613281 C 36.570313 2.234375 36.191406 1.992188 35.78125 2 C 35.75 2 35.71875 2 35.6875 2 Z M 11.09375 29.15625 C 11.34375 29.613281 11.449219 30.058594 11.4375 30.5 C 11.421875 31.179688 11.203125 31.765625 11.0625 32.15625 C 10.910156 32.578125 11.054688 33.046875 11.417969 33.308594 C 11.78125 33.570313 12.273438 33.558594 12.625 33.28125 C 12.910156 33.058594 13.863281 32.550781 14.8125 32.375 C 15.761719 32.199219 16.605469 32.292969 17.15625 32.84375 C 17.710938 33.398438 17.816406 34.246094 17.65625 35.1875 C 17.496094 36.128906 17.003906 37.082031 16.8125 37.34375 C 16.535156 37.695313 16.523438 38.1875 16.785156 38.550781 C 17.046875 38.914063 17.515625 39.058594 17.9375 38.90625 C 19.207031 38.519531 20.195313 38.65625 20.875 38.875 L 20.40625 39.34375 L 9.375 43.53125 L 6.5 40.625 L 10.65625 29.59375 Z">
-														</path>
-													</svg></button> </div>
-										</div>
-									</td>
-								</tr>
-								<tr class="bg-white odd:bg-zinc-50">
-									<td class="border border-zinc-400 text-center px-1 py-2">
-										<div
-											class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-center items-center space-x-2">
-											<p class="font-bold p-2">S1001 Stolpe</p>
-										</div>
-									</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">50</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">2402</td>
-									<td class="border border-zinc-400">
-										<div class="flex justify-between items-center px-2 py-2 w-full h-full">
-											<div class="flex-1">
-												<p class="text-zinc-300">—</p>
-											</div>
-											<div class="flex-shrink-0 flex space-x-1"><button
-													class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-3 py-1"><svg
-														xmlns="http://www.w3.org/2000/svg"
-														class="w-4 fill-current cursor-pointer text-zinc-800" viewBox="0 0 50 50">
-														<path
-															d="M 35.6875 2 C 35.460938 2.03125 35.25 2.144531 35.09375 2.3125 L 9.09375 28.28125 C 8.996094 28.390625 8.917969 28.515625 8.875 28.65625 L 2.0625 46.65625 C 1.929688 47.019531 2.019531 47.429688 2.296875 47.703125 C 2.570313 47.980469 2.980469 48.070313 3.34375 47.9375 L 21.34375 41.125 C 21.484375 41.082031 21.609375 41.003906 21.71875 40.90625 L 23 39.625 C 23.238281 39.523438 23.429688 39.332031 23.53125 39.09375 L 47.6875 14.90625 C 47.984375 14.664063 48.121094 14.277344 48.035156 13.902344 C 47.949219 13.53125 47.65625 13.238281 47.285156 13.152344 C 46.910156 13.066406 46.523438 13.203125 46.28125 13.5 L 22.34375 37.40625 C 21.625 37.074219 20.527344 36.703125 19.125 36.75 C 19.289063 36.304688 19.535156 36.039063 19.625 35.5 C 19.84375 34.199219 19.726563 32.601563 18.5625 31.4375 C 17.394531 30.269531 15.785156 30.160156 14.46875 30.40625 C 14.003906 30.492188 13.777344 30.730469 13.375 30.875 C 13.390625 30.734375 13.433594 30.710938 13.4375 30.5625 C 13.460938 29.695313 13.257813 28.621094 12.59375 27.65625 L 36.5 3.71875 C 36.796875 3.433594 36.886719 2.992188 36.726563 2.613281 C 36.570313 2.234375 36.191406 1.992188 35.78125 2 C 35.75 2 35.71875 2 35.6875 2 Z M 11.09375 29.15625 C 11.34375 29.613281 11.449219 30.058594 11.4375 30.5 C 11.421875 31.179688 11.203125 31.765625 11.0625 32.15625 C 10.910156 32.578125 11.054688 33.046875 11.417969 33.308594 C 11.78125 33.570313 12.273438 33.558594 12.625 33.28125 C 12.910156 33.058594 13.863281 32.550781 14.8125 32.375 C 15.761719 32.199219 16.605469 32.292969 17.15625 32.84375 C 17.710938 33.398438 17.816406 34.246094 17.65625 35.1875 C 17.496094 36.128906 17.003906 37.082031 16.8125 37.34375 C 16.535156 37.695313 16.523438 38.1875 16.785156 38.550781 C 17.046875 38.914063 17.515625 39.058594 17.9375 38.90625 C 19.207031 38.519531 20.195313 38.65625 20.875 38.875 L 20.40625 39.34375 L 9.375 43.53125 L 6.5 40.625 L 10.65625 29.59375 Z">
-														</path>
-													</svg></button> </div>
-										</div>
-									</td>
-								</tr>
-								<tr class="bg-white odd:bg-zinc-50">
-									<td class="border border-zinc-400 text-center px-1 py-2">
-										<div
-											class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-center items-center space-x-2">
-											<p class="font-bold p-2">S2001 Skruv</p>
-										</div>
-									</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">200</td>
-									<td class="border border-zinc-400 text-center px-1 py-2">13234</td>
-									<td class="border border-zinc-400">
-										<div class="flex justify-between items-center px-2 py-2 w-full h-full">
-											<div class="flex-1">
-												<p class="text-zinc-300">—</p>
-											</div>
-											<div class="flex-shrink-0 flex space-x-1"><button
-													class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-3 py-1"><svg
-														xmlns="http://www.w3.org/2000/svg"
-														class="w-4 fill-current cursor-pointer text-zinc-800" viewBox="0 0 50 50">
-														<path
-															d="M 35.6875 2 C 35.460938 2.03125 35.25 2.144531 35.09375 2.3125 L 9.09375 28.28125 C 8.996094 28.390625 8.917969 28.515625 8.875 28.65625 L 2.0625 46.65625 C 1.929688 47.019531 2.019531 47.429688 2.296875 47.703125 C 2.570313 47.980469 2.980469 48.070313 3.34375 47.9375 L 21.34375 41.125 C 21.484375 41.082031 21.609375 41.003906 21.71875 40.90625 L 23 39.625 C 23.238281 39.523438 23.429688 39.332031 23.53125 39.09375 L 47.6875 14.90625 C 47.984375 14.664063 48.121094 14.277344 48.035156 13.902344 C 47.949219 13.53125 47.65625 13.238281 47.285156 13.152344 C 46.910156 13.066406 46.523438 13.203125 46.28125 13.5 L 22.34375 37.40625 C 21.625 37.074219 20.527344 36.703125 19.125 36.75 C 19.289063 36.304688 19.535156 36.039063 19.625 35.5 C 19.84375 34.199219 19.726563 32.601563 18.5625 31.4375 C 17.394531 30.269531 15.785156 30.160156 14.46875 30.40625 C 14.003906 30.492188 13.777344 30.730469 13.375 30.875 C 13.390625 30.734375 13.433594 30.710938 13.4375 30.5625 C 13.460938 29.695313 13.257813 28.621094 12.59375 27.65625 L 36.5 3.71875 C 36.796875 3.433594 36.886719 2.992188 36.726563 2.613281 C 36.570313 2.234375 36.191406 1.992188 35.78125 2 C 35.75 2 35.71875 2 35.6875 2 Z M 11.09375 29.15625 C 11.34375 29.613281 11.449219 30.058594 11.4375 30.5 C 11.421875 31.179688 11.203125 31.765625 11.0625 32.15625 C 10.910156 32.578125 11.054688 33.046875 11.417969 33.308594 C 11.78125 33.570313 12.273438 33.558594 12.625 33.28125 C 12.910156 33.058594 13.863281 32.550781 14.8125 32.375 C 15.761719 32.199219 16.605469 32.292969 17.15625 32.84375 C 17.710938 33.398438 17.816406 34.246094 17.65625 35.1875 C 17.496094 36.128906 17.003906 37.082031 16.8125 37.34375 C 16.535156 37.695313 16.523438 38.1875 16.785156 38.550781 C 17.046875 38.914063 17.515625 39.058594 17.9375 38.90625 C 19.207031 38.519531 20.195313 38.65625 20.875 38.875 L 20.40625 39.34375 L 9.375 43.53125 L 6.5 40.625 L 10.65625 29.59375 Z">
-														</path>
-													</svg></button> </div>
-										</div>
-									</td>
-								</tr>
-							</table>
-						</td>
-					</tr>
 					<tr
 						class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 dark:border-zinc-900 border border-b-8">
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2 cursor-pointer"
+						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2"
 							rowspan="1">
-							<p class="truncate font-bold">5</p>
+							<input type="checkbox" class="w-5 h-5 accent-zinc-600 dark:accent-zinc-400">
 						</td>
 						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
 							<p class="truncate">1005</p>
@@ -885,38 +856,42 @@
 								<p class="font-bold p-2">2</p>
 							</div>
 						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
+						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 pb-2">
 							<div class="flex flex-wrap space-x-2 w-full max-w-full">
 								<div
-									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">B1005 Bom Pro</p>
+									<span class="text-xs self-end text-zinc-300">(1/0)</span>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">F1001 Fot</p>
+									<span class="text-xs self-end text-zinc-300">(35/25)</span>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">F2001 Fotocell</p>
+									<span class="text-xs self-end text-zinc-300">(5/4)</span>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">G1005 Grind Pro</p>
+									<span class="text-xs self-end text-zinc-300">(4/2)</span>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">L1001 Lås</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">P1001 Panel</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">S1001 Stolpe</p>
 								</div>
 								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2">
+									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
 									<p class="font-bold p-2">S2001 Skruv</p>
 								</div>
 							</div>
