@@ -1,0 +1,43 @@
+<svg width="100%" viewBox="0 0 2500 3200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Flakplanering - 2D Vy -->
+  <!-- Truck bed area (2.48m wide) -->
+  <rect x="1" y="1" width="2478" height="3198" fill="#E0E0E0" stroke="#333" stroke-width="2" />
+  <text x="1240" y="80" font-family="sans-serif" font-size="80" text-anchor="middle" fill="#333">Flakplanering - Exempel</text>
+
+  <!-- Article A4017: Gate 2000x1000 -->
+  <g>
+    <rect x="40" y="150" width="1000" height="2000" fill="rgba(65, 105, 225, 0.8)" stroke="#333" stroke-width="4" rx="10" />
+    <text x="540" y="1150" font-family="sans-serif" font-size="70" text-anchor="middle" fill="white" font-weight="bold">
+      A4017
+      <tspan x="540" dy="90" font-size="60" font-weight="normal">EGT 2000x1000</tspan>
+      <tspan x="540" dy="80" font-size="50" font-style="italic">(Stapelbar)</tspan>
+    </text>
+  </g>
+
+  <!-- Article A4171: Gate 2000x1000 -->
+  <g>
+    <rect x="1080" y="150" width="1000" height="2000" fill="rgba(60, 179, 113, 0.8)" stroke="#333" stroke-width="4" rx="10" />
+    <text x="1580" y="1150" font-family="sans-serif" font-size="70" text-anchor="middle" fill="white" font-weight="bold">
+      A4171
+      <tspan x="1580" dy="90" font-size="60" font-weight="normal">Grind 2000x1000</tspan>
+      <tspan x="1580" dy="80" font-size="50" font-style="italic">(Stapelbar)</tspan>
+    </text>
+  </g>
+
+  <!-- Article A4280: Post L2900 -->
+  <g>
+    <rect x="2120" y="150" width="90" height="2900" fill="rgba(255, 99, 71, 0.8)" stroke="#333" stroke-width="4" rx="10" />
+    <text x="2165" y="1600" font-family="sans-serif" font-size="60" text-anchor="middle" fill="white" font-weight="bold" transform="rotate(90, 2165, 1600)">
+      A4280 - Grindstolpe L2900
+    </text>
+  </g>
+
+  <!-- Article A7083: Beam L1140 -->
+  <g>
+    <rect x="2250" y="150" width="50" height="1140" fill="rgba(255, 165, 0, 0.8)" stroke="#333" stroke-width="4" rx="10" />
+    <text x="2275" y="720" font-family="sans-serif" font-size="50" text-anchor="middle" fill="white" font-weight="bold" transform="rotate(90, 2275, 720)">
+      A7083 - Bom L1140
+    </text>
+  </g>
+
+</svg> 

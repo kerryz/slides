@@ -99,4 +99,28 @@ Ibland behövs en ren papperskopia på slutgiltig plocklista. Appen kan skapa en
 * Spara tid
     * Idag behöver man klicka in på varje order och gå igenom varje artikel, rad för rad, och beräkna om det finns tillräckligt med saldo. Lösningen automatiserar detta. 
 * Missa inte ordrar som är redo
-    * Idag upptäcks ofta inte att en order är klar för leverans förrän vid sitt fraktdatum, även om den var klar långt tidigare. Med denna lösning upptäcks ordrar som är redo för samlastning. 
+    * Idag upptäcks ofta inte att en order är klar för leverans förrän vid sitt fraktdatum, även om den var klar långt tidigare. Med denna lösning upptäcks ordrar som är redo för samlastning
+
+# Flakplanering för transport
+
+// box-border-left
+
+* Automatisk beräkning av flakmeter
+    * Systemet beräknar flakmeter, vikt och volym utifrån artiklarnas mått och definierade staplingsregler – helt utan manuella kalkyler.
+* Smart lastningsförslag (2D/3D)
+    * Få en 2D- eller 3D-visualisering som visar exakt hur du lastar för maximal fyllnadsgrad och stabilitet. Kan delas med åkeriet. 
+* Transportbokningsunderlag
+    * Se direkt om du behöver 1 eller 10 flak/lastbilar innan bokningen görs – undvik dyr överbokning eller onödiga extrakörningar.
+* Frigör experttiden
+    * Idag sitter kunskapen om artikelmått hos några få experter – med automatiska måtextraktioner kan senior personal istället fokusera på mer värdeskapande arbete.
+* Dimensionera artikeldatabas med AI
+    * Databasen kompletteras med längd, bredd, höjd och staplingsbarhet, som underlag för ovan beräkningar. Grovjobbet kan göras av en AI-tolkningsmotor.
+
+// text-box-highlight
+
+* Sänk transportkostnaderna
+    * Bättre fyllnadsgrad leder till färre överbokningar och färre onödiga extrakörningar
+
+# Flakplanering svg
+
+Generate an SVG to illustrate this flakplanering
