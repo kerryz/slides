@@ -203,7 +203,7 @@ ul > li > ul > li::before {
 .content-container {
     padding: 1.6% 4.7% 2.5% 4.7%;
     flex: 1;
-    overflow: scroll;
+    overflow: hidden;
     box-sizing: border-box;
     display: flex;
     flex-direction: row;
