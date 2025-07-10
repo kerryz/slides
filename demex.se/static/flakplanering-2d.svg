@@ -1,43 +1,59 @@
-<svg width="100%" viewBox="0 0 2500 3200" xmlns="http://www.w3.org/2000/svg">
-  <!-- Flakplanering - 2D Vy -->
-  <!-- Truck bed area (2.48m wide) -->
-  <rect x="1" y="1" width="2478" height="3198" fill="#E0E0E0" stroke="#333" stroke-width="2" />
-  <text x="1240" y="80" font-family="sans-serif" font-size="80" text-anchor="middle" fill="#333">Flakplanering - Exempel</text>
+<svg width="100%" viewBox="0 0 2600 4600" xmlns="http://www.w3.org/2000/svg">
+	<!-- Defs for markers -->
+	<defs>
+		<marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+			<path d="M 0 0 L 10 5 L 0 10 z" fill="#333"></path>
+		</marker>
+	</defs>
 
-  <!-- Article A4017: Gate 2000x1000 -->
-  <g>
-    <rect x="40" y="150" width="1000" height="2000" fill="rgba(65, 105, 225, 0.8)" stroke="#333" stroke-width="4" rx="10" />
-    <text x="540" y="1150" font-family="sans-serif" font-size="70" text-anchor="middle" fill="white" font-weight="bold">
-      A4017
-      <tspan x="540" dy="90" font-size="60" font-weight="normal">EGT 2000x1000</tspan>
-      <tspan x="540" dy="80" font-size="50" font-style="italic">(Stapelbar)</tspan>
-    </text>
-  </g>
+	<!-- Title -->
+	<text x="1300" y="80" font-family="sans-serif" font-size="80" text-anchor="middle" fill="#333">Flakplanering - Exempel</text>
 
-  <!-- Article A4171: Gate 2000x1000 -->
-  <g>
-    <rect x="1080" y="150" width="1000" height="2000" fill="rgba(60, 179, 113, 0.8)" stroke="#333" stroke-width="4" rx="10" />
-    <text x="1580" y="1150" font-family="sans-serif" font-size="70" text-anchor="middle" fill="white" font-weight="bold">
-      A4171
-      <tspan x="1580" dy="90" font-size="60" font-weight="normal">Grind 2000x1000</tspan>
-      <tspan x="1580" dy="80" font-size="50" font-style="italic">(Stapelbar)</tspan>
-    </text>
-  </g>
+	<!-- Truck bed area (2.4m wide) -->
+	<rect x="100" y="150" width="2400" height="4150" fill="#E0E0E0" stroke="#333" stroke-width="2"></rect>
 
-  <!-- Article A4280: Post L2900 -->
-  <g>
-    <rect x="2120" y="150" width="90" height="2900" fill="rgba(255, 99, 71, 0.8)" stroke="#333" stroke-width="4" rx="10" />
-    <text x="2165" y="1600" font-family="sans-serif" font-size="60" text-anchor="middle" fill="white" font-weight="bold" transform="rotate(90, 2165, 1600)">
-      A4280 - Grindstolpe L2900
-    </text>
-  </g>
+	<!-- Dimensions for truck bed -->
+	<!-- Width -->
+	<path d="M 100 4350 L 2500 4350" stroke="#333" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"></path>
+	<text x="1300" y="4400" font-family="sans-serif" font-size="60" text-anchor="middle" fill="#333">Bredd: 2.40 m</text>
 
-  <!-- Article A7083: Beam L1140 -->
-  <g>
-    <rect x="2250" y="150" width="50" height="1140" fill="rgba(255, 165, 0, 0.8)" stroke="#333" stroke-width="4" rx="10" />
-    <text x="2275" y="720" font-family="sans-serif" font-size="50" text-anchor="middle" fill="white" font-weight="bold" transform="rotate(90, 2275, 720)">
-      A7083 - Bom L1140
-    </text>
-  </g>
+	<!-- Length of used space -->
+	<path d="M 50 150 L 50 4300" stroke="#333" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"></path>
+	<text x="40" y="2225" font-family="sans-serif" font-size="60" text-anchor="middle" fill="#333" transform="rotate(-90, 40, 2225)">Använd Längd: 4.15 m</text>
 
-</svg> 
+	<!-- Area -->
+	<text x="1300" y="4470" font-family="sans-serif" font-size="60" text-anchor="middle" fill="#333" style="font-weight: bold;">Lastyta: 4.15 flakmeter</text>
+
+	<!-- Articles -->
+	<g>
+		<!-- 2x Article A4017: Gate 2000x1000 -->
+		<rect x="120" y="200" width="1000" height="2000" fill="rgba(65, 105, 225, 0.8)" stroke="#333" stroke-width="4" rx="10"></rect>
+		<text x="620" y="1200" font-family="sans-serif" font-size="70" text-anchor="middle" fill="white" font-weight="bold">A4017</text>
+		
+		<rect x="1120" y="200" width="1000" height="2000" fill="rgba(65, 105, 225, 0.8)" stroke="#333" stroke-width="4" rx="10"></rect>
+		<text x="1620" y="1200" font-family="sans-serif" font-size="70" text-anchor="middle" fill="white" font-weight="bold">A4017</text>
+		
+		<!-- 2x Article A4171: Gate 2000x1000 -->
+		<rect x="120" y="2220" width="1000" height="2000" fill="rgba(60, 179, 113, 0.8)" stroke="#333" stroke-width="4" rx="10"></rect>
+		<text x="620" y="3220" font-family="sans-serif" font-size="70" text-anchor="middle" fill="white" font-weight="bold">A4171</text>
+		
+		<rect x="1120" y="2220" width="1000" height="2000" fill="rgba(60, 179, 113, 0.8)" stroke="#333" stroke-width="4" rx="10"></rect>
+		<text x="1620" y="3220" font-family="sans-serif" font-size="70" text-anchor="middle" fill="white" font-weight="bold">A4171</text>
+
+		<!-- 4x Article A4280: Post L2900 -->
+		<rect x="2140" y="200" width="90" height="2900" fill="rgba(255, 99, 71, 0.8)" stroke="#333" stroke-width="4" rx="10"></rect>
+		<rect x="2230" y="200" width="90" height="2900" fill="rgba(255, 99, 71, 0.8)" stroke="#333" stroke-width="4" rx="10"></rect>
+		<rect x="2320" y="200" width="90" height="2900" fill="rgba(255, 99, 71, 0.8)" stroke="#333" stroke-width="4" rx="10"></rect>
+		<rect x="2410" y="200" width="90" height="2900" fill="rgba(255, 99, 71, 0.8)" stroke="#333" stroke-width="4" rx="10"></rect>
+		<text x="2320" y="1650" font-family="sans-serif" font-size="60" text-anchor="middle" fill="white" font-weight="bold" transform="rotate(90, 2320, 1650)">
+			A4280 (x4)
+		</text>
+
+		<!-- 2x Article A7083: Beam L1140 -->
+		<rect x="2140" y="3120" width="50" height="1140" fill="rgba(255, 165, 0, 0.8)" stroke="#333" stroke-width="4" rx="10"></rect>
+		<rect x="2200" y="3120" width="50" height="1140" fill="rgba(255, 165, 0, 0.8)" stroke="#333" stroke-width="4" rx="10"></rect>
+		<text x="2195" y="3690" font-family="sans-serif" font-size="50" text-anchor="middle" fill="white" font-weight="bold" transform="rotate(90, 2195, 3690)">
+			A7083 (x2)
+		</text>
+	</g>
+</svg>

@@ -123,4 +123,32 @@ Ibland behövs en ren papperskopia på slutgiltig plocklista. Appen kan skapa en
 
 # Flakplanering svg
 
-Generate an SVG to illustrate this flakplanering
+We have a system that
+
+* Flakplanering, hur packas mest optimalt
+* Automatisk beräkning av flakmeter
+    * Systemet beräknar flakmeter, vikt och volym utifrån artiklarnas mått och definierade staplingsregler – helt utan manuella kalkyler.
+* Smart lastningsförslag (2D/3D)
+    * Få en 2D- eller 3D-visualisering som visar exakt hur du lastar för maximal fyllnadsgrad och stabilitet. Kan delas med åkeriet. 
+* Varje artikel: hur mycket plats => hur mycket plats behöver man beställa
+    * Den artikeln är staplingsbar etc
+    * Vikten finns ju, men inga dimensioner
+        * Nedan första rad: EGT 2000x1000: 2x1 m
+        * A= anslag, 90=90x90mm stolpe, 2900
+    * Vill också veta om det är staplingsbar
+    * Vissa måste alltid vara stående
+* har lagt många timmar på Excel-snurran för detta, gick inte hela vägen, väldigt komplicerad
+* Lättare att göra från leverantörer
+    * Gjorde en lastbil i Excel, kan fylla i 2D längst på golvet, sen skickar de screenshot till leverantören på hur de ska staplas och lasta
+
+Your task is to generate an example of this 2D-visualization of the following order, containing articles:
+
+* 2 st. A4017: EGT 2000x1000 c-lås 90 bom 90° SV (EGT = Enkel Grind med Taggtråd)
+* 2 st. A4171: Grind 2000x1000 c-lås H 90° Svart (Bara grindblad utan detaljer)
+* 4 st. A4280: Grindstolpe A 90° L2900 c-lås
+* 2 st. A7083: Bom 50x30 L=1140 Svart
+
+Details and images of these articles can be found in the attached pdf, downloaded from https://www.demex.se/wp-content/uploads/2024/11/Gånggrind-SV-24.pdf
+
+Generate an SVG for the 2D flakplanering. 
+Show the width and height of the flak (rectangle) and its area (flakmeter)
