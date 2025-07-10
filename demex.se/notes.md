@@ -76,3 +76,27 @@ Ibland behövs en ren papperskopia på slutgiltig plocklista. Appen kan skapa en
     },
 ]
 ```
+
+# Utleverensplanering: Webbdashboard med Kundorderstatus
+
+// box-border-left
+
+* Komplett översikt
+    * Se alla relevanta ordrar och alla artiklar samt deras status i en enda vy
+* Automatisk status-beräkning
+    * Slipp öppna varenda order och räkna tillgängligheten av alla artiklar manuellt
+* Samlasta kundordrar
+    * Se övriga ordrar från samma kund som är redo att plockas och kan samlastas
+* Färgkodning
+    * Färgkodning på alla artiklar i ordern baserat på tillgängligt saldo
+* Automatiska notifikationer
+    * Kan notifikatiera (sms/mail/Teams) exempelvis när en order blir redo eller har blivit försenad
+* Generera plocklistor
+    * Slå ihop flera ordrar på samma plocklista. Kan skrivas ut på papper, eller skickas till Plock-appen
+
+// text-box-highlight
+
+* Spara tid
+    * Idag behöver man klicka in på varje order och gå igenom varje artikel, rad för rad, och beräkna om det finns tillräckligt med saldo. Lösningen automatiserar detta. 
+* Missa inte ordrar som är redo
+    * Idag upptäcks ofta inte att en order är klar för leverans förrän vid sitt fraktdatum, även om den var klar långt tidigare. Med denna lösning upptäcks ordrar som är redo för samlastning. 

@@ -118,7 +118,7 @@
 						<div class="group-column flex-1 items-center">
 							<i class="fas fa-desktop text-5xl mb-10"></i>
 							<h3 style="margin-bottom: 2rem;">
-								2. Kundorderstatus webb-dashboard
+								2. Utleveransplanering webb-dashboard
 							</h3>
 							<p>Täcker:</p>
 							<p style="font-style: italic; color: var(--color-gray);">
@@ -377,7 +377,7 @@
 	<section class="slide-container">
 		<img src="../static/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
 		<div class="header">
-			<h1 style="font-size: 2vw;">Eftermarknad: sökbar dokumentation för alla plockade ordrar i en webb-dashboard</h1>
+			<h1>Eftermarknad: sökbar dokumentation för alla plockade ordrar i en webb-dashboard</h1>
 		</div>
 		
 		<div class="content-container" style="flex-direction: column; position: relative; overflow: hidden;">
@@ -391,93 +391,191 @@
 			</div>
 			
 			<div style="position: absolute; bottom: -5%; left: 50%; transform: translateX(-50%); width: 85%;">
-				<img src="static/cibesupervision.png" alt="Plock Webbdashboard" class="screenshot-shadow w-full h-auto">
+				<img src="static/cibesupervision.png" alt="Plock Webbdashboard" class="screenshot-shadow w-full h-auto rounded-l">
 			</div>
 		</div>
 	</section>
 
 	<!----------------------------------------------------------------------------->
-	<!-- Chapter: Utleverans -->
+	<!-- Chapter: Utleveransplanering -->
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
 		<img src="../static/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-		<div class="chapter-container" style="background-color: var(--color-purple);">
-			<div class="group-column items-center">
-				<h1>Utleverans</h1>
-				<h1>Kundorderstatus Webbdashboard</h1>
+		<div class="chapter-container p-0" style="background-color: var(--color-purple);">
+			<div class="group-column items-center justify-center h-full w-full">
+				<h1>Utleveransplanering</h1>
+				<h1>Webb-Dashboard med Kundorderstatus</h1>
+				<div class="absolute bottom-[-10%] left-[50%] w-[2200px] h-[60%] shadow-3xl" style="transform: translate(-50%, 0);">
+					<iframe 
+						src="delflow/Delflow.html" 
+						class="w-full h-full border-none screenshot-shadow origin-top-left rounded-xl"
+						style="transform: scale(0.5); transform-origin: center;"
+						title="Delflow Dashboard">
+					</iframe>
+				</div>
 			</div>
 		</div>
 	</section>
 	<!----------------------------------------------------------------------------->
-	<!-- Utleverans -->
+	<!-- Utleveransplanering -->
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
 		<img src="../static/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
 		<div class="header">
-			<h1>Utleverans: Kundorderstatus Webbdashboard</h1>
+			<h1>Utleveransplanering: webbdashboard med kundorderstatus</h1>
 		</div>
 		
 		<div class="content-container">
-			<div class="content-text">
-				
-				<div class="group-column flex-1">
-					<div class="group-column" style="margin-bottom: 3%;">
-						<h2>
-							<i class="fas fa-eye icon"></i>
-							Komplett översikt
-						</h2>
-						<ul>
-							<li>Se alla relevanta ordrar och artiklar samt deras status i en enda vy</li>
-							<li>Slipp öppna varenda order och räkna manuellt</li>
-							<li>Samla alla ordrar per kund sorterat på närmaste leveransdatum</li>
-						</ul>
+			<div class="content-text w-full">
+				<div class="group-grid grid-cols-2">
+					<div class="box-border-left">
+						<i class="icon fas fa-eye"></i>
+						<div class="text-box">
+							<h3>Komplett översikt</h3>
+							<p>
+								Se alla relevanta ordrar och alla artiklar samt deras status i en enda vy
+							</p>
+						</div>
+					</div>
+
+					<div class="box-border-left">
+						<i class="icon fas fa-calculator"></i>
+						<div class="text-box">
+							<h3>Automatisk status-beräkning</h3>
+							<p>
+								Slipp öppna varenda order och räkna tillgängligheten av alla artiklar manuellt
+							</p>
+						</div>
 					</div>
 					
-					<div class="group-column" style="margin-bottom: 3%;">
-						<h2>
-							<i class="fas fa-palette icon"></i>
-							Smart färgkodning
-						</h2>
-						<ul>
-							<li>Färgkodning (klar, varning, försenad) på alla artiklar i ordern</li>
-							<li>Visar övriga ordrar för samma kund som kan samlastas</li>
-						</ul>
+					<div class="box-border-left">
+						<i class="icon fas fa-boxes"></i>
+						<div class="text-box">
+							<h3>Samlasta kundordrar</h3>
+							<p>
+								Se övriga ordrar från samma kund som är redo att plockas och kan samlastas
+							</p>
+						</div>
 					</div>
 					
-					<div class="group-column" style="margin-bottom: 3%;">
-						<h2>
-							<i class="fas fa-bell icon"></i>
-							Automatiska notifikationer
-						</h2>
-						<ul>
-							<li>SMS/mail/Teams när en order blir redo eller försenad</li>
-							<li>Utskrift med alla ordrar för samma kund som är redo att plockas</li>
-						</ul>
+					<div class="box-border-left">
+						<i class="icon fas fa-palette"></i>
+						<div class="text-box">
+							<h3>Färgkodning</h3>
+							<p>
+								Färgkodning på alla artiklar i ordern baserat på tillgängligt saldo
+							</p>
+						</div>
+					</div>
+					
+					<div class="box-border-left">
+						<i class="icon fas fa-bell"></i>
+						<div class="text-box">
+							<h3>Automatiska notifikationer</h3>
+							<p>
+								Kan notifiera (sms/mail/Teams) exempelvis när en order blir redo eller har blivit försenad
+							</p>
+						</div>
+					</div>
+
+					<div class="box-border-left">
+						<i class="icon fas fa-list-check"></i>
+						<div class="text-box">
+							<h3>Generera plocklistor</h3>
+							<p>
+								Slå ihop flera ordrar på samma plocklista. Kan skrivas ut på papper, eller skickas till Plock-appen
+							</p>
+						</div>
 					</div>
 				</div>
 				
-				<div class="group-column">
+				<div class="group-row">
 					<div class="text-box-highlight">
 						<h3>
-							<i class="fas fa-chart-line"></i>
-							Effektivitetsvinst
+							<i class="fas fa-clock" style="margin-right: 10px;"></i>
+							Spara tid
 						</h3>
 						<p>
-							Kan ta bort kolumnen "Plockat" om Plock-appen ska användas för ännu större effektivitet
+							Idag behöver man klicka in på varje order och gå igenom varje artikel, rad för rad, och beräkna om det finns tillräckligt med saldo. Lösningen automatiserar detta.
+						</p>
+					</div>
+					
+					<div class="text-box-highlight" style="background-color: var(--color-teal);">
+						<h3>
+							<i class="fas fa-check-double" style="margin-right: 10px;"></i>
+							Missa inte ordrar som är redo
+						</h3>
+						<p>
+							Idag upptäcks ofta inte att en order är klar för leverans förrän vid sitt fraktdatum, även om den var klar långt tidigare. Med denna lösning upptäcks ordrar som är redo för samlastning
 						</p>
 					</div>
 				</div>
 			</div>
-			
-			<!-- Visual -->
-			<div class="content-visual">
-				<div class="group-column">
-					<img src="https://private-us-east-1.manuscdn.com/sessionFile/1XRLC4kRM2yjR4FsqPbZ0V/sandbox/slides_resource_imeywl99tcgy6qfbenkfb-a5240049-e2b-prod-aws_1751310740293_na1fn_L2hvbWUvdWJ1bnR1L2RpZ2l0YWxfZWRnZV9wcmVzZW50YXRpb24vYXNzZXRzL2Rhc2hib2FyZF93aXJlZnJhbWU.png?x-oss-process=image/resize,w_1560,h_1560/format,webp&Expires=1767225600&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9wcml2YXRlLXVzLWVhc3QtMS5tYW51c2Nkbi5jb20vc2Vzc2lvbkZpbGUvMVhSTEM0a1JNMnlqUjRGc3FQYlowVi9zYW5kYm94L3NsaWRlc19yZXNvdXJjZV9pbWV5d2w5OXRjZ3k2cWZiZW5rZmItYTUyNDAwNDktZTJiLXByb2QtYXdzXzE3NTEzMTA3NDAyOTNfbmExZm5fTDJodmJXVXZkV0oxYm5SMUwyUnBaMmwwWVd4ZlpXUm5aVjl3Y21WelpXNTBZWFJwYjI0dllYTnpaWFJ6TDJSaGMyaGliMkZ5WkY5M2FYSmxabkpoYldVLnBuZz94LW9zcy1wcm9jZXNzPWltYWdlL3Jlc2l6ZSx3XzE1NjAsaF8xNTYwL2Zvcm1hdCx3ZWJwIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzY3MjI1NjAwfX19XX0_&Key-Pair-Id=K2HSFNDJXOU9YS&Signature=vUpC8HYjSvlFmBMe6belrcoSPgtkXez7Pt40jaPEL5zAyBtGJ9hKsnJcCnKqT6YF9N7OsDOe~k8O2Sbs-AvhCsQ-oEp6kg16QUXl2DgCAFShqO5n~4d8S7RTTFhdW9T0wsPZH7NH79VrFAZAtlEwBg3NPJTtWJVbVhdV1EAEAGljled91Io7wInaUAOVQ6bbX5LM4iOkjeOUFj9pk1C0wXYRpJEwdtZ0aDswuCGoKIkRfpGrtqZ-sI8KWlCbTy0Kx40eyCSmNEIni2aL6ywtAGLyQAYX54p3Tagyr8uvfcvPA6GsXHITMyJVRjjKKmch~zDOhA2nymv8QyPbKrP6mw__" alt="Dashboard wireframe" style="width: 300px; height: 350px; object-fit: cover;">
-					<div class="text-box"><i>Webbdashboard för kundordrar med status</i></div>
-				</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- Utleveransplanering Demo -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../static/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Utleveransplanering: webbdashboard med kundorderstatus</h1>
+		</div>
+		
+		<div class="content-container" style="min-height: 70vh;">
+			<div class="content-text" style="margin-bottom: 2rem;">
+				<ul>
+					<li>Se alla ordrar för ett visst fraktdatum
+						<ul>
+							<li>Kan justera vilka ordrar som visas genom "Urval"-knappen</li>
+						</ul>
+					</li>
+					<li>Färgkodning på alla artiklar i ordern baserat på tillgängligt saldo
+						<ul>
+							<li>Antal artiklar att leverera jmf med tillgänlgigt saldo visas för artiklar som inte är redo</li>
+						</ul>
+					</li>
+					<li>Välj vilka ordrar som ska tas med i en plocklista</li>
+					<li>Välj vilka kolumner som ska visas med knappen "Visningsalt."</li>
+				</ul>
+			</div>
+			<div class="absolute bottom-[-10%] left-[-0px] w-[2200px] h-[60%] overflow-scroll shadow-2xl">
+				<iframe 
+					src="delflow/Delflow.html" 
+					class="w-full h-full border-none screenshot-shadow origin-top-left rounded-xl"
+					style="transform: scale(0.58);"
+					title="Delflow Dashboard">
+				</iframe>
 			</div>
 		</div>
 	</section>
-	
+	<!----------------------------------------------------------------------------->
+	<!-- Utleveransplanering Demo Expandorders -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../static/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Utleveransplanering: samlasta kundordrar som är redo att plockas</h1>
+		</div>
+		
+		<div class="content-container" style="min-height: 70vh;">
+			<div class="content-text" style="margin-bottom: 2rem;">
+				<ul>
+					<li>Varje kundorder kan expanderas till att visa samma kunds övriga ordrar</li>
+					<li>De övriga ordrarnas status visas i färgkodning</li>
+					<li>De övriga ordrarna kan även tas med i samma plocklista för samlastning</li>
+				</ul>
+			</div>
+			<div class="absolute bottom-[-30%] left-[-0px] w-[2200px] h-[90%] overflow-scroll shadow-2xl">
+				<iframe 
+					src="delflow/Delflow-ExpandOrders.html" 
+					class="w-full h-full border-none screenshot-shadow origin-top-left rounded-xl"
+					style="transform: scale(0.58);"
+					title="Delflow Dashboard">
+				</iframe>
+			</div>
+		</div>
+	</section>
 </body>
 </html>
