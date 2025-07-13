@@ -207,7 +207,7 @@ ul > li > ul > li::before {
     box-sizing: border-box;
     display: flex;
     flex-direction: row;
-    gap: 3%;
+    gap: 1%;
 }
 /* 
     Inside the content-container, there's usually 

@@ -145,10 +145,25 @@ Your task is to generate an example of this 2D-visualization of the following or
 
 * 2 st. A4017: EGT 2000x1000 c-lås 90 bom 90° SV (EGT = Enkel Grind med Taggtråd)
 * 2 st. A4171: Grind 2000x1000 c-lås H 90° Svart (Bara grindblad utan detaljer)
-* 4 st. A4280: Grindstolpe A 90° L2900 c-lås
+* 4 st. A4280: Grindstolpe A 90° L2900 c-lås SV
 * 2 st. A7083: Bom 50x30 L=1140 Svart
 
 Details and images of these articles can be found in the attached pdf, downloaded from https://www.demex.se/wp-content/uploads/2024/11/Gånggrind-SV-24.pdf
 
 Generate an SVG for the 2D flakplanering. 
 Show the width and height of the flak (rectangle) and its area (flakmeter)
+
+# Flakplanering Monitor ERP article fields
+
+https://help.monitorerp.com/se-monitor_g5/en-us/Content/Topics/Stock/Parts/PartList/tStandard.htm
+Shipping -> Length, Width, and Height
+In these columns you see measures used to specify how large the packaging will be.
+
+https://api.monitor.se/api/Monitor.API.Inventory.Part.html?utm_source=chatgpt.com
+Length  Decimal?    The physical length of the part in metres.
+Width   Decimal?    The physical width of the part in metres.
+Height  Decimal?    The physical height of the part in metres.
+WeightPerUnit   Decimal?    The weight of the part per unit in kilograms.
+PackagingWeightPerPackage   Decimal?    The packaging weight per package.
+IsFixedWeight   Boolean Information whether the part has a fixed weight.
+Introduced in version 23.2
