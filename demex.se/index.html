@@ -5,6 +5,19 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Digitaliserad Produktion</title>
 	
+	<!--
+		Three.js is used for the 3D visualizations.
+		These are aliases, so that flakplanering.js can refer to three and three/addons/
+	-->
+	<script type="importmap">
+	{
+		"imports": {
+			"three": "https://unpkg.com/three@0.155.0/build/three.module.js",
+			"three/addons/": "https://unpkg.com/three@0.155.0/examples/jsm/"
+		}
+	}
+	</script>
+
 	<link rel="stylesheet" href="tailwind.css">
 	<link rel="stylesheet" href="style.css">
 	<link rel="stylesheet" href="https://use.typekit.net/poa6lwb.css">
@@ -117,43 +130,31 @@
 				</div>
 				
 				<div class="group-row flex-2">
-					<div class="box-border-left">
-						<div class="group-column flex-1 items-center">
-							<i class="fas fa-mobile-alt text-5xl mb-10"></i>
-							<h3 style="margin-bottom: 2rem;">
-								1. Plock-app
-							</h3>
-							<p>Täcker:</p>
-							<p style="font-style: italic; color: var(--color-gray);">
-								Inleverans, Plockning, Eftermarknad
-							</p>
+					<div class="group-column flex-1 items-center text-center p-4">
+						<h3 style="margin-bottom: 1rem;">1. Plock-app</h3>
+						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full max-w-sm flex items-center justify-center">
+							<img src="static/plock1.png" class="object-contain max-h-full max-w-full">
 						</div>
+						<p class="mt-4">Täcker:</p>
+						<p style="font-style: italic; color: var(--color-gray);">Inleverans, Plockning, Eftermarknad</p>
 					</div>
-					
-					<div class="box-border-left">
-						<div class="group-column flex-1 items-center">
-							<i class="fas fa-desktop text-5xl mb-10"></i>
-							<h3 style="margin-bottom: 2rem;">
-								2. Utleveransplanering webb-dashboard
-							</h3>
-							<p>Täcker:</p>
-							<p style="font-style: italic; color: var(--color-gray);">
-								Utleverans
-							</p>
+
+					<div class="group-column flex-1 items-center text-center p-4">
+						<h3 style="margin-bottom: 1rem;">2. Utleveransplanering webb-dashboard</h3>
+						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full max-w-sm">
+							<iframe src="delflow/Delflow.html" style="transform: scale(0.2); transform-origin: 0 0; width: 500%; height: 500%; border: none;"></iframe>
 						</div>
+						<p class="mt-4">Täcker:</p>
+						<p style="font-style: italic; color: var(--color-gray);">Utleverans</p>
 					</div>
-					
-					<div class="box-border-left">
-						<div class="group-column flex-1 items-center">
-							<i class="fas fa-truck-moving text-5xl mb-10"></i>
-							<h3 style="margin-bottom: 2rem;">
-								3. Flakplanering
-							</h3>
-							<p>Täcker:</p>
-							<p style="font-style: italic; color: var(--color-gray);">
-								Transport
-							</p>
+
+					<div class="group-column flex-1 items-center text-center p-4">
+						<h3 style="margin-bottom: 1rem;">3. Flakplanering</h3>
+						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full max-w-sm flex items-center justify-center">
+							<img src="static/flakplanering-3d.png" class="object-contain max-h-full max-w-full">
 						</div>
+						<p class="mt-4">Täcker:</p>
+						<p style="font-style: italic; color: var(--color-gray);">Transport</p>
 					</div>
 				</div>
 				
@@ -164,7 +165,7 @@
 							Tre lösningsförslag täcker fem delar i leveranskedjan
 						</h2>
 						<p>
-							<b>Tre lösningsförslag:</b> Plock-app, Kundorderstatus webb-dashboard, och Flakplanering
+							<b>Tre lösningsförslag:</b> Plock-app, Utleveransplanering webb-dashboard, och Flakplanering
 						</p>
 						<p>
 							<b>Fem delar av leveranskedjan:</b> Inleverans, Plockning, Utleverans, Transport och Eftermarknad
@@ -601,6 +602,11 @@
 			<img src="../static/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
 			<h1>Flakplanering</h1>
 			<h1>Optimerad Transportbokning</h1>
+			<!-- Bottom images container -->
+			<div style="position: absolute; bottom: -1%; left: 0; right: 0; display: flex; justify-content: space-evenly; align-items: flex-end; height: 35%;">
+				<img src="static/flakplanering-3d.png" class="w-100 h-auto screenshot-shadow rounded-lg">
+			</div>
+			</div>
 		</div>
 	</section>
 	<!----------------------------------------------------------------------------->
@@ -626,7 +632,7 @@
 						<div class="text-box">
 							<h3>Automatisk beräkning av flakmeter</h3>
 							<p>
-								Systemet beräknar flakmeter, vikt och volym utifrån artiklarnas mått och definierade staplingsregler – helt utan manuella kalkyler.
+								Systemet beräknar automatiskt flakmeter för transport utifrån artiklarnas mått och definierade staplingsregler.
 							</p>
 						</div>
 					</div>
@@ -646,7 +652,7 @@
 						<div class="text-box">
 							<h3>Frigör experttiden</h3>
 							<p>
-								Idag sitter kunskapen om artikelmått hos några få experter – med automatiska måtextraktioner kan senior personal istället fokusera på mer värdeskapande arbete.
+								Idag sitter kunskapen om artikelmått och staplingsregler hos några få seniora experter – med automatiska beräkningar kan senior personal istället fokusera på mer värdeskapande arbete.
 							</p>
 						</div>
 					</div>
@@ -656,7 +662,7 @@
 						<div class="text-box">
 							<h3>Dimensionera artikeldatabas med AI</h3>
 							<p>
-								Databasen kompletteras med längd, bredd, höjd och staplingsbarhet, som underlag för ovan beräkningar. Grovjobbet kan göras av en AI-tolkningsmotor.
+								Databasen kompletteras med längd, bredd och höjd som underlag för ovan beräkningar. Grovjobbet kan göras av en AI-tolkningsmotor.
 							</p>
 						</div>
 					</div>
@@ -679,13 +685,13 @@
 			<!-- Visual -->
 			<div class="content-visual">
 				<div class="group-column">
-					<img src="static/flakplanering-2d.svg" alt="Flakplanering 2D Exempel" class="w-80 h-auto rounded-lg shadow-xl border border-gray-300">
+					<img src="static/flakplanering-2d.svg" alt="Flakplanering 2D Exempel" class="w-90 h-auto rounded-lg shadow-xl border border-gray-300">
 				</div>
 			</div>
 		</div>
 	</section>
 	<!----------------------------------------------------------------------------->
-	<!-- Flakplanering Demo -->
+	<!-- Flakplanering: extrahera artikeldimensioner mha AI -->
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
 		<img src="../static/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
@@ -693,12 +699,146 @@
 			<h1>Flakplanering: extrahera artikeldimensioner mha AI</h1>
 		</div>
 		<div class="content-container">
+
 			<div class="content-text">
-				<ul>
-					<li>Artikeldimensioner extraheras mha AI-tolkningsmotor</li>
-				</ul>
+				<div class="group-column">
+					<ul>
+						<li>Flakplaneringsberäkningar förutsätter att artikelns dimensioner (längd, bredd, höjd) är kända</li>
+						<li>En initial körning genom artikeldatabasen för att extrahera dimensionerna behövs</li>
+						<li>En AI-tolkningsmotor kan göra grovjobbet och ge ett första förslag på hela artikeldatabasen
+							<ul>
+								<li>De viktigaste dimensionerna står ofta i benämningen</li>
+								<li>Kan även komplettera med information från kataloger, ritningar och annan dokumentation</li>
+							</ul>
+						</li>
+						<li>Möjligt att andra attribut också behöver extraheras, t.ex. vikt och "staplingsbarhet"</li>
+					</ul>
+				</div>
+				<div class="group-column">
+					<table>
+						<thead>
+							<tr>
+								<th>Artikelnummer</th>
+								<th>Benämning</th>
+								<th>Längd (mm)</th>
+								<th>Bredd (mm)</th>
+								<th>Höjd (mm)</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>A4017</td>
+								<td>EGT 2000x1000 c-lås 90 bom 90° SV</td>
+								<td>2000</td>
+								<td>1000</td>
+								<td>60</td>
+							</tr>
+							<tr>
+								<td>A4171</td>
+								<td>Grind 2000x1000 c-lås H 90° Svart</td>
+								<td>2000</td>
+								<td>1000</td>
+								<td>60</td>
+							</tr>
+							<tr>
+								<td>A4280</td>
+								<td>Grindstolpe A 90 L2900 c-lås SV</td>
+								<td>2900</td>
+								<td>90</td>
+								<td>90</td>
+							</tr>
+							<tr>
+								<td>A7083</td>
+								<td>Bom 50x30 L=1140 Svart</td>
+								<td>1140</td>
+								<td>50</td>
+								<td>30</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<div class="content-visual">
+				<img src="static/grind_ritning.png" class="w-80 h-auto ">
 			</div>
 		</div>
 	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- Flakplanering: visualisering -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../static/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		
+		<!-- Header -->
+		<div class="header">
+			<h1>Flakplanering: optimering och visualisering</h1>
+		</div>
+		
+		<!-- Content -->
+		<div class="content-container"">
+			<div class="content-text w-100">
+				<div class="group-column">
+					<ul>
+						<li>Med de extraherade artikeldimensionerna kan systemet skapa ett optimerat lastningsförslag</li>
+						<li>Finns många möjliga sätt att stapla artiklarna i teorin - kan behöva finjustera algoritmens preferenser tillsammans med Demex</li>
+						<li>En 3D-visualisering kan skapas för att visa exakt hur godset ska staplas på varandra för maximal fyllnadsgrad och stabilitet</li>
+						<li>Lastningsförslaget kan visas i Plock-appen eller skrivas ut på papper</li>
+						<li>Visualiseringen kan delas med åkeriet för att säkerställa att lastningen sker enligt plan</li>
+					</ul>
+				</div>
+				<div class="group-column">
+					<table>
+						<thead>
+							<tr>
+								<th>Artikelnummer</th>
+								<th>Benämning</th>
+								<th class="w-16">Längd (mm)</th>
+								<th class="w-16">Bredd (mm)</th>
+								<th class="w-16">Höjd (mm)</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>A4017</td>
+								<td>EGT 2000x1000 c-lås 90 bom 90° SV</td>
+								<td>2000</td>
+								<td>1000</td>
+								<td>60</td>
+							</tr>
+							<tr>
+								<td>A4171</td>
+								<td>Grind 2000x1000 c-lås H 90° Svart</td>
+								<td>2000</td>
+								<td>1000</td>
+								<td>60</td>
+							</tr>
+							<tr>
+								<td>A4280</td>
+								<td>Grindstolpe A 90 L2900 c-lås SV</td>
+								<td>2900</td>
+								<td>90</td>
+								<td>90</td>
+							</tr>
+							<tr>
+								<td>A7083</td>
+								<td>Bom 50x30 L=1140 Svart</td>
+								<td>1140</td>
+								<td>50</td>
+								<td>30</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+			<div class="content-visual">
+				<div id="threed-visual" class="w-110 h-140 rounded-lg screenshot-shadow" style="cursor: grab;">
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<script type="module" src="flakplanering.js"></script>
 </body>
 </html>

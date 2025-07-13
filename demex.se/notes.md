@@ -145,13 +145,48 @@ Your task is to generate an example of this 2D-visualization of the following or
 
 * 2 st. A4017: EGT 2000x1000 c-lås 90 bom 90° SV (EGT = Enkel Grind med Taggtråd)
 * 2 st. A4171: Grind 2000x1000 c-lås H 90° Svart (Bara grindblad utan detaljer)
-* 4 st. A4280: Grindstolpe A 90° L2900 c-lås SV
+* 4 st. A4280: Grindstolpe A 90 L2900 c-lås SV
 * 2 st. A7083: Bom 50x30 L=1140 Svart
 
 Details and images of these articles can be found in the attached pdf, downloaded from https://www.demex.se/wp-content/uploads/2024/11/Gånggrind-SV-24.pdf
 
 Generate an SVG for the 2D flakplanering. 
 Show the width and height of the flak (rectangle) and its area (flakmeter)
+
+## Table
+
+```json
+[
+    {
+        "Artikelnummer": "A4017",
+        "Benämning": "EGT 2000x1000 c-lås 90 bom 90° SV",
+        "Längd (mm)": 2000,
+        "Bred (mm)": 1000,
+        "Höjd (mm)": 60
+    },
+    {
+        "Artikelnummer": "A4171",
+        "Benämning": "Grind 2000x1000 c-lås H 90° Svart",
+        "Längd (mm)": 2000,
+        "Bred (mm)": 1000,
+        "Höjd (mm)": 60
+    },
+    {
+        "Artikelnummer": "A4280",
+        "Benämning": "Grindstolpe A 90° L2900 c-lås SV",
+        "Längd (mm)": 2900,
+        "Bred (mm)": 90,
+        "Höjd (mm)": 90
+    },
+    {
+        "Artikelnummer": "A7083",
+        "Benämning": "Bom 50x30 L=1140 Svart",
+        "Längd (mm)": 1140,
+        "Bred (mm)": 50,
+        "Höjd (mm)": 30
+    }
+]
+```
 
 # Flakplanering Monitor ERP article fields
 
