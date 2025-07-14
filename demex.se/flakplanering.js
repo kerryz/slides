@@ -3,15 +3,38 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 
-const container = document.getElementById('threed-visual');
+// To prevent re-initialization
+let sceneInitialized = false;
+let renderer, camera;
 
-if (container) {
+export function initThreeScene() {
+    const container = document.getElementById('threed-visual');
+    if (!container) return;
+
+    if (sceneInitialized) {
+        // If already initialized, just handle resize
+        if (renderer && camera && container.clientWidth > 0 && container.clientHeight > 0) {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+        return;
+    }
+
+    if (container.clientWidth === 0 || container.clientHeight === 0) {
+        // Don't initialize if the container has no size.
+        // It will be initialized when the slide becomes active.
+        return;
+    }
+    
+    sceneInitialized = true;
+
     // Scene setup
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
+    camera = new THREE.PerspectiveCamera(60, container.clientWidth / container.clientHeight, 0.1, 1000);
     camera.position.set(12, 40, -20);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(window.devicePixelRatio);
     container.appendChild(renderer.domElement);
@@ -181,10 +204,32 @@ if (container) {
 
     // Handle window resize
     window.addEventListener('resize', () => {
-        camera.aspect = container.clientWidth / container.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(container.clientWidth, container.clientHeight);
+        if (container.clientWidth > 0 && container.clientHeight > 0) {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
     });
 
     animate();
+}
+
+// Initial call
+initThreeScene();
+
+// Add observer to re-init when slide becomes active
+const containerForObserver = document.getElementById('threed-visual');
+if (containerForObserver) {
+    const slide = containerForObserver.closest('.slide-container');
+    if (slide) {
+        const observer = new MutationObserver((mutationsList) => {
+            for (const mutation of mutationsList) {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'class' && slide.classList.contains('active')) {
+                    // The slide is now active, so we should re-initialize/resize our scene.
+                    initThreeScene();
+                }
+            }
+        });
+        observer.observe(slide, { attributes: true });
+    }
 } 

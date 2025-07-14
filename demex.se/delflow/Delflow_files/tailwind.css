@@ -315,9 +315,6 @@
   .h-full {
     height: 100%;
   }
-  .h-screen {
-    height: 100vh;
-  }
   .min-h-screen {
     min-height: 100vh;
   }
@@ -336,26 +333,11 @@
   .w-1\/12 {
     width: calc(1/12 * 100%);
   }
-  .w-1\/18 {
-    width: calc(1/18 * 100%);
-  }
-  .w-1\/20 {
-    width: calc(1/20 * 100%);
-  }
   .w-1\/22 {
     width: calc(1/22 * 100%);
   }
-  .w-1\/24 {
-    width: calc(1/24 * 100%);
-  }
-  .w-1\/40 {
-    width: calc(1/40 * 100%);
-  }
   .w-1\/45 {
     width: calc(1/45 * 100%);
-  }
-  .w-1\/50 {
-    width: calc(1/50 * 100%);
   }
   .w-2\/6 {
     width: calc(2/6 * 100%);
