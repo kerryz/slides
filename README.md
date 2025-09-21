@@ -19,3 +19,9 @@ PowerPoint-like slides, using plain HTML and CSS, enabling LLM-assisted slide cr
 To also hide browser url and tabs bar, one can launch e.g. Chrome with the `--app` argument:
 
     /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --app=http://localhost:8000/demex.se/index.html 
+
+# Export to PDF
+
+In `style.css` the `@media print` section handles print settings.  
+Chrome doesn't render shadows correctly, so I used Safari instead. 
+In Safari print settings, I created a custom page size with width=304 mm, height = 171 mm, keeping the 1280x720 ratio. And 0 margins. 

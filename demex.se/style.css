@@ -15,6 +15,18 @@
     --color-black: #000000;
 }
 
+/* Make each <section.slide-container> a separate printed page when printing as PDF */
+@media print {
+    /* set the actual PDF page size to match slides (1280×720) */
+    @page { size: 1280px 720px; margin: 0; }
+
+    html, body { margin: 0; padding: 0; }
+
+    .slide-container {
+        border: 0;
+    }
+}
+
 /* 
     HTML elements
 */
