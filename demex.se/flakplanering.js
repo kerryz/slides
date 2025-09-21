@@ -54,14 +54,14 @@ export function initThreeScene() {
     scene.add(directionalLight);
     
     const articles = {
-        'A4017': { color: 0x56B3E4, w: 10, h: 20, d: 0.6 },
+        'A4171 ': { color: 0x56B3E4, w: 10, h: 20, d: 0.6 },
         'A4171': { color: 0x0D5F65, w: 10, h: 20, d: 0.6 },
         'A4280': { color: 0xDE495A, w: 0.9, h: 29, d: 0.9 },
         'A7083': { color: 0xA593E0, w: 0.5, h: 11.4, d: 0.3 }
     };
 
     const stacks = [
-        { type: 'A4017', count: 2, x: 0, z: 0 },
+        { type: 'A4171 ', count: 2, x: 0, z: 0 },
         { type: 'A4171', count: 2, x: 10.1, z: 0 },
         { type: 'A4280', count: 1, x: 20.2, z: 0 },
         { type: 'A4280', count: 1, x: 21.2, z: 0 },

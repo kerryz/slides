@@ -143,7 +143,7 @@ We have a system that
 
 Your task is to generate an example of this 2D-visualization of the following order, containing articles:
 
-* 2 st. A4017: EGT 2000x1000 c-lås 90 bom 90° SV (EGT = Enkel Grind med Taggtråd)
+* 2 st. A4017: EGT 2000x1000 c-lås 90 bom 90° SV (EGT = Enkel Grind med Taggtråd)  // turns out this is an "imagniary" article, only used as a placeholder for the entire product
 * 2 st. A4171: Grind 2000x1000 c-lås H 90° Svart (Bara grindblad utan detaljer)
 * 4 st. A4280: Grindstolpe A 90 L2900 c-lås SV
 * 2 st. A7083: Bom 50x30 L=1140 Svart
