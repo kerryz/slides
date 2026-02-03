@@ -143,7 +143,7 @@
 							Ekosystem av moduler för hela tillverkningskedjan
 						</h2>
 						<p>
-							Inköp, Godsmottagning, Tillverkning, Warehousing, Utleverans, Kundportal, Eftermarknad
+							Kundorder, Inköp, Godsmottagning, Tillverkning, Warehousing, Utleverans, Kundportal, Eftermarknad
 						</p>
 					</div>
 				</div>
@@ -163,10 +163,52 @@
 		<div class="content-container">
 			<div class="content-text w-full flex flex-col justify-center gap-2">
 				
-				<div class="grid grid-cols-4 gap-4">
+				<div class="grid grid-cols-5 gap-4">
+					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
+						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Produktkonfigurator</h3>
+						<p class="text-[0.65rem] leading-tight">Digital self-service för kundanpassade produkter. Automatiskt skapade underlag i Monitor från kundens val.</p>
+					</div>
+
+					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
+						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Mobilapp för inleverans</h3>
+						<ul class="text-[0.65rem] list-none pl-0 leading-tight space-y-1">
+							<li>Artikellista från inköpsorder</li>
+							<li>Mobil etikettutskrift</li>
+							<li>Registrera lagerplats</li>
+						</ul>
+					</div>
+
+					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
+						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">OmniView</h3>
+						<p class="text-[0.65rem] leading-tight">Realtidsöversikt över alla ordrar och deras artiklars status i samma vy. Kombinerar inköps, tillverknings- och kundordrar, och kvalitetsärenden.</p>
+					</div>
+
+					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
+						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">WMS</h3>
+						<p class="text-[0.65rem] leading-tight">Håller koll på var tillverkade ordrar lagerhålls - vilka lådor, dimensioner och lagerplatser. Skapa plocklistor för mobilappen.</p>
+					</div>
+
+					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
+						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Kundportal</h3>
+						<p class="text-[0.65rem] leading-tight">Webbportal för kundens godsmottagning: de checkar av att allt levererats korrekt. Möjliggör CE-märkning.</p>
+					</div>
+				</div>
+
+				<div class="w-full bg-gradient-to-r from-[var(--color-teal)] to-[var(--color-light-teal)] text-white py-2 px-6 my-4 rounded shadow-md flex justify-between items-center text-sm font-bold uppercase tracking-wide z-10">
+					<span>Kundorder</span>
+					<span>Inköp</span>
+					<span>Godsmottagning</span>
+					<span>Tillverkning</span>
+					<span>Warehousing</span>
+					<span>Utleverans</span>
+					<span>Kundportal</span>
+					<span>Eftermarknad</span>
+				</div>
+
+				<div class="grid grid-cols-4 gap-4 items-start">
 					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
 						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Orderträngning</h3>
-						
+
 						<div class="flex justify-between text-[0.5rem] text-gray-500 pl-14 pr-1 mb-0.5">
 							<span>Beställning</span>
 							<span>Kundleverans</span>
@@ -193,43 +235,6 @@
 						<p class="text-[0.65rem] leading-tight">Upptäck när Order B "tränger ut" och konsumerar A:s artiklar</p>
 					</div>
 
-					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
-						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Leveransflöde</h3>
-						<p class="text-[0.65rem] leading-tight">Realtidsöversikt över alla ordrar och deras artiklars status i samma vy. Kombinerar inköps, tillverknings- och kundordrar, och kvalitetsärenden.</p>
-					</div>
-
-					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
-						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">WMS</h3>
-						<p class="text-[0.65rem] leading-tight">Håller koll på var tillverkade ordrar lagerhålls - vilka lådor, dimensioner och lagerplatser. Skapa plocklistor för mobilappen.</p>
-					</div>
-
-					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
-						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Kundportal</h3>
-						<p class="text-[0.65rem] leading-tight">Webbportal för kundens godsmottagning: de checkar av att allt levererats korrekt. Möjliggör CE-märkning.</p>
-					</div>
-				</div>
-
-				<div class="w-full bg-gradient-to-r from-[var(--color-teal)] to-[var(--color-light-teal)] text-white py-2 px-6 my-4 rounded shadow-md flex justify-between items-center text-sm font-bold uppercase tracking-wide z-10">
-					<span>Inköp</span>
-					<span>Godsmottagning</span>
-					<span>Tillverkning</span>
-					<span>Warehousing</span>
-					<span>Utleverans</span>
-					<span>Kundportal</span>
-					<span>Eftermarknad</span>
-				</div>
-
-				<div class="grid grid-cols-4 gap-4 items-start">
-					
-					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white ml-8">
-						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Mobilapp för inleverans</h3>
-						<ul class="text-[0.65rem] list-none pl-0 leading-tight space-y-1">
-							<li>Artikellista från inköpsorder</li>
-							<li>Mobil etikettutskrift</li>
-							<li>Registrera lagerplats</li>
-						</ul>
-					</div>
-
 					<div class="flex flex-col gap-2">
 						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
 							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Kapacitetsplanering</h3>
@@ -241,7 +246,7 @@
 						</div>
 					</div>
 
-					<div class="flex flex-col gap-2 ml-4">
+					<div class="flex flex-col gap-2">
 						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
 							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Utleveransplanering</h3>
 							<p class="text-[0.65rem] leading-tight">Beräkning av leveransklara ordrar och samleveransmöjligheter.</p>
