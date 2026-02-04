@@ -55,9 +55,9 @@
 				<div class="group-column">
 					<ul>
 						<li><b>Grundades:</b> Stockholm 2017</li>
-						<li><b>Ingenjörer från KTH:</b> specialister på IT-system, automation & machine learning</li>
+						<li><b>Ingenjörer från KTH:</b> specialister på AI, machine learning, systemutveckling och integrationer</li>
 						<li><b>Mission:</b> digitalisera svenska tillverkningsföretag – fokus på produktionsplanering, inventering, automation och & papperslös produktion</li>
-						<li><b>Global erfarenhet:</b> lösningar i fabriker från Sverige till Polen till Kina</li>
+						<li><b>Global erfarenhet:</b> lösningar i fabriker från Sverige till Polen, Kina och USA</li>
 						<li><b>Förtroende från branschen:</b> exempel på kunder vi har haft förmånen att arbeta med</li>
 					</ul>
 				</div>
@@ -161,8 +161,8 @@
 		</div>
 		
 		<div class="content-container">
-			<div class="content-text w-full flex flex-col justify-center gap-2">
-				
+			<div class="content-text w-full flex flex-col justify-center gap-4 relative">
+
 				<div class="grid grid-cols-5 gap-4">
 					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
 						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Produktkonfigurator</h3>
@@ -194,7 +194,21 @@
 					</div>
 				</div>
 
-				<div class="w-full bg-gradient-to-r from-[var(--color-teal)] to-[var(--color-light-teal)] text-white py-2 px-6 my-4 rounded shadow-md flex justify-between items-center text-sm font-bold uppercase tracking-wide z-10">
+				<!-- Vertical connector lines from top cards to bar -->
+				<div class="relative h-0">
+					<!-- Produktkonfigurator -> Kundorder (col 1 of 5 -> item 1 of 8) -->
+					<div class="absolute w-0.5 bg-slate-200" style="left: 5%; top: -16px; bottom: -16px;"></div>
+					<!-- Mobilapp för inleverans -> Godsmottagning (col 2 of 5 -> item 3 of 8) -->
+					<div class="absolute w-0.5 bg-slate-200" style="left: 27.5%; top: -16px; bottom: -16px;"></div>
+					<!-- OmniView -> Tillverkning (col 3 of 5 -> item 4 of 8) -->
+					<div class="absolute w-0.5 bg-slate-200" style="left: 43.75%; top: -16px; bottom: -16px;"></div>
+					<!-- Warehouse Management -> Warehousing (col 4 of 5 -> item 5 of 8) -->
+					<div class="absolute w-0.5 bg-slate-200" style="left: 61%; top: -16px; bottom: -16px;"></div>
+					<!-- Kundportal -> Kundportal (col 5 of 5 -> item 7 of 8) -->
+					<div class="absolute w-0.5 bg-slate-200" style="left: 83%; top: -16px; bottom: -16px;"></div>
+				</div>
+
+				<div class="w-full bg-gradient-to-r from-[var(--color-teal)] to-[var(--color-light-teal)] text-white py-2 px-6 rounded shadow-md flex justify-between items-center text-sm font-bold uppercase tracking-wide z-10">
 					<span>Kundorder</span>
 					<span>Inköp</span>
 					<span>Godsmottagning</span>
@@ -203,6 +217,18 @@
 					<span>Utleverans</span>
 					<span>Kundportal</span>
 					<span>Eftermarknad</span>
+				</div>
+
+				<!-- Vertical connector lines from bar to bottom cards -->
+				<div class="relative h-0">
+					<!-- Inköp -> Orderträngning (item 2 of 8 -> col 1 of 4) -->
+					<div class="absolute w-0.5 bg-slate-200" style="left: 15.5%; top: -16px; bottom: -16px;"></div>
+					<!-- Tillverkning -> Kapacitetsplanering+Mobilapp (item 4 of 8 -> col 2 of 4) -->
+					<div class="absolute w-0.5 bg-slate-200" style="left: 43.75%; top: -16px; bottom: -16px;"></div>
+					<!-- Utleverans -> Utleveransplanering+Flakplanering (item 6 of 8 -> col 3 of 4) -->
+					<div class="absolute w-0.5 bg-slate-200" style="left: 68.75%; top: -16px; bottom: -16px;"></div>
+					<!-- Eftermarknad -> Sökbara foton (item 8 of 8 -> col 4 of 4) -->
+					<div class="absolute w-0.5 bg-slate-200" style="left: 93.75%; top: -16px; bottom: -16px;"></div>
 				</div>
 
 				<div class="grid grid-cols-4 gap-4 items-start">
@@ -253,7 +279,7 @@
 						</div>
 						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
 							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Flakplanering</h3>
-							<p class="text-[0.65rem] leading-tight">Automatisk beräkning av flakmeter och lastningsförslag i 3D.</p>
+							<p class="text-[0.65rem] leading-tight">Automatisk beräkning av flakmeter för transport och lastningsförslag i 3D.</p>
 						</div>
 					</div>
 
