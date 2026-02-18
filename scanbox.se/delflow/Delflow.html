@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="sv" translate="no">
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0">
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		* { font-size: 13px }
+		.group:hover .group-hover\:block { display: block; }
+	</style>
+	<title>Utleveransplanering</title>
+</head>
+
+<body class="min-h-screen bg-gray-50">
+	<div class="relative flex flex-col">
+		<header class="flex-initial z-30">
+			<div class="flex justify-between items-center py-4 bg-zinc-50 dark:bg-zinc-950 dark:text-zinc-50 px-4">
+				<div class="flex-1 text-left"><img class="h-12" alt="Scanbox" src="./Delflow_files/scanbox-logo.jpg"></div>
+				<nav class="flex-1 flex justify-center divide-x divide-zinc-500">
+					<h1 class="text-lg px-4">Kapacitet</h1>
+					<h1 class="text-lg px-4 font-bold disabled">Utleverans</h1>
+					<h1 class="text-lg px-4">Flakplanering</h1>
+				</nav>
+				<div class="flex-1 justify-end flex space-x-2 items-center">
+					<button class="font-medium px-4 py-1 rounded bg-zinc-100 dark:bg-zinc-600 hover:bg-zinc-200">Flakplanera markerade ordrar</button>
+					<button class="font-medium px-4 py-1 rounded bg-zinc-100 dark:bg-zinc-600 hover:bg-zinc-200">Logga ut</button>
+				</div>
+			</div>
+		</header>
+		<main class="bg-zinc-600 relative overflow-scroll">
+			<div class="max-w-full w-full relative ">
+				<table class="relative max-w-full table-fixed w-full text-sm">
+					<tr class="sticky top-0 bg-zinc-300 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 z-20">
+						<th class="w-20 border border-zinc-400 p-2">Ta med</th>
+						<th class="border border-zinc-400 p-2">Ordernummer</th>
+						<th class="border border-zinc-400 p-2">Kund</th>
+						<th class="border border-zinc-400 p-2">Orderdatum</th>
+						<th class="border border-zinc-400 p-2">Tillv. start</th>
+						<th class="border border-zinc-400 p-2">Tillv. färdig</th>
+						<th class="border border-zinc-400 p-2">Fraktdatum</th>
+						<th class="border border-zinc-400 p-2">Betalning</th>
+						<th class="border border-zinc-400 p-2">Status</th>
+						<th class="w-1/2 border border-zinc-400 p-2 text-left">Artikelstatus</th>
+					</tr>
+
+					<tr class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 border-b-8">
+						<td class="border border-zinc-300 text-center py-2"><input type="checkbox" class="w-5 h-5"></td>
+						<td class="border border-zinc-300 text-center">1001</td>
+						<td class="border border-zinc-300 text-center font-bold">Kund1</td>
+						<td class="border border-zinc-300 text-center">2026-02-01</td>
+						<td class="border border-zinc-300 text-center">2026-02-10</td>
+						<td class="border border-zinc-300 text-center">2026-02-20</td>
+						<td class="border border-zinc-300 text-center">2026-02-25</td>
+						<td class="border border-zinc-300 text-center">Betald</td>
+						<td class="border border-zinc-300 text-center"><div class="bg-green-500 text-green-900 font-bold rounded p-1 mx-2">Klar</div></td>
+						<td class="border border-zinc-300 px-4 pb-2">
+							<div class="flex flex-wrap space-x-2">
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 group relative flex items-center space-x-2 mt-2">
+									<p class="font-bold p-2">ELSHF10 Ergo Line</p>
+									<div
+										class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-green-500 text-green-900 border border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 2</p>
+										<p class="leading-none">Tillg. saldo: 6</p>
+										<p class="leading-none">Artikelnr: ELSHF10</p>
+										<p class="leading-none">Benämning: Ergo Line</p>
+										<p class="leading-none">Lev.datum: 2026-02-25</p>
+									</div>
+								</div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">301014-7 Galler GN 1/1</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">400001-1 Hållare Kylplatta</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">RAL 9005 Svart (Std)</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">Typ CEE 7/7 Elkontakt</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">301054-1 Engreppshandtag</p></div>
+							</div>
+						</td>
+					</tr>
+
+					<tr class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 border-b-8">
+						<td class="border border-zinc-300 text-center py-2"><input type="checkbox" class="w-5 h-5"></td>
+						<td class="border border-zinc-300 text-center">1002</td>
+						<td class="border border-zinc-300 text-center font-bold">Kund2</td>
+						<td class="border border-zinc-300 text-center">2026-02-01</td>
+						<td class="border border-zinc-300 text-center">2026-02-10</td>
+						<td class="border border-zinc-300 text-center">2026-02-20</td>
+						<td class="border border-zinc-300 text-center">2026-02-25</td>
+						<td class="border border-zinc-300 text-center">Betald</td>
+						<td class="border border-zinc-300 text-center"><div class="bg-green-500 text-green-900 font-bold rounded p-1 mx-2">Klar</div></td>
+						<td class="border border-zinc-300 px-4 pb-2">
+							<div class="flex flex-wrap space-x-2">
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 group relative flex items-center space-x-2 mt-2">
+									<p class="font-bold p-2">BLSHF16 Banquet Line</p>
+								</div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">301019-5 Galler GN 2/1</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">1000006 Hjul 200 Förstärkt</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">301006-6 Alu-hylla GN 2/1</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">303010-2 Signature Logo</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">302002-2 Truckdrag RF</p></div>
+							</div>
+						</td>
+					</tr>
+
+					<tr class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 border-b-8">
+						<td class="border border-zinc-300 text-center py-2"><input type="checkbox" class="w-5 h-5"></td>
+						<td class="border border-zinc-300 text-center">1003</td>
+						<td class="border border-zinc-300 text-center font-bold">Kund3</td>
+						<td class="border border-zinc-300 text-center">2026-02-01</td>
+						<td class="border border-zinc-300 text-center">2026-02-10</td>
+						<td class="border border-zinc-300 text-center">2026-02-20</td>
+						<td class="border border-zinc-300 text-center">2026-02-25</td>
+						<td class="border border-zinc-300 text-center">Ej betald</td>
+						<td class="border border-zinc-300 text-center"><div class="bg-yellow-500 text-gray-600 font-bold rounded p-1 mx-2">Väntar på betalning</div></td>
+						<td class="border border-zinc-300 px-4 pb-2">
+							<div class="flex flex-wrap space-x-2">
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 group relative flex items-center space-x-2 mt-2">
+									<p class="font-bold p-2">ELLUF05 Under Counter</p>
+								</div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">301005-5 Alu-hylla GN 1/1</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">400010-1 Korthållare</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">Digital Regulator</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">302030-1 Grå (RAL 7042)</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">Fläktvärme & Ventilation</p></div>
+							</div>
+						</td>
+					</tr>
+
+					<tr class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 border-b-8">
+						<td class="border border-zinc-300 text-center py-2"><input type="checkbox" class="w-5 h-5"></td>
+						<td class="border border-zinc-300 text-center">1004</td>
+						<td class="border border-zinc-300 text-center font-bold">Kund4</td>
+						<td class="border border-zinc-300 text-center">2026-02-01</td>
+						<td class="border border-zinc-300 text-center">2026-02-10</td>
+						<td class="border border-zinc-300 text-center">2026-02-20</td>
+						<td class="border border-zinc-300 text-center">2026-02-25</td>
+						<td class="border border-zinc-300 text-center">Ej betald</td>
+						<td class="border border-zinc-300 text-center"><div class="bg-zinc-600 text-zinc-200 font-bold rounded p-1 mx-2">Tillverkas</div></td>
+						<td class="border border-zinc-300 px-4 pb-2">
+							<div class="flex flex-wrap space-x-2">
+								<div class="shadow-sm rounded bg-zinc-600 text-zinc-200 p-1 group relative flex items-center space-x-2 mt-2">
+									<p class="font-bold p-2">ELSHF14 Ergo Line</p>
+									<span class="text-xs self-end text-zinc-300">(0/1)</span>
+									<div
+										class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-zinc-600 text-zinc-200 border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 1</p>
+										<p class="leading-none">Tillg. saldo: 0</p>
+										<p class="leading-none">Artikelnr: ELSHF14</p>
+										<p class="leading-none">Benämning: Ergo Line</p>
+										<p class="leading-none">Lev.datum: 2026-02-25</p>
+									</div>
+								</div>
+								<div class="group relative shadow-sm rounded bg-zinc-600 text-zinc-200 p-1 flex justify-between items-center space-x-2 mt-2">
+									<p class="font-bold p-2">341006-1 Hjul Cross Country</p>
+									<span class="text-xs self-end text-zinc-300">(2/4)</span>
+									<div
+										class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-zinc-600 text-zinc-200 border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 4</p>
+										<p class="leading-none">Tillg. saldo: 2</p>
+										<p class="leading-none">Artikelnr: 341006-1</p>
+										<p class="leading-none">Benämning: Hjul Cross Country</p>
+										<p class="leading-none">Lev.datum: 2026-02-25</p>
+									</div>
+								</div>
+								<div class="group relative shadow-sm rounded bg-zinc-600 text-zinc-200 p-1 flex justify-between items-center space-x-2 mt-2">
+									<p class="font-bold p-2">361004 TapSlam Lås</p>
+									<span class="text-xs self-end text-zinc-300">(0/1)</span>
+									<div
+										class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-zinc-600 text-zinc-200 border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 1</p>
+										<p class="leading-none">Tillg. saldo: 0</p>
+										<p class="leading-none">Artikelnr: 361004</p>
+										<p class="leading-none">Benämning: TapSlam Lås</p>
+										<p class="leading-none">Lev.datum: 2026-02-25</p>
+									</div>
+								</div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">301058-1 Vertikalt Handtag</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">361020 Centralbroms</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">93002 Siktruta dörr</p></div>
+							</div>
+						</td>
+					</tr>
+
+					<tr class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 border-b-8">
+						<td class="border border-zinc-300 text-center py-2"><input type="checkbox" class="w-5 h-5"></td>
+						<td class="border border-zinc-300 text-center">1005</td>
+						<td class="border border-zinc-300 text-center font-bold">Kund5</td>
+						<td class="border border-zinc-300 text-center">2026-02-01</td>
+						<td class="border border-zinc-300 text-center">2026-02-10</td>
+						<td class="border border-zinc-300 text-center">2026-02-20</td>
+						<td class="border border-zinc-300 text-center">2026-02-25</td>
+						<td class="border border-zinc-300 text-center">Ej betald</td>
+						<td class="border border-zinc-300 text-center"><div class="bg-zinc-600 text-zinc-200 font-bold rounded p-1 mx-2">Tillverkas</div></td>
+						<td class="border border-zinc-300 px-4 pb-2">
+							<div class="flex flex-wrap space-x-2">
+								<div class="group relative shadow-sm rounded bg-zinc-600 text-zinc-200 p-1 flex justify-between items-center space-x-2 mt-2">
+									<p class="font-bold p-2">ELSHF08 Ergo Line</p>
+									<span class="text-xs self-end text-zinc-300">(0/1)</span>
+									<div
+										class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-zinc-600 text-zinc-200 border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 1</p>
+										<p class="leading-none">Tillg. saldo: 0</p>
+										<p class="leading-none">Artikelnr: ELSHF08</p>
+										<p class="leading-none">Benämning: Ergo Line</p>
+										<p class="leading-none">Lev.datum: 2026-02-25</p>
+									</div>
+								</div>
+								<div class="group relative shadow-sm rounded bg-zinc-600 text-zinc-200 p-1 flex justify-between items-center space-x-2 mt-2">
+									<p class="font-bold p-2">1000007 Hjul 160 rostfritt</p>
+									<span class="text-xs self-end text-zinc-300">(2/4)</span>
+									<div
+										class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-zinc-600 text-zinc-200 border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 4</p>
+										<p class="leading-none">Tillg. saldo: 2</p>
+										<p class="leading-none">Artikelnr: 1000007</p>
+										<p class="leading-none">Benämning: Hjul 160 rostfritt</p>
+										<p class="leading-none">Lev.datum: 2026-02-25</p>
+									</div>
+								</div>
+								<div class="group relative shadow-sm rounded bg-zinc-600 text-zinc-200 p-1 flex justify-between items-center space-x-2 mt-2">
+									<p class="font-bold p-2">93003 Glasdörr</p>
+									<span class="text-xs self-end text-zinc-300">(0/1)</span>
+									<div
+										class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-zinc-600 text-zinc-200 border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 1</p>
+										<p class="leading-none">Tillg. saldo: 0</p>
+										<p class="leading-none">Artikelnr: 93003</p>
+										<p class="leading-none">Benämning: Glasdörr</p>
+										<p class="leading-none">Lev.datum: 2026-02-25</p>
+									</div>
+								</div>
+								<div class="group relative shadow-sm rounded bg-zinc-600 text-zinc-200 p-1 flex justify-between items-center space-x-2 mt-2">
+									<p class="font-bold p-2">898294-1 Elkontakt Typ K</p>
+									<span class="text-xs self-end text-zinc-300">(0/1)</span>
+									<div
+										class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-zinc-600 text-zinc-200 border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 1</p>
+										<p class="leading-none">Tillg. saldo: 0</p>
+										<p class="leading-none">Artikelnr: 898294-1</p>
+										<p class="leading-none">Benämning: Elkontakt Typ K</p>
+										<p class="leading-none">Lev.datum: 2026-02-25</p>
+									</div>
+								</div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">400003-1 Kylplatta GN 1/1</p></div>
+								<div class="shadow-sm rounded bg-green-500 text-green-900 p-1 mt-2"><p class="font-bold p-2">302006 Förhöjd Sockel</p></div>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</main>
+	</div>
+</body>
+</html>
