@@ -1,0 +1,2072 @@
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="/static/tailwind.css">
+	<script src="/static/htmx-v2.0.3.min.js"></script>
+	<script src="/static/htmx-response-targets.js"></script>
+	<script src="/static/htmx-sse.js"></script>
+	<style>
+		.htmx-indicator {
+			opacity: 0
+		}
+
+		.htmx-request .htmx-indicator {
+			opacity: 1;
+			transition: opacity 200ms ease-in;
+		}
+
+		.htmx-request.htmx-indicator {
+			opacity: 1;
+			transition: opacity 200ms ease-in;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="h-screen w-screen overflow-hidden min-h-0 flex flex-col">
+		<header class="flex-initial bg-neutral-900 text-white flex items-center justify-between">
+			<div class="flex space-x-2 px-2 py-1 items-center">
+				<p class="font-bold">OmniView</p>
+				<nav class="flex space-x-2"><a href="/" class="px-3 py-1 hover:bg-neutral-800 rounded-full">Main</a> <a href="/wc" class="px-3 py-1 hover:bg-neutral-800 rounded-full">WC</a>
+					<script>
+						function toggleLanguage(newLang) {
+							console.log("Toggling language to", newLang);
+							document.cookie = `lang=${newLang}; path=/; max-age=31536000`;
+							location.reload();
+						}
+					</script><button class="px-3 py-1 hover:bg-neutral-800 rounded-full" onclick="toggleLanguage(&quot;zh-CN&quot;)">中文</button>
+				</nav>
+			</div>
+			<div class="flex space-x-2 px-2 py-1 items-center">
+				<section id="filter-summary-widget">
+					<div class="relative hover:z-100 has-checked:z-100">
+						<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)"><button class="px-4 py-1 rounded-full shadow-md bg-yellow-400 hover:bg-yellow-500 active:bg-yellow-300 text-neutral-800 hover:text-neutral-700 border border-neutral-500  active:border-neutral-300 select-none" hx-patch="/vm/applied-filters" hx-vals="{}">Clear filter</button></div>
+						<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+							<div class="w-96 bg-neutral-500 p-4 rounded-sm grid grid-cols-2 gap-4">
+								<p>Finish Date</p>
+								<p>...2026-02-28</p>
+							</div>
+						</div>
+						<script>
+							function keepFromViewportRightEdge(tooltip) {
+								if (!tooltip) {
+									return;
+								}
+
+								/*
+									When tooltip would overflow the right viewport edge, transform it back to remain visible
+									Fractional pixels create fuzzy borders so round it
+									The .75rem = 3 tailwind units, matching the -mt-3 -ml-3 above
+								*/
+								const tooltipRect = tooltip.getBoundingClientRect();
+								const overflow = Math.round(tooltipRect.right - window.innerWidth);
+								if (overflow > 0) {
+									console.log(`tooltip overflow: ${overflow}px; adding transform`);
+									tooltip.style.transform = `translateX(calc(-${overflow}px - .75rem))`;
+								}
+							}
+						</script>
+					</div>
+				</section>
+				<section id="vm-applied-filters"><input id="filter-orderno" type="hidden" name="filter-orderno" value=""><input id="filter-partno" type="hidden" name="filter-partno" value=""><input id="filter-partdescription" type="hidden" name="filter-partdescription" value=""><input id="filter-qc" type="hidden" name="filter-qc" value=""><input id="filter-mostartd" type="hidden" name="filter-mostartd" value=""><input id="filter-moendd" type="hidden" name="filter-moendd" value=""><input id="filter-moclearing" type="hidden" name="filter-moclearing" value=""><input id="filter-rxinsp" type="hidden" name="filter-rxinsp" value=""><input id="filter-whteam" type="hidden" name="filter-whteam" value=""><input id="filter-motyped" type="hidden" name="filter-motyped" value=""><input id="filter-ltype" type="hidden" name="filter-ltype" value=""><input id="filter-color" type="hidden" name="filter-color" value=""><input id="filter-lsize" type="hidden" name="filter-lsize" value=""><input id="filter-shaftsize" type="hidden" name="filter-shaftsize" value=""><input id="filter-doorqty" type="hidden" name="filter-doorqty" value=""><input id="filter-stops" type="hidden" name="filter-stops" value=""><input id="filter-button" type="hidden" name="filter-button" value=""><input id="filter-auditd" type="hidden" name="filter-auditd" value=""><input id="filter-finishd" type="hidden" name="filter-finishd" value="...2026-02-28"><input id="filter-batchno" type="hidden" name="filter-batchno" value=""><input id="filter-prodd" type="hidden" name="filter-prodd" value=""><input id="filter-office" type="hidden" name="filter-office" value=""><input id="filter-userremark" type="hidden" name="filter-userremark" value=""><input id="filter-addnote" type="hidden" name="filter-addnote" value=""><input id="filter-conation" type="hidden" name="filter-conation" value=""><input id="filter-conum" type="hidden" name="filter-conum" value=""><input id="filter-coname" type="hidden" name="filter-coname" value=""><input id="filter-coincoterms" type="hidden" name="filter-coincoterms" value=""><input id="filter-coshipd" type="hidden" name="filter-coshipd" value=""><input id="filter-cod" type="hidden" name="filter-cod" value=""><input id="filter-comma" type="hidden" name="filter-comma" value=""><input id="filter-commb" type="hidden" name="filter-commb" value=""><input id="filter-wc100" type="hidden" name="filter-wc100" value=""><input id="filter-wc1001" type="hidden" name="filter-wc1001" value=""><input id="filter-wc1002" type="hidden" name="filter-wc1002" value=""><input id="filter-wc1003" type="hidden" name="filter-wc1003" value=""><input id="filter-wc1005" type="hidden" name="filter-wc1005" value=""><input id="filter-wc101" type="hidden" name="filter-wc101" value=""><input id="filter-wc102" type="hidden" name="filter-wc102" value=""><input id="filter-wc1101" type="hidden" name="filter-wc1101" value=""><input id="filter-wc1102" type="hidden" name="filter-wc1102" value=""><input id="filter-wc1103" type="hidden" name="filter-wc1103" value=""><input id="filter-wc1201" type="hidden" name="filter-wc1201" value=""><input id="filter-wc1301" type="hidden" name="filter-wc1301" value=""><input id="filter-wc200" type="hidden" name="filter-wc200" value=""><input id="filter-wc201" type="hidden" name="filter-wc201" value=""><input id="filter-wc202" type="hidden" name="filter-wc202" value=""><input id="filter-wc203" type="hidden" name="filter-wc203" value=""><input id="filter-wc204" type="hidden" name="filter-wc204" value=""><input id="filter-wc300" type="hidden" name="filter-wc300" value=""><input id="filter-wc301" type="hidden" name="filter-wc301" value=""><input id="filter-wc400" type="hidden" name="filter-wc400" value=""><input id="filter-wc401" type="hidden" name="filter-wc401" value=""><input id="filter-wc402" type="hidden" name="filter-wc402" value=""><input id="filter-wc403" type="hidden" name="filter-wc403" value=""><input id="filter-wc404" type="hidden" name="filter-wc404" value=""><input id="filter-wc405" type="hidden" name="filter-wc405" value=""><input id="filter-wc406" type="hidden" name="filter-wc406" value=""><input id="filter-wc407" type="hidden" name="filter-wc407" value=""><input id="filter-wc408" type="hidden" name="filter-wc408" value=""><input id="filter-wc409" type="hidden" name="filter-wc409" value=""><input id="filter-wc410" type="hidden" name="filter-wc410" value=""><input id="filter-wc411" type="hidden" name="filter-wc411" value=""><input id="filter-wc412" type="hidden" name="filter-wc412" value=""><input id="filter-wc414" type="hidden" name="filter-wc414" value=""><input id="filter-wc415" type="hidden" name="filter-wc415" value=""><input id="filter-wc416" type="hidden" name="filter-wc416" value=""><input id="filter-wc417" type="hidden" name="filter-wc417" value=""><input id="filter-wc418" type="hidden" name="filter-wc418" value=""><input id="filter-wc419" type="hidden" name="filter-wc419" value=""><input id="filter-wc420" type="hidden" name="filter-wc420" value=""><input id="filter-wc422" type="hidden" name="filter-wc422" value=""><input id="filter-wc424" type="hidden" name="filter-wc424" value=""><input id="filter-wc426" type="hidden" name="filter-wc426" value=""><input id="filter-wc427" type="hidden" name="filter-wc427" value=""><input id="filter-wc429" type="hidden" name="filter-wc429" value=""><input id="filter-wc500" type="hidden" name="filter-wc500" value=""><input id="filter-wc501" type="hidden" name="filter-wc501" value=""><input id="filter-wc502" type="hidden" name="filter-wc502" value=""><input id="filter-wc503" type="hidden" name="filter-wc503" value=""><input id="filter-wc504" type="hidden" name="filter-wc504" value=""><input id="filter-wc506" type="hidden" name="filter-wc506" value=""><input id="filter-wc507" type="hidden" name="filter-wc507" value=""><input id="filter-wc509" type="hidden" name="filter-wc509" value=""><input id="filter-wc600" type="hidden" name="filter-wc600" value=""><input id="filter-wc601" type="hidden" name="filter-wc601" value=""><input id="filter-wc700" type="hidden" name="filter-wc700" value="">
+					<script>
+						function fireChangeEvent(viewModelKey) {
+							const nameAttr = viewModelKey;
+							const element = document.querySelector(`[name="${nameAttr}"]`);
+							if (!element) {
+								console.error(`fireChangeEvent: could not find element with name ${nameAttr}`);
+								return;
+							}
+							element.dispatchEvent(new Event('change', {
+								bubbles: true,
+							}));
+						}
+
+						/* 
+							a better way?
+						*/
+						function betterFireChangeEvent(viewModelKey) {
+							const element = document.querySelector(`#vm-${viewModelKey}`);
+							if (!element) {
+								console.error(`betterFireChangeEvent: could not find element ${nameAttr}`);
+								return;
+							}
+							element.dispatchEvent(new Event('change', {
+								bubbles: true,
+							}));
+							console.info(`Fired change event for ${viewModelKey} on element`, element);
+						}
+
+						/* 
+						runs when we render the viewmodel DOM truth field
+						updates DOM and fires change;
+						strategy for DOM update is passed as domUpdateFunction
+						*/
+						function initFromPersistedElseDefault(viewModelKey, defaultValue, domUpdateFunction) {
+
+							/* 
+							newValue or fall back to default
+							*/
+							let newValue = defaultValue;
+							const localStorageKey = `delflow.${viewModelKey}`;
+							if (localStorage.getItem(localStorageKey) === null) {
+								console.log(`Nothing persisted in localStorage for ${localStorageKey}, using default ${defaultValue}`);
+							} else {
+								newValue = localStorage.getItem(localStorageKey);
+								try {
+									newValue = JSON.parse(newValue);
+								} catch (err) {
+									console.error(`parsing fail for ${localStorageKey} so will reset it to default VM value:`, err);
+									localStorage.removeItem(localStorageKey);
+									newValue = defaultValue
+									persistViewModelValue(viewModelKey, newValue);
+								}
+								console.log(`Loaded ${localStorageKey} from localStorage:`, newValue)
+							}
+
+							/* 
+							set newValue using passed domUpdateFunction
+							*/
+							if (domUpdateFunction === undefined) {
+								console.error(`initFromPersistedElseDefault called without domUpdateFunction for key ${viewModelKey}`);
+								return;
+							}
+							domUpdateFunction(viewModelKey, newValue);
+
+							/* 
+							issue a change event from element
+							*/
+							betterFireChangeEvent(viewModelKey);
+						}
+
+						/* 
+						strategies for updating a dom element
+						passed as domUpdateFunction to initFromPersistedElseDefault
+						*/
+						function updateForNamedElement(viewModelKey, newValue) {
+							const nameAttr = viewModelKey;
+							const element = document.querySelector(`[name="${nameAttr}"]`);
+							if (!element) {
+								console.error(`updateForNamedElement found no element with name="${nameAttr}"`);
+								return;
+							}
+							element.value = newValue;
+							console.info(`Updated named element for ${viewModelKey} to value:`, newValue);
+						}
+
+						function updaterForSetOfCheckboxesWithName(name) {
+							return function (viewModelKey, newValue) {
+								if (newValue === undefined || newValue === null) {
+									console.error(`updateForSetOfInputs called with undefined or null newValue for key ${viewModelKey}`);
+									return;
+								}
+								if (!Array.isArray(newValue)) {
+									console.error(`expected a []string equivalent for updater ${viewModelKey}:`, newValue);
+									return;
+								}
+								/* 
+									There should be a number of checkboxes wit hthe given name.
+									We get the sparse []string of values that should be checked
+								*/
+								const checkboxes = document.querySelectorAll(`input[name="${name}"][type="checkbox"]`);
+								for (const checkbox of checkboxes) {
+									if (!checkbox.value) {
+										console.error(`Checkbox with name="${name}" has no value attribute`);
+										continue;
+									}
+									if (newValue.includes(checkbox.value)) {
+										if (!checkbox.checked) {
+											checkbox.checked = true;
+											console.info(`Checked checkbox for ${viewModelKey} with value:`, checkbox.value);
+										}
+									} else {
+										if (checkbox.checked) {
+											checkbox.checked = false;
+											console.info(`Unchecked checkbox for ${viewModelKey} with value:`, checkbox.value);
+										}
+									}
+								}
+								console.info(`Updated all checkboxes for ${viewModelKey} to values:`, newValue);
+							}
+						}
+
+						function updaterForSetOfInputsWithPrefix(prefix) {
+							/* 
+								close over prefix
+							*/
+							return function (viewModelKey, newValue) {
+								if (newValue === undefined || newValue === null) {
+									console.error(`updateForSetOfInputs called with undefined or null newValue for key ${viewModelKey}`);
+									return;
+								}
+								if (typeof newValue !== 'object') {
+									console.error(`updateForSetOfInputs called with non-object newValue for key ${viewModelKey}:`, newValue);
+									return;
+								}
+								if (Array.isArray(newValue)) {
+									console.error(`updateForSetOfInputs called with an array for key ${viewModelKey}:`, newValue);
+									return;
+								}
+								if (!(Object.values(newValue).every(value => typeof value === 'string'))) {
+									console.error(`updateForSetOfInputs called with non-string values for key ${viewModelKey}:`, newValue);
+									return;
+								}
+								/* 
+								Having verified that newValue is map[string]string equivalent,
+								update each corresponding input element,
+								found by prefixed name
+								*/
+								for (const [key, value] of Object.entries(newValue)) {
+									const element = document.querySelector(`input[name="${prefix}${key}"]`);
+									if (!element) {
+										console.error(`updateForSetOfInputs found no input with name="${prefix}${key}"`);
+										continue;
+									}
+									if (element.value === value) {
+										continue; // No change needed
+									}
+									element.value = value;
+									console.info(`Part of ${viewModelKey} updated input for ${prefix}${key} to value:`, value);
+								}
+								console.info(`Updated all element for ${viewModelKey} to value:`, newValue);
+							}
+						}
+
+						/* 
+						call with JSON always
+						*/
+						function persistViewModelValue(viewModelKey, newValueJSON) {
+							const localStorageKey = `delflow.${viewModelKey}`;
+							try {
+								const actualData = JSON.parse(newValueJSON);
+								localStorage.setItem(localStorageKey, newValueJSON);
+								console.info(`Persisted ${viewModelKey} to localStorage:`, actualData);
+							} catch (err) {
+								console.error(`persistViewModelValue called with invalid JSON for ${viewModelKey}:`, newValueJSON, err);
+								return;
+							}
+						}
+
+						/* 
+						call with JSON always
+						*/
+						function persistViewModelValueSubfield(viewModelKey, key, value) {
+							const localStorageKey = `delflow.${viewModelKey}`;
+							const existingValueJSON = localStorage.getItem(localStorageKey);
+							let existingValue = JSON.parse(existingValueJSON || "{}");
+							existingValue[key] = value;
+							const newValueJSON = JSON.stringify(existingValue);
+							localStorage.setItem(localStorageKey, newValueJSON);
+							console.info(`Persisted ${viewModelKey}.${key} to localStorage:`, existingValue);
+						}
+
+						/* 
+					Attach this to the elements chat change the value
+					not sure, might be better to post events
+					*/
+						function persistViewModelChangeFromElement(element) {
+							console.warn(`change handled setting ${element.name} to ${element.value}`);
+							if (element.value === "") {
+								console.warn(`refusing to persist empty string`)
+								return
+							}
+							const nameAttr = element.getAttribute("name");
+							if (!nameAttr) {
+								console.error("persistViewModelKeyValue el has no name attribute", el);
+								return;
+							}
+							const value = JSON.stringify(element.value);
+							persistViewModelValue(nameAttr, value);
+						}
+					</script>
+					<script>
+						console.log("ViewModel init appliedFilters")
+						initFromPersistedElseDefault("applied-filters", {}, updaterForSetOfInputsWithPrefix("filter-"));
+					</script>
+				</section>
+				<div class="flex"><label for="data-selection-toggle" class="peer"><input id="data-selection-toggle" type="checkbox" class="hidden">
+						<div id="data-selection-button">
+							<div class="px-3 py-1 rounded-sm shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500 active:bg-neutral-400 active:border-neutral-300">Data Selection</div>
+						</div>
+					</label>
+					<div class="
+	hidden peer-has-checked:block
+	fixed
+	z-300
+	top-20 right-20
+	ring-8 ring-black/10
+	border-4 border-neutral-500 shadow-xl rounded-lg
+	min-w-0 w-md
+	">
+						<div class="flex flex-col max-h-[50vh]">
+							<header class="flex-initial w-full px-4 py-2 bg-neutral-500 flex items-center justify-between select-none">
+								<h2 class="font-bold">Data Selection</h2><label for="data-selection-toggle" class="px-3 py-1 rounded-sm shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500 active:bg-neutral-400 active:border-neutral-300">×</label>
+							</header>
+							<div class="grow overflow-y-auto overscroll-none">
+								<div class="text-white bg-neutral-800  p-4 border-neutral-300">
+									<div class="space-y-4">
+										<h1 class="font-bold">Orders</h1>
+										<section id="vm-order-category" class="w-full"><select name="order-category" onchange="persistViewModelChangeFromElement(this)" class="bg-neutral-800 text-neutral-200 border-neutral-600 focus:ring-2 focus:ring-blue-500 p-2 rounded">
+												<option value="*" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Show All</option>
+												<option value="mo/db" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">MO and DB</option>
+												<option value="so" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">SO</option>
+											</select>
+											<script>
+												initFromPersistedElseDefault("order-category", "mo/db", updateForNamedElement);
+											</script>
+										</section>
+										<section class="w-full">
+											<h1 class="font-bold">Specific List</h1>
+											<div id="whitelist-paste-area-orderno">
+												<p class="font-medium" style="font-variant: all-small-caps;">Order Number</p>
+												<div class="grid gap-2 grid-cols-[auto_8rem]"><textarea class="appearance-none px-3 py-2 bg-neutral-50 active:bg-white border border-neutral-400 w-full inset-shadow-sm/15 focus:outline-hidden text-black font-mono text-sm" placeholder="Paste values here, one per line..." name="orderno"></textarea> <button hx-post="/valueset" hx-target="#whitelist-field-orderno" hx-swap="outerHTML" hx-include="previous textarea" class="rounded-sm shadow-sm active:inset-shadow-sm/15 active:shadow-none border border-neutral-300 px-4 py-2 bg-neutral-200 hover:bg-neutral-100 active:bg-neutral-300 font-bold text-neutral-800 hover:text-neutral-900">Apply</button></div>
+											</div>
+											<div id="whitelist-paste-area-ltype">
+												<p class="font-medium" style="font-variant: all-small-caps;">Lift Type</p>
+												<div class="grid gap-2 grid-cols-[auto_8rem]"><textarea class="appearance-none px-3 py-2 bg-neutral-50 active:bg-white border border-neutral-400 w-full inset-shadow-sm/15 focus:outline-hidden text-black font-mono text-sm" placeholder="Paste values here, one per line..." name="ltype"></textarea> <button hx-post="/valueset" hx-target="#whitelist-field-ltype" hx-swap="outerHTML" hx-include="previous textarea" class="rounded-sm shadow-sm active:inset-shadow-sm/15 active:shadow-none border border-neutral-300 px-4 py-2 bg-neutral-200 hover:bg-neutral-100 active:bg-neutral-300 font-bold text-neutral-800 hover:text-neutral-900">Apply</button></div>
+											</div>
+											<div id="whitelist-paste-area-lsize">
+												<p class="font-medium" style="font-variant: all-small-caps;">Platform Size</p>
+												<div class="grid gap-2 grid-cols-[auto_8rem]"><textarea class="appearance-none px-3 py-2 bg-neutral-50 active:bg-white border border-neutral-400 w-full inset-shadow-sm/15 focus:outline-hidden text-black font-mono text-sm" placeholder="Paste values here, one per line..." name="lsize"></textarea> <button hx-post="/valueset" hx-target="#whitelist-field-lsize" hx-swap="outerHTML" hx-include="previous textarea" class="rounded-sm shadow-sm active:inset-shadow-sm/15 active:shadow-none border border-neutral-300 px-4 py-2 bg-neutral-200 hover:bg-neutral-100 active:bg-neutral-300 font-bold text-neutral-800 hover:text-neutral-900">Apply</button></div>
+											</div>
+											<div id="vm-applied-whitelists"><input id="whitelist-field-orderno" type="hidden" hx-patch="/vm/applied-filters" hx-trigger="change, keyup changed delay:1500ms" name="whitelist-orderno" value="" class="appearance-none px-3 py-2 bg-neutral-50 active:bg-white border border-neutral-400 w-full inset-shadow-sm/15 focus:outline-hidden bg-neutral-800 text-neutral-200 border-neutral-600 focus:ring-2 focus:ring-blue-500 p-1 rounded ml-2"><input id="whitelist-field-ltype" type="hidden" hx-patch="/vm/applied-filters" hx-trigger="change, keyup changed delay:1500ms" name="whitelist-ltype" value="" class="appearance-none px-3 py-2 bg-neutral-50 active:bg-white border border-neutral-400 w-full inset-shadow-sm/15 focus:outline-hidden bg-neutral-800 text-neutral-200 border-neutral-600 focus:ring-2 focus:ring-blue-500 p-1 rounded ml-2"><input id="whitelist-field-lsize" type="hidden" hx-patch="/vm/applied-filters" hx-trigger="change, keyup changed delay:1500ms" name="whitelist-lsize" value="" class="appearance-none px-3 py-2 bg-neutral-50 active:bg-white border border-neutral-400 w-full inset-shadow-sm/15 focus:outline-hidden bg-neutral-800 text-neutral-200 border-neutral-600 focus:ring-2 focus:ring-blue-500 p-1 rounded ml-2">
+												<script>
+													initFromPersistedElseDefault("applied-whitelists", {}, updaterForSetOfInputsWithPrefix("whitelist-"));
+												</script>
+											</div>
+										</section>
+										<h1 class="font-bold">Completeness</h1>
+										<section id="vm-completeness-category" class="w-full"><select name="completeness-category" onchange="persistViewModelChangeFromElement(this)" class="bg-neutral-800 text-neutral-200 border-neutral-600 focus:ring-2 focus:ring-blue-500 p-2 rounded">
+												<option value="*" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Show All</option>
+												<option value="all" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">All Done</option>
+												<option value="notall" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Not All Done</option>
+												<option value="only101remains" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Only 101 Remains</option>
+											</select>
+											<script>
+												initFromPersistedElseDefault("completeness-category", "*", updateForNamedElement);
+											</script>
+										</section>
+										<h1 class="font-bold">Model</h1>
+										<section id="vm-model-category" class="w-full"><select name="model-category" onchange="persistViewModelChangeFromElement(this)" class="bg-neutral-800 text-neutral-200 border-neutral-600 focus:ring-2 focus:ring-blue-500 p-2 rounded">
+												<option value="*" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Show All</option>
+												<option value="not-tfl" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Not TFL</option>
+											</select>
+											<script>
+												initFromPersistedElseDefault("model-category", "*", updateForNamedElement);
+											</script>
+										</section>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="flex"><label for="view-options-toggle" class="peer px-3 py-1 rounded-sm shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500 active:bg-neutral-400 active:border-neutral-300"><input id="view-options-toggle" type="checkbox" class="hidden">
+						<p>Visible Columns</p>
+					</label>
+					<div class="
+		hidden peer-has-checked:block
+		fixed
+		z-300
+		top-20 right-20
+		ring-8 ring-black/10
+		border-4 border-neutral-500 shadow-xl rounded-lg
+		min-w-0 w-md
+		">
+						<div class="flex flex-col max-h-[50vh]">
+							<header class="flex-initial w-full px-4 py-2 bg-neutral-500 flex items-center justify-between select-none">
+								<h2 class="font-bold">Visible Columns</h2><label for="view-options-toggle" class="px-3 py-1 rounded-sm shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500 active:bg-neutral-400 active:border-neutral-300">×</label>
+							</header>
+							<div class="grow overflow-y-auto overscroll-none">
+								<div class="text-white bg-neutral-800  p-4 border-neutral-300">
+									<div class="space-y-4">
+										<section id="vm-visible-columns" class="w-full">
+											<script>
+												function fireChangeEvent(viewModelKey) {
+													const nameAttr = viewModelKey;
+													const element = document.querySelector(`[name="${nameAttr}"]`);
+													if (!element) {
+														console.error(`fireChangeEvent: could not find element with name ${nameAttr}`);
+														return;
+													}
+													element.dispatchEvent(new Event('change', {
+														bubbles: true,
+													}));
+												}
+
+												/* 
+													a better way?
+												*/
+												function betterFireChangeEvent(viewModelKey) {
+													const element = document.querySelector(`#vm-${viewModelKey}`);
+													if (!element) {
+														console.error(`betterFireChangeEvent: could not find element ${nameAttr}`);
+														return;
+													}
+													element.dispatchEvent(new Event('change', {
+														bubbles: true,
+													}));
+													console.info(`Fired change event for ${viewModelKey} on element`, element);
+												}
+
+												/* 
+												runs when we render the viewmodel DOM truth field
+												updates DOM and fires change;
+												strategy for DOM update is passed as domUpdateFunction
+												*/
+												function initFromPersistedElseDefault(viewModelKey, defaultValue, domUpdateFunction) {
+
+													/* 
+													newValue or fall back to default
+													*/
+													let newValue = defaultValue;
+													const localStorageKey = `delflow.${viewModelKey}`;
+													if (localStorage.getItem(localStorageKey) === null) {
+														console.log(`Nothing persisted in localStorage for ${localStorageKey}, using default ${defaultValue}`);
+													} else {
+														newValue = localStorage.getItem(localStorageKey);
+														try {
+															newValue = JSON.parse(newValue);
+														} catch (err) {
+															console.error(`parsing fail for ${localStorageKey} so will reset it to default VM value:`, err);
+															localStorage.removeItem(localStorageKey);
+															newValue = defaultValue
+															persistViewModelValue(viewModelKey, newValue);
+														}
+														console.log(`Loaded ${localStorageKey} from localStorage:`, newValue)
+													}
+
+													/* 
+													set newValue using passed domUpdateFunction
+													*/
+													if (domUpdateFunction === undefined) {
+														console.error(`initFromPersistedElseDefault called without domUpdateFunction for key ${viewModelKey}`);
+														return;
+													}
+													domUpdateFunction(viewModelKey, newValue);
+
+													/* 
+													issue a change event from element
+													*/
+													betterFireChangeEvent(viewModelKey);
+												}
+
+												/* 
+												strategies for updating a dom element
+												passed as domUpdateFunction to initFromPersistedElseDefault
+												*/
+												function updateForNamedElement(viewModelKey, newValue) {
+													const nameAttr = viewModelKey;
+													const element = document.querySelector(`[name="${nameAttr}"]`);
+													if (!element) {
+														console.error(`updateForNamedElement found no element with name="${nameAttr}"`);
+														return;
+													}
+													element.value = newValue;
+													console.info(`Updated named element for ${viewModelKey} to value:`, newValue);
+												}
+
+												function updaterForSetOfCheckboxesWithName(name) {
+													return function (viewModelKey, newValue) {
+														if (newValue === undefined || newValue === null) {
+															console.error(`updateForSetOfInputs called with undefined or null newValue for key ${viewModelKey}`);
+															return;
+														}
+														if (!Array.isArray(newValue)) {
+															console.error(`expected a []string equivalent for updater ${viewModelKey}:`, newValue);
+															return;
+														}
+														/* 
+															There should be a number of checkboxes wit hthe given name.
+															We get the sparse []string of values that should be checked
+														*/
+														const checkboxes = document.querySelectorAll(`input[name="${name}"][type="checkbox"]`);
+														for (const checkbox of checkboxes) {
+															if (!checkbox.value) {
+																console.error(`Checkbox with name="${name}" has no value attribute`);
+																continue;
+															}
+															if (newValue.includes(checkbox.value)) {
+																if (!checkbox.checked) {
+																	checkbox.checked = true;
+																	console.info(`Checked checkbox for ${viewModelKey} with value:`, checkbox.value);
+																}
+															} else {
+																if (checkbox.checked) {
+																	checkbox.checked = false;
+																	console.info(`Unchecked checkbox for ${viewModelKey} with value:`, checkbox.value);
+																}
+															}
+														}
+														console.info(`Updated all checkboxes for ${viewModelKey} to values:`, newValue);
+													}
+												}
+
+												function updaterForSetOfInputsWithPrefix(prefix) {
+													/* 
+														close over prefix
+													*/
+													return function (viewModelKey, newValue) {
+														if (newValue === undefined || newValue === null) {
+															console.error(`updateForSetOfInputs called with undefined or null newValue for key ${viewModelKey}`);
+															return;
+														}
+														if (typeof newValue !== 'object') {
+															console.error(`updateForSetOfInputs called with non-object newValue for key ${viewModelKey}:`, newValue);
+															return;
+														}
+														if (Array.isArray(newValue)) {
+															console.error(`updateForSetOfInputs called with an array for key ${viewModelKey}:`, newValue);
+															return;
+														}
+														if (!(Object.values(newValue).every(value => typeof value === 'string'))) {
+															console.error(`updateForSetOfInputs called with non-string values for key ${viewModelKey}:`, newValue);
+															return;
+														}
+														/* 
+														Having verified that newValue is map[string]string equivalent,
+														update each corresponding input element,
+														found by prefixed name
+														*/
+														for (const [key, value] of Object.entries(newValue)) {
+															const element = document.querySelector(`input[name="${prefix}${key}"]`);
+															if (!element) {
+																console.error(`updateForSetOfInputs found no input with name="${prefix}${key}"`);
+																continue;
+															}
+															if (element.value === value) {
+																continue; // No change needed
+															}
+															element.value = value;
+															console.info(`Part of ${viewModelKey} updated input for ${prefix}${key} to value:`, value);
+														}
+														console.info(`Updated all element for ${viewModelKey} to value:`, newValue);
+													}
+												}
+
+												/* 
+												call with JSON always
+												*/
+												function persistViewModelValue(viewModelKey, newValueJSON) {
+													const localStorageKey = `delflow.${viewModelKey}`;
+													try {
+														const actualData = JSON.parse(newValueJSON);
+														localStorage.setItem(localStorageKey, newValueJSON);
+														console.info(`Persisted ${viewModelKey} to localStorage:`, actualData);
+													} catch (err) {
+														console.error(`persistViewModelValue called with invalid JSON for ${viewModelKey}:`, newValueJSON, err);
+														return;
+													}
+												}
+
+												/* 
+												call with JSON always
+												*/
+												function persistViewModelValueSubfield(viewModelKey, key, value) {
+													const localStorageKey = `delflow.${viewModelKey}`;
+													const existingValueJSON = localStorage.getItem(localStorageKey);
+													let existingValue = JSON.parse(existingValueJSON || "{}");
+													existingValue[key] = value;
+													const newValueJSON = JSON.stringify(existingValue);
+													localStorage.setItem(localStorageKey, newValueJSON);
+													console.info(`Persisted ${viewModelKey}.${key} to localStorage:`, existingValue);
+												}
+
+												/* 
+											Attach this to the elements chat change the value
+											not sure, might be better to post events
+											*/
+												function persistViewModelChangeFromElement(element) {
+													console.warn(`change handled setting ${element.name} to ${element.value}`);
+													if (element.value === "") {
+														console.warn(`refusing to persist empty string`)
+														return
+													}
+													const nameAttr = element.getAttribute("name");
+													if (!nameAttr) {
+														console.error("persistViewModelKeyValue el has no name attribute", el);
+														return;
+													}
+													const value = JSON.stringify(element.value);
+													persistViewModelValue(nameAttr, value);
+												}
+											</script>
+											<script>
+												function dropReorder(event) {
+													event.preventDefault();
+													const draggedId = event.dataTransfer.getData("text/plain");
+													const draggedEl = document.getElementById(draggedId);
+
+													// The drop target is the element this event handler is on
+													const dropTarget = event.target.closest("label");
+													//console.log("Dropped", draggedEl, "on", dropTarget);
+
+													// Don't do anything if dropping on itself
+													if (draggedEl.id === dropTarget.id) {
+														return;
+													}
+
+													// Prepend the dragged element before the drop target
+													dropTarget.parentNode.insertBefore(draggedEl, dropTarget);
+												}
+											</script>
+											<p>Click to hide a column; drag and drop to change order</p>
+											<div class="flex space-x-2 w-full flex-wrap"> <input type="hidden" id="index" name="visible-columns" value="index" checked=""><label for="visible-checkbox-orderno">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Order Number</p><input type="checkbox" class="hidden" id="visible-checkbox-orderno" name="visible-columns" value="orderno" checked="">
+													</div>
+												</label> <label for="visible-checkbox-partno" draggable="true" id="draggable-partno" ondragstart="event.dataTransfer.setData(&quot;text/plain&quot;,event.target.id)" ondragover="event.preventDefault()" ondrop="dropReorder(event)">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Main Part Number</p><input type="checkbox" class="hidden" id="visible-checkbox-partno" name="visible-columns" value="partno" checked="">
+													</div>
+												</label> <label for="visible-checkbox-partdescription" draggable="true" id="draggable-partdescription" ondragstart="event.dataTransfer.setData(&quot;text/plain&quot;,event.target.id)" ondragover="event.preventDefault()" ondrop="dropReorder(event)">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Main Part Name</p><input type="checkbox" class="hidden" id="visible-checkbox-partdescription" name="visible-columns" value="partdescription" checked="">
+													</div>
+												</label> <label for="visible-checkbox-qc" draggable="true" id="draggable-qc" ondragstart="event.dataTransfer.setData(&quot;text/plain&quot;,event.target.id)" ondragover="event.preventDefault()" ondrop="dropReorder(event)">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Quality Control</p><input type="checkbox" class="hidden" id="visible-checkbox-qc" name="visible-columns" value="qc" checked="">
+													</div>
+												</label> <label for="visible-checkbox-mostartd" draggable="true" id="draggable-mostartd" ondragstart="event.dataTransfer.setData(&quot;text/plain&quot;,event.target.id)" ondragover="event.preventDefault()" ondrop="dropReorder(event)">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Manuf. Start</p><input type="checkbox" class="hidden" id="visible-checkbox-mostartd" name="visible-columns" value="mostartd" checked="">
+													</div>
+												</label> <label for="visible-checkbox-moendd" draggable="true" id="draggable-moendd" ondragstart="event.dataTransfer.setData(&quot;text/plain&quot;,event.target.id)" ondragover="event.preventDefault()" ondrop="dropReorder(event)">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Manuf. End</p><input type="checkbox" class="hidden" id="visible-checkbox-moendd" name="visible-columns" value="moendd" checked="">
+													</div>
+												</label> <label for="visible-checkbox-moclearing" draggable="true" id="draggable-moclearing" ondragstart="event.dataTransfer.setData(&quot;text/plain&quot;,event.target.id)" ondragover="event.preventDefault()" ondrop="dropReorder(event)">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Missing Materials</p><input type="checkbox" class="hidden" id="visible-checkbox-moclearing" name="visible-columns" value="moclearing" checked="">
+													</div>
+												</label> <label for="visible-checkbox-conation" draggable="true" id="draggable-conation" ondragstart="event.dataTransfer.setData(&quot;text/plain&quot;,event.target.id)" ondragover="event.preventDefault()" ondrop="dropReorder(event)">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Customer Country</p><input type="checkbox" class="hidden" id="visible-checkbox-conation" name="visible-columns" value="conation" checked="">
+													</div>
+												</label> <label for="visible-checkbox-finishd" draggable="true" id="draggable-finishd" ondragstart="event.dataTransfer.setData(&quot;text/plain&quot;,event.target.id)" ondragover="event.preventDefault()" ondrop="dropReorder(event)">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Finish Date</p><input type="checkbox" class="hidden" id="visible-checkbox-finishd" name="visible-columns" value="finishd" checked="">
+													</div>
+												</label> <label for="visible-checkbox-rxinsp" draggable="true" id="draggable-rxinsp" ondragstart="event.dataTransfer.setData(&quot;text/plain&quot;,event.target.id)" ondragover="event.preventDefault()" ondrop="dropReorder(event)">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Receiving Inspection</p><input type="checkbox" class="hidden" id="visible-checkbox-rxinsp" name="visible-columns" value="rxinsp" checked="">
+													</div>
+												</label> <label for="visible-checkbox-summary">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Summary</p><input type="checkbox" class="hidden" id="visible-checkbox-summary" name="visible-columns" value="summary" checked="">
+													</div>
+												</label></div>
+											<p class="mt-4">Click a column to add it to the table</p>
+											<div class="flex space-x-2 w-full flex-wrap"><label for="visible-checkbox-whteam">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Remaining on Finished</p><input type="checkbox" class="hidden" id="visible-checkbox-whteam" name="visible-columns" value="whteam">
+													</div>
+												</label><label for="visible-checkbox-motyped">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Order Type</p><input type="checkbox" class="hidden" id="visible-checkbox-motyped" name="visible-columns" value="motyped">
+													</div>
+												</label><label for="visible-checkbox-ltype">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Lift Type</p><input type="checkbox" class="hidden" id="visible-checkbox-ltype" name="visible-columns" value="ltype">
+													</div>
+												</label><label for="visible-checkbox-color">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Color</p><input type="checkbox" class="hidden" id="visible-checkbox-color" name="visible-columns" value="color">
+													</div>
+												</label><label for="visible-checkbox-lsize">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Platform Size</p><input type="checkbox" class="hidden" id="visible-checkbox-lsize" name="visible-columns" value="lsize">
+													</div>
+												</label><label for="visible-checkbox-shaftsize">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Shaft Size</p><input type="checkbox" class="hidden" id="visible-checkbox-shaftsize" name="visible-columns" value="shaftsize">
+													</div>
+												</label><label for="visible-checkbox-doorqty">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Door Quantity</p><input type="checkbox" class="hidden" id="visible-checkbox-doorqty" name="visible-columns" value="doorqty">
+													</div>
+												</label><label for="visible-checkbox-stops">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Stops</p><input type="checkbox" class="hidden" id="visible-checkbox-stops" name="visible-columns" value="stops">
+													</div>
+												</label><label for="visible-checkbox-button">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Press Button</p><input type="checkbox" class="hidden" id="visible-checkbox-button" name="visible-columns" value="button">
+													</div>
+												</label><label for="visible-checkbox-auditd">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Approved Date</p><input type="checkbox" class="hidden" id="visible-checkbox-auditd" name="visible-columns" value="auditd">
+													</div>
+												</label><label for="visible-checkbox-batchno">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Batch</p><input type="checkbox" class="hidden" id="visible-checkbox-batchno" name="visible-columns" value="batchno">
+													</div>
+												</label><label for="visible-checkbox-prodd">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Production Date</p><input type="checkbox" class="hidden" id="visible-checkbox-prodd" name="visible-columns" value="prodd">
+													</div>
+												</label><label for="visible-checkbox-office">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Office</p><input type="checkbox" class="hidden" id="visible-checkbox-office" name="visible-columns" value="office">
+													</div>
+												</label><label for="visible-checkbox-userremark">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">User Remark</p><input type="checkbox" class="hidden" id="visible-checkbox-userremark" name="visible-columns" value="userremark">
+													</div>
+												</label><label for="visible-checkbox-addnote">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Additional Note</p><input type="checkbox" class="hidden" id="visible-checkbox-addnote" name="visible-columns" value="addnote">
+													</div>
+												</label><label for="visible-checkbox-conum">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Customer Order</p><input type="checkbox" class="hidden" id="visible-checkbox-conum" name="visible-columns" value="conum">
+													</div>
+												</label><label for="visible-checkbox-coname">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Customer Name</p><input type="checkbox" class="hidden" id="visible-checkbox-coname" name="visible-columns" value="coname">
+													</div>
+												</label><label for="visible-checkbox-coincoterms">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Incoterms</p><input type="checkbox" class="hidden" id="visible-checkbox-coincoterms" name="visible-columns" value="coincoterms">
+													</div>
+												</label><label for="visible-checkbox-coshipd">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Ship By</p><input type="checkbox" class="hidden" id="visible-checkbox-coshipd" name="visible-columns" value="coshipd">
+													</div>
+												</label><label for="visible-checkbox-cod">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Ordered At</p><input type="checkbox" class="hidden" id="visible-checkbox-cod" name="visible-columns" value="cod">
+													</div>
+												</label><label for="visible-checkbox-costatus">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Customer Status</p><input type="checkbox" class="hidden" id="visible-checkbox-costatus" name="visible-columns" value="costatus">
+													</div>
+												</label><label for="visible-checkbox-comma">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Comment A</p><input type="checkbox" class="hidden" id="visible-checkbox-comma" name="visible-columns" value="comma">
+													</div>
+												</label><label for="visible-checkbox-commb">
+													<div class="flex justify-between items-center py-2 mt-2 border border-neutral-400 not-has-checked:border-dashed hover:bg-neutral-800 has-checked:bg-neutral-700 px-3 py-2 select-none">
+														<p class="font-medium" style="font-variant: all-small-caps;">Comment B</p><input type="checkbox" class="hidden" id="visible-checkbox-commb" name="visible-columns" value="commb">
+													</div>
+												</label></div>
+										</section>
+										<section id="vm-expanded-row" class="w-full hidden"><input type="text" name="expanded-row" value=""></section>
+										<section id="vm-sort-key" class="w-full hidden"><select id="sort-key-dropdown" name="sort-key" onchange="persistViewModelChangeFromElement(this)" class="bg-neutral-800 text-neutral-200 border-neutral-600 focus:ring-2 focus:ring-blue-500 p-2 rounded">
+												<option value="orderno" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Order Number</option>
+												<option value="-orderno" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Order Number</option>
+												<option value="partno" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Main Part Number</option>
+												<option value="-partno" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Main Part Number</option>
+												<option value="partdescription" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Main Part Name</option>
+												<option value="-partdescription" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Main Part Name</option>
+												<option value="qc" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Quality Control</option>
+												<option value="-qc" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Quality Control</option>
+												<option value="mostartd" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Manuf. Start</option>
+												<option value="-mostartd" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Manuf. Start</option>
+												<option value="moendd" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Manuf. End</option>
+												<option value="-moendd" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Manuf. End</option>
+												<option value="motyped" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Order Type</option>
+												<option value="-motyped" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Order Type</option>
+												<option value="ltype" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Lift Type</option>
+												<option value="-ltype" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Lift Type</option>
+												<option value="color" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Color</option>
+												<option value="-color" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Color</option>
+												<option value="lsize" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Platform Size</option>
+												<option value="-lsize" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Platform Size</option>
+												<option value="shaftsize" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Shaft Size</option>
+												<option value="-shaftsize" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Shaft Size</option>
+												<option value="doorqty" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Door Quantity</option>
+												<option value="-doorqty" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Door Quantity</option>
+												<option value="stops" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Stops</option>
+												<option value="-stops" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Stops</option>
+												<option value="button" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Press Button</option>
+												<option value="-button" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Press Button</option>
+												<option value="auditd" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Approved Date</option>
+												<option value="-auditd" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Approved Date</option>
+												<option value="finishd" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Finish Date</option>
+												<option value="-finishd" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Finish Date</option>
+												<option value="batchno" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Batch</option>
+												<option value="-batchno" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Batch</option>
+												<option value="prodd" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Production Date</option>
+												<option value="-prodd" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Production Date</option>
+												<option value="office" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Office</option>
+												<option value="-office" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Office</option>
+												<option value="userremark" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">User Remark</option>
+												<option value="-userremark" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">User Remark</option>
+												<option value="addnote" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Additional Note</option>
+												<option value="-addnote" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Additional Note</option>
+												<option value="conation" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Customer Country</option>
+												<option value="-conation" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Customer Country</option>
+												<option value="conum" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Customer Order</option>
+												<option value="-conum" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Customer Order</option>
+												<option value="coname" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Customer Name</option>
+												<option value="-coname" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Customer Name</option>
+												<option value="coincoterms" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Incoterms</option>
+												<option value="-coincoterms" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Incoterms</option>
+												<option value="coshipd" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Ship By</option>
+												<option value="-coshipd" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Ship By</option>
+												<option value="cod" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Ordered At</option>
+												<option value="-cod" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Ordered At</option>
+												<option value="costatus" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Customer Status</option>
+												<option value="-costatus" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Customer Status</option>
+												<option value="comma" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Comment A</option>
+												<option value="-comma" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Comment A</option>
+												<option value="commb" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Comment B</option>
+												<option value="-commb" class="bg-neutral-800 text-neutral-200 hover:bg-neutral-700">Comment B</option>
+											</select>
+											<script>
+												initFromPersistedElseDefault("sort-key", "orderno", updateForNamedElement);
+											</script>
+										</section>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<script>
+					document.body.addEventListener('htmx:configRequest', function (ev) {
+						if (ev.detail.path.startsWith('/export/')) { // Modified to catch all /export/ paths
+							// Prevent HTMX from making the AJAX request
+							ev.preventDefault();
+
+							// ev.detail.parameters is typically an object like {param1: value1, param2: value2}
+							// URLSearchParams can take such an object directly in its constructor,
+							// or an array of arrays [key, value], or a string.
+							let params;
+							if (typeof ev.detail.parameters === 'string') {
+								params = new URLSearchParams(ev.detail.parameters);
+							} else if (ev.detail.parameters instanceof URLSearchParams) {
+								params = ev.detail.parameters;
+							} else {
+								// Assume it's an object {key: value, ...} or {key: [value1, value2], ...}
+								params = new URLSearchParams();
+								for (const key in ev.detail.parameters) {
+									if (Object.prototype.hasOwnProperty.call(ev.detail.parameters, key)) {
+										const value = ev.detail.parameters[key];
+										if (Array.isArray(value)) {
+											value.forEach(v => params.append(key, v));
+										} else {
+											params.append(key, value);
+										}
+									}
+								}
+							}
+
+							const url = ev.detail.path + '?' + params.toString();
+
+							// Trigger the download by navigating to the URL
+							window.location.href = url;
+						}
+					});
+				</script>
+				<div class="relative flex z-100"><label for="export-menu-toggle" class="px-3 py-1 rounded-sm shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500 active:bg-neutral-400 active:border-neutral-300">
+						<p>Export...</p><input type="checkbox" id="export-menu-toggle" class="peer hidden">
+						<div class="absolute right-0 z-10 mt-2 w-48 rounded-md bg-neutral-800 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none hidden peer-checked:block">
+							<div class="py-1"><a href="#" class="text-neutral-200 block px-4 py-2 hover:bg-neutral-700" hx-get="/export/all.xlsx" hx-include="[id^='vm-']" hx-trigger="click" onclick="document.getElementById(&quot;export-menu-toggle&quot;).checked = false">Export Overview</a> <a href="#" class="text-neutral-200 block px-4 py-2 hover:bg-neutral-700" hx-get="/export/issues.xlsx" hx-include="[id^='vm-']" hx-trigger="click" onclick="document.getElementById(&quot;export-menu-toggle&quot;).checked = false">Export Issues</a></div>
+						</div>
+					</label></div>
+				<div class="flex items-center">
+					<p class="px-3 py-1 border-l border-y rounded-l-sm border-neutral-500">Kerry</p><button class="px-3 py-1  shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none rounded-r-sm border-y border-r border-neutral-500" hx-delete="/sessions">
+						<p>Log out</p>
+					</button>
+				</div>
+			</div>
+		</header>
+		<div class="bg-neutral-800 px-4 py-2 flex items-center gap-2"><span id="ai-spinner" class="htmx-indicator text-neutral-400"><svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+					<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+					<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+				</svg></span> <input id="ai-prompt-input" type="text" name="ai-prompt" placeholder="Ask AI example: visa ordrar som ska vara färdiga 2025-11-01" class="flex-1 px-3 py-1 rounded bg-neutral-700 text-white border border-neutral-600 placeholder-neutral-400 disabled:opacity-50 disabled:cursor-not-allowed" hx-post="/ai/tabletransform" hx-trigger="keyup[key=='Enter']" hx-include="[id^='vm-']" hx-indicator="#ai-spinner" hx-disabled-elt="#ai-prompt-input, #ai-prompt-button"> <button id="ai-prompt-button" type="button" class="px-4 py-1 text-white hover:bg-neutral-800 rounded-full cursor-pointer border border-neutral-600 disabled:opacity-50 disabled:cursor-not-allowed" hx-post="/ai/tabletransform" hx-include="#ai-prompt-input, [id^='vm-']" hx-indicator="#ai-spinner" hx-disabled-elt="#ai-prompt-input, #ai-prompt-button">Ask AI</button></div>
+		<div id="table-wrapper" hx-get="/tables/main" hx-trigger="load, change from:#vm-visible-columns, drop from:#vm-visible-columns, change from:#vm-order-category, change from:#vm-completeness-category, change from:#vm-model-category" hx-include="[id^='vm-']" class="w-full h-full overflow-hidden">
+			<div class="overflow-auto w-full h-full bg-neutral-600 flex flex-col">
+				<div id="table-header" class="flex-initial sticky top-0 z-20">
+					<div class="inline-grid min-w-full grid-cols-[auto_auto_1fr] auto-rows-[(minmax(0,50px)))] bg-neutral-600">
+						<div class="sticky left-0 z-10">
+							<div class="h-full grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(4,50px);">
+								<div id="header-index" class="text-white bg-neutral-700 h-full has-[.sort-chosen]:bg-gradient-to-b has-[.sort-chosen]:from-neutral-600 has-[.sort-chosen]:via-neutral-500 has-[.sort-chosen]:to-neutral-500 has-[.sort-chosen]:inner-shadow-md shadow-white inset-ring inset-ring-neutral-600 hover:inset-ring-neutral-400 relative max-h-16 hover:w-max min-w-auto hover:z-100 hover:border-r-8 border-neutral-800/50 hover:-mr-[8px]" style="grid-column-start: span 1;">
+									<div class="relative w-full h-full hover:z-100">
+										<div class="px-3 flex items-center space-x-2 justify-between select-none py-2">
+											<p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">#</p>
+										</div>
+									</div>
+								</div>
+								<div id="header-orderno" class="text-white bg-neutral-700 h-full has-[.sort-chosen]:bg-gradient-to-b has-[.sort-chosen]:from-neutral-600 has-[.sort-chosen]:via-neutral-500 has-[.sort-chosen]:to-neutral-500 has-[.sort-chosen]:inner-shadow-md shadow-white inset-ring inset-ring-neutral-600 hover:inset-ring-neutral-400 relative max-h-16 hover:w-max min-w-auto hover:z-100 hover:border-r-8 border-neutral-800/50 hover:-mr-[8px]" style="grid-column-start: span 3;">
+									<div class="relative w-full h-full hover:z-100">
+										<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+											<p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Order Number</p>
+											<div id="sort-button-orderno" class="peer">
+												<form hx-patch="/vm/sort-key" hx-include="this"><input type="hidden" name="expanded-row" value=""> <button class="absolute inset-0" type="submit" name="sort-key" value="orderno"></button></form>
+												<p class="opacity-25">▲</p>
+											</div>
+										</div>
+										<div class="flex w-full relative pb-2" hx-get="/filterfield/orderno" hx-trigger="load, change from:#vm-applied-filters" hx-include="#vm-applied-filters">
+											<div class="relative w-full"><input hx-patch="/vm/applied-filters" hx-trigger="change, keyup changed delay:1500ms" type="text" placeholder="Filter..." name="filter-orderno" class="w-full z-110 peer focus:ring-0 focus:bg-neutral-300 not-placeholder-shown:text-yellow-300 focus:text-black inner-shadow-md px-3" value="" hx-sync="next button"> <button hx-patch="/vm/applied-filters" name="filter-orderno" value="" hx-trigger="click, keyup[key=='Escape'] from:(previous input)" class="peer-placeholder-shown:hidden absolute right-0 bg-yellow-400 px-3 z-110 text-black">×</button></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(24,50px);">
+							<div id="header-partno" class="text-white bg-neutral-700 h-full has-[.sort-chosen]:bg-gradient-to-b has-[.sort-chosen]:from-neutral-600 has-[.sort-chosen]:via-neutral-500 has-[.sort-chosen]:to-neutral-500 has-[.sort-chosen]:inner-shadow-md shadow-white inset-ring inset-ring-neutral-600 hover:inset-ring-neutral-400 relative max-h-16 hover:w-max min-w-auto hover:z-100 hover:border-r-8 border-neutral-800/50 hover:-mr-[8px]" style="grid-column-start: span 3;">
+								<div class="relative w-full h-full hover:z-100">
+									<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+										<p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Main Part Number</p>
+										<div id="sort-button-partno" class="peer">
+											<form hx-patch="/vm/sort-key" hx-include="this"><input type="hidden" name="expanded-row" value=""> <button class="absolute inset-0" type="submit" name="sort-key" value="partno"></button></form>
+											<p class="opacity-25">▲</p>
+										</div>
+									</div>
+									<div class="flex w-full relative pb-2" hx-get="/filterfield/partno" hx-trigger="load, change from:#vm-applied-filters" hx-include="#vm-applied-filters">
+										<div class="relative w-full"><input hx-patch="/vm/applied-filters" hx-trigger="change, keyup changed delay:1500ms" type="text" placeholder="Filter..." name="filter-partno" class="w-full z-110 peer focus:ring-0 focus:bg-neutral-300 not-placeholder-shown:text-yellow-300 focus:text-black inner-shadow-md px-3" value="" hx-sync="next button"> <button hx-patch="/vm/applied-filters" name="filter-partno" value="" hx-trigger="click, keyup[key=='Escape'] from:(previous input)" class="peer-placeholder-shown:hidden absolute right-0 bg-yellow-400 px-3 z-110 text-black">×</button></div>
+									</div>
+								</div>
+							</div>
+							<div id="header-partdescription" class="text-white bg-neutral-700 h-full has-[.sort-chosen]:bg-gradient-to-b has-[.sort-chosen]:from-neutral-600 has-[.sort-chosen]:via-neutral-500 has-[.sort-chosen]:to-neutral-500 has-[.sort-chosen]:inner-shadow-md shadow-white inset-ring inset-ring-neutral-600 hover:inset-ring-neutral-400 relative max-h-16 hover:w-max min-w-auto hover:z-100 hover:border-r-8 border-neutral-800/50 hover:-mr-[8px]" style="grid-column-start: span 3;">
+								<div class="relative w-full h-full hover:z-100">
+									<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+										<p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Main Part Name</p>
+										<div id="sort-button-partdescription" class="peer">
+											<form hx-patch="/vm/sort-key" hx-include="this"><input type="hidden" name="expanded-row" value=""> <button class="absolute inset-0" type="submit" name="sort-key" value="partdescription"></button></form>
+											<p class="opacity-25">▲</p>
+										</div>
+									</div>
+									<div class="flex w-full relative pb-2" hx-get="/filterfield/partdescription" hx-trigger="load, change from:#vm-applied-filters" hx-include="#vm-applied-filters">
+										<div class="relative w-full"><input hx-patch="/vm/applied-filters" hx-trigger="change, keyup changed delay:1500ms" type="text" placeholder="Filter..." name="filter-partdescription" class="w-full z-110 peer focus:ring-0 focus:bg-neutral-300 not-placeholder-shown:text-yellow-300 focus:text-black inner-shadow-md px-3" value="" hx-sync="next button"> <button hx-patch="/vm/applied-filters" name="filter-partdescription" value="" hx-trigger="click, keyup[key=='Escape'] from:(previous input)" class="peer-placeholder-shown:hidden absolute right-0 bg-yellow-400 px-3 z-110 text-black">×</button></div>
+									</div>
+								</div>
+							</div>
+							<div id="header-qc" class="text-white bg-neutral-700 h-full has-[.sort-chosen]:bg-gradient-to-b has-[.sort-chosen]:from-neutral-600 has-[.sort-chosen]:via-neutral-500 has-[.sort-chosen]:to-neutral-500 has-[.sort-chosen]:inner-shadow-md shadow-white inset-ring inset-ring-neutral-600 hover:inset-ring-neutral-400 relative max-h-16 hover:w-max min-w-auto hover:z-100 hover:border-r-8 border-neutral-800/50 hover:-mr-[8px]" style="grid-column-start: span 2;">
+								<div class="relative w-full h-full hover:z-100">
+									<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+										<p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Quality Control</p>
+										<div id="sort-button-qc" class="peer">
+											<form hx-patch="/vm/sort-key" hx-include="this"><input type="hidden" name="expanded-row" value=""> <button class="absolute inset-0" type="submit" name="sort-key" value="qc"></button></form>
+											<p class="opacity-25">▲</p>
+										</div>
+									</div>
+									<div class="flex w-full relative pb-2" hx-get="/filterfield/qc" hx-trigger="load, change from:#vm-applied-filters" hx-include="#vm-applied-filters">
+										<div class="relative w-full"><select hx-patch="/vm/applied-filters" name="filter-qc" class="appearance-none w-full z-110 peer focus:ring-0 focus:bg-neutral-300 focus:text-black inner-shadow-md px-3 text-white/50">
+												<option value="" selected="">Filter...</option>
+												<option value="some">With Issue</option>
+												<option value="none">Without Issue</option>
+											</select></div>
+									</div>
+								</div>
+							</div>
+							<div id="header-mostartd" class="text-white bg-neutral-700 h-full has-[.sort-chosen]:bg-gradient-to-b has-[.sort-chosen]:from-neutral-600 has-[.sort-chosen]:via-neutral-500 has-[.sort-chosen]:to-neutral-500 has-[.sort-chosen]:inner-shadow-md shadow-white inset-ring inset-ring-neutral-600 hover:inset-ring-neutral-400 relative max-h-16 hover:w-max min-w-auto hover:z-100 hover:border-r-8 border-neutral-800/50 hover:-mr-[8px]" style="grid-column-start: span 3;">
+								<div class="relative w-full h-full hover:z-100">
+									<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+										<p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Manuf. Start</p>
+										<div id="sort-button-mostartd" class="peer">
+											<form hx-patch="/vm/sort-key" hx-include="this"><input type="hidden" name="expanded-row" value=""> <button class="absolute inset-0" type="submit" name="sort-key" value="mostartd"></button></form>
+											<p class="opacity-25">▲</p>
+										</div>
+									</div>
+									<div class="flex w-full relative pb-2" hx-get="/filterfield/mostartd" hx-trigger="load, change from:#vm-applied-filters" hx-include="#vm-applied-filters">
+										<div class="relative w-full"><input hx-patch="/vm/applied-filters" hx-trigger="change" type="text" placeholder="Filter..." name="filter-mostartd" class="w-full z-110 text-sm peer focus:ring-0 focus:bg-neutral-300 not-placeholder-shown:text-yellow-300 focus:text-black inner-shadow-md px-3" value="" hx-sync="next button"> <button hx-patch="/vm/applied-filters" name="filter-mostartd" value="" hx-trigger="click, keyup[key=='Escape'] from:(previous input)" class="peer-placeholder-shown:hidden absolute right-0 bg-yellow-400 px-3 z-120 text-black">X</button>
+											<div class="absolute z-230 top-full w-96 shadow-xl">
+												<div hx-get="/twocalendars/mostartd" hx-trigger="focus from:(previous input), input from:(previous input)" hx-include="previous input"></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div id="header-moendd" class="text-white bg-neutral-700 h-full has-[.sort-chosen]:bg-gradient-to-b has-[.sort-chosen]:from-neutral-600 has-[.sort-chosen]:via-neutral-500 has-[.sort-chosen]:to-neutral-500 has-[.sort-chosen]:inner-shadow-md shadow-white inset-ring inset-ring-neutral-600 hover:inset-ring-neutral-400 relative max-h-16 hover:w-max min-w-auto hover:z-100 hover:border-r-8 border-neutral-800/50 hover:-mr-[8px]" style="grid-column-start: span 3;">
+								<div class="relative w-full h-full hover:z-100">
+									<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+										<p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Manuf. End</p>
+										<div id="sort-button-moendd" class="peer">
+											<form hx-patch="/vm/sort-key" hx-include="this"><input type="hidden" name="expanded-row" value=""> <button class="absolute inset-0" type="submit" name="sort-key" value="moendd"></button></form>
+											<p class="opacity-25">▲</p>
+										</div>
+									</div>
+									<div class="flex w-full relative pb-2" hx-get="/filterfield/moendd" hx-trigger="load, change from:#vm-applied-filters" hx-include="#vm-applied-filters">
+										<div class="relative w-full"><input hx-patch="/vm/applied-filters" hx-trigger="change" type="text" placeholder="Filter..." name="filter-moendd" class="w-full z-110 text-sm peer focus:ring-0 focus:bg-neutral-300 not-placeholder-shown:text-yellow-300 focus:text-black inner-shadow-md px-3" value="" hx-sync="next button"> <button hx-patch="/vm/applied-filters" name="filter-moendd" value="" hx-trigger="click, keyup[key=='Escape'] from:(previous input)" class="peer-placeholder-shown:hidden absolute right-0 bg-yellow-400 px-3 z-120 text-black">X</button>
+											<div class="absolute z-230 top-full w-96 shadow-xl">
+												<div hx-get="/twocalendars/moendd" hx-trigger="focus from:(previous input), input from:(previous input)" hx-include="previous input"></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div id="header-moclearing" class="text-white bg-neutral-700 h-full has-[.sort-chosen]:bg-gradient-to-b has-[.sort-chosen]:from-neutral-600 has-[.sort-chosen]:via-neutral-500 has-[.sort-chosen]:to-neutral-500 has-[.sort-chosen]:inner-shadow-md shadow-white inset-ring inset-ring-neutral-600 hover:inset-ring-neutral-400 relative max-h-16 hover:w-max min-w-auto hover:z-100 hover:border-r-8 border-neutral-800/50 hover:-mr-[8px]" style="grid-column-start: span 2;">
+								<div class="relative w-full h-full hover:z-100">
+									<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+										<p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Missing Materials</p>
+									</div>
+									<div class="flex w-full relative pb-2" hx-get="/filterfield/moclearing" hx-trigger="load, change from:#vm-applied-filters" hx-include="#vm-applied-filters">
+										<div class="relative w-full"><select hx-patch="/vm/applied-filters" name="filter-moclearing" class="appearance-none w-full z-110 peer focus:ring-0 focus:bg-neutral-300 focus:text-black inner-shadow-md px-3 text-white/50">
+												<option value="" selected="">Filter...</option>
+												<option value="some">With Issue</option>
+												<option value="none">Without Issue</option>
+											</select></div>
+									</div>
+								</div>
+							</div>
+							<div id="header-conation" class="text-white bg-neutral-700 h-full has-[.sort-chosen]:bg-gradient-to-b has-[.sort-chosen]:from-neutral-600 has-[.sort-chosen]:via-neutral-500 has-[.sort-chosen]:to-neutral-500 has-[.sort-chosen]:inner-shadow-md shadow-white inset-ring inset-ring-neutral-600 hover:inset-ring-neutral-400 relative max-h-16 hover:w-max min-w-auto hover:z-100 hover:border-r-8 border-neutral-800/50 hover:-mr-[8px]" style="grid-column-start: span 3;">
+								<div class="relative w-full h-full hover:z-100">
+									<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+										<p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Customer Country</p>
+										<div id="sort-button-conation" class="peer">
+											<form hx-patch="/vm/sort-key" hx-include="this"><input type="hidden" name="expanded-row" value=""> <button class="absolute inset-0" type="submit" name="sort-key" value="conation"></button></form>
+											<p class="opacity-25">▲</p>
+										</div>
+									</div>
+									<div class="flex w-full relative pb-2" hx-get="/filterfield/conation" hx-trigger="load, change from:#vm-applied-filters" hx-include="#vm-applied-filters">
+										<div class="relative w-full"><input hx-patch="/vm/applied-filters" hx-trigger="change" type="text" placeholder="Filter..." name="filter-conation" class="w-full z-110 text-sm peer focus:ring-0 focus:bg-neutral-300 not-placeholder-shown:text-yellow-300 focus:text-black inner-shadow-md px-3" value="" hx-sync="next button"> <button hx-patch="/vm/applied-filters" name="filter-conation" value="" hx-trigger="click, keyup[key=='Escape'] from:(previous input)" class="peer-placeholder-shown:hidden absolute right-0 bg-yellow-400 px-3 z-120 text-black">X</button>
+											<div class="absolute z-230 top-full w-96 shadow-xl">
+												<div hx-get="/picker/conation" hx-trigger="focus from:(previous input), input from:(previous input)" hx-include="previous input"></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div id="header-finishd" class="text-white bg-neutral-700 h-full has-[.sort-chosen]:bg-gradient-to-b has-[.sort-chosen]:from-neutral-600 has-[.sort-chosen]:via-neutral-500 has-[.sort-chosen]:to-neutral-500 has-[.sort-chosen]:inner-shadow-md shadow-white inset-ring inset-ring-neutral-600 hover:inset-ring-neutral-400 relative max-h-16 hover:w-max min-w-auto hover:z-100 hover:border-r-8 border-neutral-800/50 hover:-mr-[8px]" style="grid-column-start: span 3;">
+								<div class="relative w-full h-full hover:z-100">
+									<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+										<p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Finish Date</p>
+										<div id="sort-button-finishd" class="peer">
+											<form hx-patch="/vm/sort-key" hx-include="this"><input type="hidden" name="expanded-row" value=""> <button class="absolute inset-0" type="submit" name="sort-key" value="finishd"></button></form>
+											<p class="sort-chosen">▼</p>
+										</div>
+									</div>
+									<div class="flex w-full relative pb-2" hx-get="/filterfield/finishd" hx-trigger="load, change from:#vm-applied-filters" hx-include="#vm-applied-filters">
+										<div class="relative w-full"><input hx-patch="/vm/applied-filters" hx-trigger="change" type="text" placeholder="Filter..." name="filter-finishd" class="w-full z-110 text-sm peer focus:ring-0 focus:bg-neutral-300 not-placeholder-shown:text-yellow-300 focus:text-black inner-shadow-md px-3" value="...2026-02-28" hx-sync="next button"> <button hx-patch="/vm/applied-filters" name="filter-finishd" value="" hx-trigger="click, keyup[key=='Escape'] from:(previous input)" class="peer-placeholder-shown:hidden absolute right-0 bg-yellow-400 px-3 z-120 text-black">X</button>
+											<div class="absolute z-230 top-full w-96 shadow-xl">
+												<div hx-get="/twocalendars/finishd" hx-trigger="focus from:(previous input), input from:(previous input)" hx-include="previous input"></div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div id="header-rxinsp" class="text-white bg-neutral-700 h-full has-[.sort-chosen]:bg-gradient-to-b has-[.sort-chosen]:from-neutral-600 has-[.sort-chosen]:via-neutral-500 has-[.sort-chosen]:to-neutral-500 has-[.sort-chosen]:inner-shadow-md shadow-white inset-ring inset-ring-neutral-600 hover:inset-ring-neutral-400 relative max-h-16 hover:w-max min-w-auto hover:z-100 hover:border-r-8 border-neutral-800/50 hover:-mr-[8px]" style="grid-column-start: span 2;">
+								<div class="relative w-full h-full hover:z-100">
+									<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+										<p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Receiving Inspection</p>
+									</div>
+									<div class="flex w-full relative pb-2" hx-get="/filterfield/rxinsp" hx-trigger="load, change from:#vm-applied-filters" hx-include="#vm-applied-filters">
+										<div class="relative w-full"><select hx-patch="/vm/applied-filters" name="filter-rxinsp" class="appearance-none w-full z-110 peer focus:ring-0 focus:bg-neutral-300 focus:text-black inner-shadow-md px-3 text-white/50">
+												<option value="" selected="">Filter...</option>
+												<option value="some">With Issue</option>
+												<option value="none">Without Issue</option>
+											</select></div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="sticky right-0 z-10">
+							<div class="grid grid-cols-[repeat(8,minmax(50px,1fr))] auto-rows-[(minmax(0,50px)))] h-full">
+								<div id="header-summary" class="text-white bg-neutral-700 h-full has-[.sort-chosen]:bg-gradient-to-b has-[.sort-chosen]:from-neutral-600 has-[.sort-chosen]:via-neutral-500 has-[.sort-chosen]:to-neutral-500 has-[.sort-chosen]:inner-shadow-md shadow-white inset-ring inset-ring-neutral-600 hover:inset-ring-neutral-400 relative max-h-16 hover:w-max min-w-auto hover:z-100 hover:border-r-8 border-neutral-800/50 hover:-mr-[8px]" style="grid-column-start: span 8;">
+									<div class="relative w-full h-full hover:z-100">
+										<div class="px-3 flex items-center space-x-2 justify-between select-none py-2">
+											<p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Summary</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div id="rows-wrapper" class="grow inline-grid min-w-full grid-cols-subgrid relative col-span-full h-full peer space-y-2 content-start bg-neutral-600" hx-get="/tables/main/rows" hx-trigger="load, change from:#vm-applied-filters, change from:#vm-sort-key, change from:#vm-applied-whitelists" hx-include="[id^='vm-']">
+					<script>
+						function fireChangeEvent(viewModelKey) {
+							const nameAttr = viewModelKey;
+							const element = document.querySelector(`[name="${nameAttr}"]`);
+							if (!element) {
+								console.error(`fireChangeEvent: could not find element with name ${nameAttr}`);
+								return;
+							}
+							element.dispatchEvent(new Event('change', {
+								bubbles: true,
+							}));
+						}
+
+						/* 
+							a better way?
+						*/
+						function betterFireChangeEvent(viewModelKey) {
+							const element = document.querySelector(`#vm-${viewModelKey}`);
+							if (!element) {
+								console.error(`betterFireChangeEvent: could not find element ${nameAttr}`);
+								return;
+							}
+							element.dispatchEvent(new Event('change', {
+								bubbles: true,
+							}));
+							console.info(`Fired change event for ${viewModelKey} on element`, element);
+						}
+
+						/* 
+						runs when we render the viewmodel DOM truth field
+						updates DOM and fires change;
+						strategy for DOM update is passed as domUpdateFunction
+						*/
+						function initFromPersistedElseDefault(viewModelKey, defaultValue, domUpdateFunction) {
+
+							/* 
+							newValue or fall back to default
+							*/
+							let newValue = defaultValue;
+							const localStorageKey = `delflow.${viewModelKey}`;
+							if (localStorage.getItem(localStorageKey) === null) {
+								console.log(`Nothing persisted in localStorage for ${localStorageKey}, using default ${defaultValue}`);
+							} else {
+								newValue = localStorage.getItem(localStorageKey);
+								try {
+									newValue = JSON.parse(newValue);
+								} catch (err) {
+									console.error(`parsing fail for ${localStorageKey} so will reset it to default VM value:`, err);
+									localStorage.removeItem(localStorageKey);
+									newValue = defaultValue
+									persistViewModelValue(viewModelKey, newValue);
+								}
+								console.log(`Loaded ${localStorageKey} from localStorage:`, newValue)
+							}
+
+							/* 
+							set newValue using passed domUpdateFunction
+							*/
+							if (domUpdateFunction === undefined) {
+								console.error(`initFromPersistedElseDefault called without domUpdateFunction for key ${viewModelKey}`);
+								return;
+							}
+							domUpdateFunction(viewModelKey, newValue);
+
+							/* 
+							issue a change event from element
+							*/
+							betterFireChangeEvent(viewModelKey);
+						}
+
+						/* 
+						strategies for updating a dom element
+						passed as domUpdateFunction to initFromPersistedElseDefault
+						*/
+						function updateForNamedElement(viewModelKey, newValue) {
+							const nameAttr = viewModelKey;
+							const element = document.querySelector(`[name="${nameAttr}"]`);
+							if (!element) {
+								console.error(`updateForNamedElement found no element with name="${nameAttr}"`);
+								return;
+							}
+							element.value = newValue;
+							console.info(`Updated named element for ${viewModelKey} to value:`, newValue);
+						}
+
+						function updaterForSetOfCheckboxesWithName(name) {
+							return function (viewModelKey, newValue) {
+								if (newValue === undefined || newValue === null) {
+									console.error(`updateForSetOfInputs called with undefined or null newValue for key ${viewModelKey}`);
+									return;
+								}
+								if (!Array.isArray(newValue)) {
+									console.error(`expected a []string equivalent for updater ${viewModelKey}:`, newValue);
+									return;
+								}
+								/* 
+									There should be a number of checkboxes wit hthe given name.
+									We get the sparse []string of values that should be checked
+								*/
+								const checkboxes = document.querySelectorAll(`input[name="${name}"][type="checkbox"]`);
+								for (const checkbox of checkboxes) {
+									if (!checkbox.value) {
+										console.error(`Checkbox with name="${name}" has no value attribute`);
+										continue;
+									}
+									if (newValue.includes(checkbox.value)) {
+										if (!checkbox.checked) {
+											checkbox.checked = true;
+											console.info(`Checked checkbox for ${viewModelKey} with value:`, checkbox.value);
+										}
+									} else {
+										if (checkbox.checked) {
+											checkbox.checked = false;
+											console.info(`Unchecked checkbox for ${viewModelKey} with value:`, checkbox.value);
+										}
+									}
+								}
+								console.info(`Updated all checkboxes for ${viewModelKey} to values:`, newValue);
+							}
+						}
+
+						function updaterForSetOfInputsWithPrefix(prefix) {
+							/* 
+								close over prefix
+							*/
+							return function (viewModelKey, newValue) {
+								if (newValue === undefined || newValue === null) {
+									console.error(`updateForSetOfInputs called with undefined or null newValue for key ${viewModelKey}`);
+									return;
+								}
+								if (typeof newValue !== 'object') {
+									console.error(`updateForSetOfInputs called with non-object newValue for key ${viewModelKey}:`, newValue);
+									return;
+								}
+								if (Array.isArray(newValue)) {
+									console.error(`updateForSetOfInputs called with an array for key ${viewModelKey}:`, newValue);
+									return;
+								}
+								if (!(Object.values(newValue).every(value => typeof value === 'string'))) {
+									console.error(`updateForSetOfInputs called with non-string values for key ${viewModelKey}:`, newValue);
+									return;
+								}
+								/* 
+								Having verified that newValue is map[string]string equivalent,
+								update each corresponding input element,
+								found by prefixed name
+								*/
+								for (const [key, value] of Object.entries(newValue)) {
+									const element = document.querySelector(`input[name="${prefix}${key}"]`);
+									if (!element) {
+										console.error(`updateForSetOfInputs found no input with name="${prefix}${key}"`);
+										continue;
+									}
+									if (element.value === value) {
+										continue; // No change needed
+									}
+									element.value = value;
+									console.info(`Part of ${viewModelKey} updated input for ${prefix}${key} to value:`, value);
+								}
+								console.info(`Updated all element for ${viewModelKey} to value:`, newValue);
+							}
+						}
+
+						/* 
+						call with JSON always
+						*/
+						function persistViewModelValue(viewModelKey, newValueJSON) {
+							const localStorageKey = `delflow.${viewModelKey}`;
+							try {
+								const actualData = JSON.parse(newValueJSON);
+								localStorage.setItem(localStorageKey, newValueJSON);
+								console.info(`Persisted ${viewModelKey} to localStorage:`, actualData);
+							} catch (err) {
+								console.error(`persistViewModelValue called with invalid JSON for ${viewModelKey}:`, newValueJSON, err);
+								return;
+							}
+						}
+
+						/* 
+						call with JSON always
+						*/
+						function persistViewModelValueSubfield(viewModelKey, key, value) {
+							const localStorageKey = `delflow.${viewModelKey}`;
+							const existingValueJSON = localStorage.getItem(localStorageKey);
+							let existingValue = JSON.parse(existingValueJSON || "{}");
+							existingValue[key] = value;
+							const newValueJSON = JSON.stringify(existingValue);
+							localStorage.setItem(localStorageKey, newValueJSON);
+							console.info(`Persisted ${viewModelKey}.${key} to localStorage:`, existingValue);
+						}
+
+						/* 
+					Attach this to the elements chat change the value
+					not sure, might be better to post events
+					*/
+						function persistViewModelChangeFromElement(element) {
+							console.warn(`change handled setting ${element.name} to ${element.value}`);
+							if (element.value === "") {
+								console.warn(`refusing to persist empty string`)
+								return
+							}
+							const nameAttr = element.getAttribute("name");
+							if (!nameAttr) {
+								console.error("persistViewModelKeyValue el has no name attribute", el);
+								return;
+							}
+							const value = JSON.stringify(element.value);
+							persistViewModelValue(nameAttr, value);
+						}
+					</script>
+					<script>
+						persistViewModelValue("visible-columns", "[\"index\",\"orderno\",\"partno\",\"partdescription\",\"qc\",\"mostartd\",\"moendd\",\"moclearing\",\"conation\",\"finishd\",\"rxinsp\",\"summary\"]");
+					</script>
+					<div id="row-DB633553" class="">
+						<div class="inline-grid min-w-full grid-cols-[auto_auto_1fr] auto-rows-[(minmax(0,50px)))] bg-red-800 relative row odd:bg-neutral-50 even:bg-neutral-100 hover:z-101">
+							<div class="sticky left-0 z-10 bg-green-500/50 h-full">
+								<div class="h-full grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(4,50px);">
+									<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 1;"><button class="w-full h-full cursor-pointer" hx-trigger="click" hx-patch="/vm/expanded-row" name="expanded-row" value="DB633553@0">1</button></div>
+									<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+										<div class="relative hover:z-100 has-checked:z-100">
+											<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+												<p class="truncate ellipsis px-3 py-2 text-right">DB633553</p>
+											</div>
+											<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+												<div class="text-left bg-white/95 text-neutral-800 px-3 py-2 shadow-lg border-2 w-max z-20">DB633553</div>
+											</div>
+											<script>
+												function keepFromViewportRightEdge(tooltip) {
+													if (!tooltip) {
+														return;
+													}
+
+													/*
+														When tooltip would overflow the right viewport edge, transform it back to remain visible
+														Fractional pixels create fuzzy borders so round it
+														The .75rem = 3 tailwind units, matching the -mt-3 -ml-3 above
+													*/
+													const tooltipRect = tooltip.getBoundingClientRect();
+													const overflow = Math.round(tooltipRect.right - window.innerWidth);
+													if (overflow > 0) {
+														console.log(`tooltip overflow: ${overflow}px; adding transform`);
+														tooltip.style.transform = `translateX(calc(-${overflow}px - .75rem))`;
+													}
+												}
+											</script>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(24,50px);">
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+									<div class="relative hover:z-100 has-checked:z-100">
+										<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+											<p class="truncate ellipsis px-3 py-2 text-right">10V80AU-DB633553</p>
+										</div>
+										<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+											<div class="text-left bg-white/95 text-neutral-800 px-3 py-2 shadow-lg border-2 w-max z-20">10V80AU-DB633553</div>
+										</div>
+									</div>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+									<div class="relative hover:z-100 has-checked:z-100">
+										<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+											<p class="truncate ellipsis px-3 py-2 text-right">P1 Voyager V80 Upscale</p>
+										</div>
+										<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+											<div class="text-left bg-white/95 text-neutral-800 px-3 py-2 shadow-lg border-2 w-max z-20">P1 Voyager V80 Upscale</div>
+										</div>
+									</div>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 2;">
+									<div class="flex items-center space-x-2 justify-end">
+										<div class="relative hover:z-100 has-checked:z-100">
+											<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+												<div class="p-1 bg-green-300 text-green-900 border-green-900">
+													<div class="p-1 bg-green-300 text-green-900 border-green-900 border border-dotted inset-shadow-md inset-shadow-black/10">
+														<p class="min-w-[2rem] text-center">0</p>
+													</div>
+												</div>
+											</div>
+											<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+												<div class="shadow-lg border-2 w-max p-4 bg-green-300 text-green-900 border-green-900">
+													<div class="bg-white/90 text-black py-4 space-y-2">
+														<h3 class="font-bold px-4">0 quality control cases</h3>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+									<p class="truncate ellipsis px-3 py-2 text-right">2026-02-27</p>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+									<p class="truncate ellipsis px-3 py-2 text-right">2026-02-28</p>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 2;">
+									<div class="relative h-full flex items-center space-x-2 justify-end">
+										<p class="font-medium text-sm text-neutral-700"> </p>
+										<div class="relative hover:z-100 has-checked:z-100">
+											<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+												<div class="p-1 bg-green-300 text-green-900 border-green-900">
+													<div class="p-1 bg-green-300 text-green-900 border-green-900 border border-dotted inset-shadow-md inset-shadow-black/10">
+														<p class="min-w-[2rem] text-center">0</p>
+													</div>
+												</div>
+											</div>
+											<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+												<div class="shadow-lg border-2 w-max p-4 bg-green-300 text-green-900 border-green-900">
+													<div class="bg-white/90 text-black py-4 space-y-2">
+														<header class="space-x-2 flex justify-between px-4">
+															<h3 class="font-bold">No items require attention</h3>
+														</header>
+														<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+									<div class="relative hover:z-100 h-full flex items-center space-x-2 justify-between pl-3">
+										<div class="flex-1 group truncate">
+											<p class="truncate ellipsis">Sweden</p>
+											<div class="hidden hover:block group-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+												<div class="text-left bg-white/95 text-neutral-800 px-3 py-2 shadow-lg border-2 w-max z-20">
+													<p>Sweden</p>
+													<p>中华人民共和国</p>
+													<p>SE</p>
+												</div>
+											</div>
+										</div>
+										<div class="flex-initial h-10 w-10"><img class="inset-0 aspect-square object-contain border-4 border-white" src="/flags/se"></div>
+									</div>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+									<p class="truncate ellipsis px-3 py-2 text-right">2026-02-28</p>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 2;">
+									<div class="relative h-full flex items-center space-x-2 justify-end">
+										<div class="relative hover:z-100 has-checked:z-100">
+											<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+												<div class="p-1 bg-green-300 text-green-900 border-green-900">
+													<div class="p-1 bg-green-300 text-green-900 border-green-900 border border-dotted inset-shadow-md inset-shadow-black/10">
+														<p class="min-w-[2rem] text-center">0</p>
+													</div>
+												</div>
+											</div>
+											<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+												<div class="shadow-lg border-2 w-max p-4 bg-green-300 text-green-900 border-green-900">
+													<div class="bg-white/90 text-black py-4 space-y-2">
+														<header class="space-x-2 flex justify-between px-4">
+															<h3 class="font-bold">No items require attention</h3>
+														</header>
+														<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="sticky right-0 z-10 bg-white">
+								<div class="grid grid-cols-[repeat(8,minmax(50px,1fr))] auto-rows-[(minmax(0,50px)))]">
+									<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 8;">
+										<div class="flex h-full flex-wrap gap-1 p-1 content-start justify-start">
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-yellow-300 text-yellow-800 border-yellow-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">10V80AU-DB633553</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">10V80AU-DB633553</p>
+															<p>P1 Voyager V80 Upscale</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00092</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00092</p>
+															<p>Guide rail screw processing</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-yellow-300 text-yellow-800 border-yellow-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00130</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00130</p>
+															<p>Single leaf assembly 900X2100 l opening I1 &amp; I2</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00618</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00618</p>
+															<p>Candybox platform Model infinity</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00620</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00620</p>
+															<p>Steel plate summary infinity</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00621</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00621</p>
+															<p>Glass summary infinity</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00622</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00622</p>
+															<p>Shaft outsourced summary infinity</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF01946</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF01946</p>
+															<p>P1 single frame assembly C side l opening 1500X2100( ground floor with hall door light V80</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF01948</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF01948</p>
+															<p>P1 single frame assembly C side l opening 1500X2100 non ground floor with hall door light V80</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF02935</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF02935</p>
+															<p>P1 ES Upscale platform assembly 1500X900 Infinity</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-yellow-300 text-yellow-800 border-yellow-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF03182</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF03182</p>
+															<p>Infinity platform Model COP 519X175X88 P1 Standard</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF03939-1500X900</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF03939-1500X900</p>
+															<p>Carpet 1500X900 I2 ES P1 / P2</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div id="row-DB530628" class="">
+						<div class="inline-grid min-w-full grid-cols-[auto_auto_1fr] auto-rows-[(minmax(0,50px)))] bg-red-800 relative row odd:bg-neutral-50 even:bg-neutral-100 hover:z-101">
+							<div class="sticky left-0 z-10 bg-green-500/50 h-full">
+								<div class="h-full grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(4,50px);">
+									<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 1;"><button class="w-full h-full cursor-pointer" hx-trigger="click" hx-patch="/vm/expanded-row" name="expanded-row" value="DB530628@1">2</button></div>
+									<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+										<div class="relative hover:z-100 has-checked:z-100">
+											<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+												<p class="truncate ellipsis px-3 py-2 text-right">DB530628</p>
+											</div>
+											<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+												<div class="text-left bg-white/95 text-neutral-800 px-3 py-2 shadow-lg border-2 w-max z-20">DB530628</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(24,50px);">
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+									<div class="relative hover:z-100 has-checked:z-100">
+										<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+											<p class="truncate ellipsis px-3 py-2 text-right">10V80EL-DB530628</p>
+										</div>
+										<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+											<div class="text-left bg-white/95 text-neutral-800 px-3 py-2 shadow-lg border-2 w-max z-20">10V80EL-DB530628</div>
+										</div>
+									</div>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+									<div class="relative hover:z-100 has-checked:z-100">
+										<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+											<p class="truncate ellipsis px-3 py-2 text-right">P1 Voyager V80 Elegant</p>
+										</div>
+										<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+											<div class="text-left bg-white/95 text-neutral-800 px-3 py-2 shadow-lg border-2 w-max z-20">P1 Voyager V80 Elegant</div>
+										</div>
+									</div>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 2;">
+									<div class="flex items-center space-x-2 justify-end">
+										<div class="relative hover:z-100 has-checked:z-100">
+											<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+												<div class="p-1 bg-green-300 text-green-900 border-green-900">
+													<div class="p-1 bg-green-300 text-green-900 border-green-900 border border-dotted inset-shadow-md inset-shadow-black/10">
+														<p class="min-w-[2rem] text-center">0</p>
+													</div>
+												</div>
+											</div>
+											<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+												<div class="shadow-lg border-2 w-max p-4 bg-green-300 text-green-900 border-green-900">
+													<div class="bg-white/90 text-black py-4 space-y-2">
+														<h3 class="font-bold px-4">0 quality control cases</h3>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+									<p class="truncate ellipsis px-3 py-2 text-right">2026-02-27</p>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+									<p class="truncate ellipsis px-3 py-2 text-right">2026-02-28</p>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 2;">
+									<div class="relative h-full flex items-center space-x-2 justify-end">
+										<p class="font-medium text-sm text-neutral-700"> </p>
+										<div class="relative hover:z-100 has-checked:z-100">
+											<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+												<div class="p-1 bg-green-300 text-green-900 border-green-900">
+													<div class="p-1 bg-green-300 text-green-900 border-green-900 border border-dotted inset-shadow-md inset-shadow-black/10">
+														<p class="min-w-[2rem] text-center">0</p>
+													</div>
+												</div>
+											</div>
+											<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+												<div class="shadow-lg border-2 w-max p-4 bg-green-300 text-green-900 border-green-900">
+													<div class="bg-white/90 text-black py-4 space-y-2">
+														<header class="space-x-2 flex justify-between px-4">
+															<h3 class="font-bold">No items require attention</h3>
+														</header>
+														<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+									<div class="relative hover:z-100 h-full flex items-center space-x-2 justify-between pl-3">
+										<div class="flex-1 group truncate">
+											<p class="truncate ellipsis">Germany</p>
+											<div class="hidden hover:block group-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+												<div class="text-left bg-white/95 text-neutral-800 px-3 py-2 shadow-lg border-2 w-max z-20">
+													<p>Germany</p>
+													<p>泰国</p>
+													<p>DE</p>
+												</div>
+											</div>
+										</div>
+										<div class="flex-initial h-10 w-10"><img class="inset-0 aspect-square object-contain border-4 border-white" src="/flags/de"></div>
+									</div>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;">
+									<p class="truncate ellipsis px-3 py-2 text-right">2026-02-28</p>
+								</div>
+								<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 2;">
+									<div class="relative h-full flex items-center space-x-2 justify-end">
+										<div class="relative hover:z-100 has-checked:z-100">
+											<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+												<div class="p-1 bg-green-300 text-green-900 border-green-900">
+													<div class="p-1 bg-green-300 text-green-900 border-green-900 border border-dotted inset-shadow-md inset-shadow-black/10">
+														<p class="min-w-[2rem] text-center">0</p>
+													</div>
+												</div>
+											</div>
+											<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+												<div class="shadow-lg border-2 w-max p-4 bg-green-300 text-green-900 border-green-900">
+													<div class="bg-white/90 text-black py-4 space-y-2">
+														<header class="space-x-2 flex justify-between px-4">
+															<h3 class="font-bold">No items require attention</h3>
+														</header>
+														<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="sticky right-0 z-10 bg-white">
+								<div class="grid grid-cols-[repeat(8,minmax(50px,1fr))] auto-rows-[(minmax(0,50px)))]">
+									<div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 8;">
+										<div class="flex h-full flex-wrap gap-1 p-1 content-start justify-start">
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-yellow-300 text-yellow-800 border-yellow-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">10V80EL-DB530628</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">10V80EL-DB530628</p>
+															<p>P1 Voyager V80 Elegant</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00092</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00092</p>
+															<p>Guide rail screw processing</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00110</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00110</p>
+															<p>Double leaf assembly 600X2100 l half I1 &amp; I2</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-yellow-300 text-yellow-800 border-yellow-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00111</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00111</p>
+															<p>Double leaf assembly 600X2100 r half I1 &amp; I2</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-yellow-300 text-yellow-800 border-yellow-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00399</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00399</p>
+															<p>P1 double frame assembly B side 900X2100( ground floor wo hall door light V90 &amp; V80</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-yellow-300 text-yellow-800 border-yellow-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00416</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00416</p>
+															<p>P1 double frame assembly B side 900X2100 non ground floor wo hall door light V90 &amp; V80</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-yellow-300 text-yellow-800 border-yellow-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00618</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00618</p>
+															<p>Candybox platform Model infinity</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00620</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00620</p>
+															<p>Steel plate summary infinity</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00621</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00621</p>
+															<p>Glass summary infinity</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-blue-300 text-blue-800 border-blue-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF00622</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF00622</p>
+															<p>Shaft outsourced summary infinity</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-yellow-300 text-yellow-800 border-yellow-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF03017</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF03017</p>
+															<p>P1 S Elegant platform assembly 1500X900 Infinity</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-yellow-300 text-yellow-800 border-yellow-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF03182</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF03182</p>
+															<p>Infinity platform Model COP 519X175X88 P1 Standard</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											<div class="">
+												<div class="relative hover:z-100 has-checked:z-100">
+													<div class="peer" onmouseover="keepFromViewportRightEdge(this.nextElementSibling)">
+														<div class="px-2 py-1 border bg-yellow-300 text-yellow-800 border-yellow-700 font-mono font-bold text-sm max-w-32 truncate ellipsis hover:shadow-lg">SF03939-1500X900</div>
+													</div>
+													<div class="hidden hover:block peer-hover:block absolute top-full -mt-3 left-full -ml-3 max-h-[50vw] overflow-scroll overscroll-contain">
+														<div class="shadow-lg border-2 w-max p-4 bg-white/90">
+															<p class="font-mono font-bold text-sm">SF03939-1500X900</p>
+															<p>Carpet 1500X900 I2 ES P1 / P2</p>
+															<div class="bg-white/90 text-black py-4 space-y-2">
+																<header class="space-x-2 flex justify-between px-4">
+																	<h3 class="font-bold">No items require attention</h3>
+																</header>
+																<p class="px-4 py-2 text-neutral-500">Nothing to show here</p>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div hx-get="/tables/main/morerows?from=50" hx-trigger="intersect once, click" hx-swap="outerHTML" hx-include="[id^='vm-']" class="">
+						<p class="text-black/10">Load more from 50</p>
+					</div>
+				</div>
+			</div>
+			<div hx-get="/tables/main/rows/expanded" class="hidden" hx-trigger="change from:#vm-expanded-row" hx-include="[id^='vm-']"></div>
+			<div hx-ext="sse" sse-connect="/broker" class="hidden">
+				<div sse-swap="comment"></div>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>
