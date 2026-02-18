@@ -23,9 +23,43 @@
 			</nav>
 			<div class="flex-1 justify-end flex space-x-2 items-center">
 				<button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Flakplanera markerade ordrar</button>
+				<button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Urval</button>
+				<button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Synliga kolumner</button>
 				<button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Logga ut</button>
 			</div>
 		</header>
+		<div class="bg-neutral-800 px-4 py-2 flex items-center gap-2">
+			<!-- <span id="ai-spinner" class="htmx-indicator text-neutral-400">
+				<svg class="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+					<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+					<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+				</svg>
+			</span> -->
+			<input
+				id="ai-prompt-input"
+				type="text"
+				name="ai-prompt"
+				placeholder="Ask AI exempel: visa ordrar som ska fraktas 2026-02-25"
+				value="visa ordrar som ska skickas 2026-02-25"
+				class="flex-1 px-3 py-1 rounded bg-neutral-700 text-white border border-neutral-600 placeholder-neutral-400 disabled:opacity-50 disabled:cursor-not-allowed"
+				hx-post="/ai/tabletransform"
+				hx-trigger="keyup[key=='Enter']"
+				hx-include="[id^='vm-']"
+				hx-indicator="#ai-spinner"
+				hx-disabled-elt="#ai-prompt-input, #ai-prompt-button"
+			/>
+			<button
+				id="ai-prompt-button"
+				type="button"
+				class="px-4 py-1 text-white hover:bg-neutral-800 rounded-full cursor-pointer border border-neutral-600 disabled:opacity-50 disabled:cursor-not-allowed"
+				hx-post="/ai/tabletransform"
+				hx-include="#ai-prompt-input, [id^='vm-']"
+				hx-indicator="#ai-spinner"
+				hx-disabled-elt="#ai-prompt-input, #ai-prompt-button"
+			>
+				Ask AI
+			</button>
+		</div>
 		<main class="flex-1 bg-neutral-600 relative overflow-scroll">
 			<div class="max-w-full w-full relative">
 				<table class="relative max-w-full table-fixed w-full text-sm border-separate" style="border-spacing: 0 5px;">
@@ -95,14 +129,17 @@
 								</div>
 							</div>
 						</th>
-						<th class="w-36 border border-neutral-600 bg-neutral-700">
+						<th class="w-36 border border-neutral-600 bg-gradient-to-b from-neutral-600 via-neutral-500 to-neutral-500 shadow-white inset-ring inset-ring-neutral-600">
 							<div class="relative w-full h-full">
 								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
 									<p class="font-medium truncate" style="font-variant: all-small-caps;">Fraktdatum</p>
-									<p class="opacity-25">▲</p>
+									<p class="sort-chosen">▼</p>
 								</div>
 								<div class="pb-2 px-1">
-									<input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black">
+									<div class="relative w-full">
+										<input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black peer not-placeholder-shown:text-yellow-300" value="2026-02-25">
+										<button class="peer-placeholder-shown:hidden absolute right-0 top-0 bottom-0 bg-yellow-400 px-2 text-black border border-neutral-500">X</button>
+									</div>
 								</div>
 							</div>
 						</th>
