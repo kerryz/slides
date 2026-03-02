@@ -461,6 +461,6 @@ html.presentation-active body {
     font-size: 0.8rem;
     color: var(--color-gray);
     font-family: var(--font-sans);
-    z-index: 100;
+    z-index: 0;
     pointer-events: none;
 }
