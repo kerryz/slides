@@ -322,6 +322,18 @@
   .top-20 {
     top: calc(var(--spacing) * 20);
   }
+  .top-\[\%\] {
+    top: %;
+  }
+  .top-\[0\%\] {
+    top: 0%;
+  }
+  .top-\[15\%\] {
+    top: 15%;
+  }
+  .top-\[20\%\] {
+    top: 20%;
+  }
   .top-\[110\%\] {
     top: 110%;
   }
@@ -336,6 +348,9 @@
   }
   .right-64 {
     right: calc(var(--spacing) * 64);
+  }
+  .right-\[-40\%\] {
+    right: -40%;
   }
   .bottom-0 {
     bottom: calc(var(--spacing) * 0);
@@ -355,8 +370,38 @@
   .left-20 {
     left: calc(var(--spacing) * 20);
   }
+  .left-\[-0\%\] {
+    left: -0%;
+  }
   .left-\[-0px\] {
     left: -0px;
+  }
+  .left-\[-10\%\] {
+    left: -10%;
+  }
+  .left-\[-20\%\] {
+    left: -20%;
+  }
+  .left-\[-40\%\] {
+    left: -40%;
+  }
+  .left-\[-50\%\] {
+    left: -50%;
+  }
+  .left-\[-80\%\] {
+    left: -80%;
+  }
+  .left-\[0\%\] {
+    left: 0%;
+  }
+  .left-\[10\%\] {
+    left: 10%;
+  }
+  .left-\[30\%\] {
+    left: 30%;
+  }
+  .left-\[40\%\] {
+    left: 40%;
   }
   .left-\[50\%\] {
     left: 50%;
@@ -702,6 +747,12 @@
   }
   .w-110 {
     width: calc(var(--spacing) * 110);
+  }
+  .w-\[60\%\] {
+    width: 60%;
+  }
+  .w-\[90\%\] {
+    width: 90%;
   }
   .w-\[140\%\] {
     width: 140%;
@@ -1271,6 +1322,18 @@
   .bg-white {
     background-color: var(--color-white);
   }
+  .bg-white\/20 {
+    background-color: color-mix(in srgb, #FFFFFF 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+    }
+  }
+  .bg-white\/50 {
+    background-color: color-mix(in srgb, #FFFFFF 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 50%, transparent);
+    }
+  }
   .bg-white\/90 {
     background-color: color-mix(in srgb, #FFFFFF 90%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1602,6 +1665,9 @@
   }
   .opacity-50 {
     opacity: 50%;
+  }
+  .opacity-60 {
+    opacity: 60%;
   }
   .opacity-75 {
     opacity: 75%;
@@ -2035,6 +2101,21 @@
     &:has(*:is(.sort-chosen)) {
       --tw-gradient-to: var(--color-neutral-500);
       --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+    }
+  }
+  .lg\:top-\[15\%\] {
+    @media (width >= 64rem) {
+      top: 15%;
+    }
+  }
+  .lg\:left-\[0\%\] {
+    @media (width >= 64rem) {
+      left: 0%;
+    }
+  }
+  .lg\:opacity-60 {
+    @media (width >= 64rem) {
+      opacity: 60%;
     }
   }
   .\32 xl\:col-span-19 {
