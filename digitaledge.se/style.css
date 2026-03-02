@@ -450,3 +450,17 @@ html.presentation-active body {
 .slide-container.presentation.active {
     display: flex; 
 }
+
+/*
+    Page Numbering
+*/
+.page-number {
+    position: absolute;
+    bottom: 20px;
+    right: 30px;
+    font-size: 0.8rem;
+    color: var(--color-gray);
+    font-family: var(--font-sans);
+    z-index: 100;
+    pointer-events: none;
+}
