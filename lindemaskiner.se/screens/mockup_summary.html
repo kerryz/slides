@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Produktionsgrupper och Artiklar</title>
+	<link rel="stylesheet" href="../style.css">
+	<link rel="stylesheet" href="../tailwind.css">
+	<link rel="stylesheet" href="https://use.typekit.net/poa6lwb.css">
+	<style>
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: #ffffff;
+			font-family: var(--font-sans);
+		}
+
+		.screen {
+			width: 1280px;
+			height: 720px;
+			overflow: hidden;
+			border-radius: 28px;
+			background: linear-gradient(180deg, #fffaf8 0%, #fff1f2 100%);
+			box-shadow: 0 28px 70px rgba(13, 27, 42, 0.22);
+			color: #27272a;
+		}
+
+		.topbar {
+			height: 46px;
+			padding: 8px 20px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			background: rgba(255, 255, 255, 0.96);
+			color: #27272a;
+			border-bottom: 1px solid #e2e8f0;
+		}
+
+		.brand-row {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.brand-logo {
+			height: 22px;
+			width: auto;
+		}
+
+		.mini-label {
+			font-size: 0.68rem;
+			font-weight: 700;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+		}
+
+		.text-muted {
+			color: #64748b;
+		}
+
+		.text-red {
+			color: #b91c1c;
+		}
+
+		.text-darkblue {
+			color: #27272a;
+		}
+
+		.text-softdark {
+			color: #3f3f46;
+		}
+
+		.screen-body {
+			height: 674px;
+			padding: 18px 22px 22px;
+			display: grid;
+			grid-template-columns: 1.72fr 0.82fr;
+			gap: 18px;
+		}
+
+		.panel,
+		.card {
+			border: 1px solid #e2e8f0;
+			background: rgba(255, 255, 255, 0.88);
+			box-shadow: 0 18px 40px rgba(13, 27, 42, 0.08);
+		}
+
+		.panel {
+			border-radius: 22px;
+		}
+
+		.card {
+			border-radius: 18px;
+		}
+
+		.left-column {
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+		}
+
+		.kpi-grid {
+			display: grid;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+			gap: 12px;
+		}
+
+		.kpi-card {
+			padding: 14px 14px 12px;
+			min-width: 0;
+		}
+
+		.kpi-value {
+			font-family: var(--font-display);
+			font-size: 1.72rem;
+			line-height: 1;
+			margin: 8px 0 4px;
+		}
+
+		.kpi-value-compact {
+			font-family: var(--font-display);
+			font-size: 1.36rem;
+			line-height: 1.05;
+			margin: 8px 0 4px;
+		}
+
+		.kpi-sub {
+			font-size: 0.78rem;
+			color: #64748b;
+			margin: 0;
+		}
+
+		.table-panel {
+			padding: 14px 14px 10px;
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+			flex: 1;
+		}
+
+		.table-title {
+			font-size: 1.24rem;
+		}
+
+		.table-shell {
+			min-width: 0;
+			overflow: hidden;
+			border-radius: 18px;
+		}
+
+		table {
+			width: 100%;
+			margin: 0;
+			box-shadow: none;
+			border-radius: 18px;
+			overflow: hidden;
+			table-layout: fixed;
+		}
+
+		th {
+			background: rgb(45, 62, 77);
+			color: #ffffff;
+			font-size: 0.62rem;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			padding: 0.66rem 0.34rem;
+			white-space: nowrap;
+		}
+
+		td {
+			padding: 0.62rem 0.34rem;
+			font-size: 0.76rem;
+			vertical-align: middle;
+			text-align: center;
+		}
+
+		th:first-child,
+		td:first-child {
+			text-align: left;
+			width: 18%;
+		}
+
+		th:nth-child(2),
+		td:nth-child(2) {
+			width: 13%;
+		}
+
+		th:nth-child(3),
+		td:nth-child(3) {
+			width: 8%;
+		}
+
+		th:nth-child(4),
+		td:nth-child(4) {
+			width: 8%;
+		}
+
+		th:nth-child(6),
+		td:nth-child(6) {
+			width: 7%;
+		}
+
+		th:nth-child(9),
+		td:nth-child(9) {
+			width: 14%;
+		}
+
+		td.group-cell strong {
+			display: block;
+			font-size: 0.82rem;
+			margin-bottom: 2px;
+		}
+
+		.table-note {
+			font-size: 0.78rem;
+		}
+
+		.capacity-wrap {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.capacity-bar {
+			flex: 1;
+			height: 7px;
+			border-radius: 999px;
+			overflow: hidden;
+			background: #e2e8f0;
+			min-width: 44px;
+		}
+
+		.capacity-bar > span {
+			display: block;
+			height: 100%;
+			border-radius: 999px;
+		}
+
+		.capacity-text {
+			font-size: 0.73rem;
+			font-weight: 700;
+			white-space: nowrap;
+		}
+
+		.order-column {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+			min-width: 0;
+		}
+
+		.order-panel {
+			padding: 12px;
+			display: flex;
+			flex-direction: column;
+			min-height: 0;
+		}
+
+		.order-list {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+			min-height: 0;
+		}
+
+		.order-card {
+			padding: 9px 10px 8px;
+		}
+
+		.order-title {
+			font-size: 0.88rem;
+			font-weight: 700;
+			margin: 0 0 1px;
+		}
+
+		.order-subtitle {
+			font-size: 0.72rem;
+			color: #64748b;
+			margin: 0;
+		}
+
+		.order-metrics {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 6px 12px;
+			margin-top: 8px;
+		}
+
+		.order-metrics .metric-row:nth-child(even) {
+			border-left: 1px solid #e2e8f0;
+			padding-left: 12px;
+		}
+
+		.metric-row {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 8px;
+		}
+
+		.metric-key {
+			font-size: 0.62rem;
+			font-weight: 700;
+			letter-spacing: 0.05em;
+			text-transform: uppercase;
+			color: #64748b;
+			margin: 0;
+		}
+
+		.metric-value {
+			font-size: 0.84rem;
+			font-weight: 700;
+			margin: 0;
+			text-align: right;
+			white-space: nowrap;
+		}
+
+		.sort-arrow {
+			font-size: 0.8em;
+			margin-left: 4px;
+		}
+	</style>
+</head>
+<body>
+	<main class="screen">
+		<header class="topbar">
+			<div class="brand-row">
+				<img src="../img/lindemaskiner.svg" alt="Linde Maskiner" class="brand-logo">
+				<p class="mini-label text-muted m-0">Produktionsgrupper och Artiklar</p>
+			</div>
+			<p class="font-bold m-0">2026 v13</p>
+		</header>
+
+		<section class="screen-body">
+			<div class="left-column">
+				<div class="kpi-grid">
+					<div class="card kpi-card">
+						<p class="mini-label text-muted m-0">Klart / Planerat</p>
+						<p class="kpi-value-compact text-darkblue">5 580 / 7 670</p>
+						<p class="kpi-sub">73% klart totalt</p>
+					</div>
+					<div class="card kpi-card">
+						<p class="mini-label text-muted m-0">Rest antal</p>
+						<p class="kpi-value text-darkblue">2 090</p>
+						<p class="kpi-sub">Återstår denna vecka</p>
+					</div>
+					<div class="card kpi-card">
+						<p class="mini-label text-muted m-0">Sent antal</p>
+						<p class="kpi-value text-red">750</p>
+						<p class="kpi-sub">Summerat över grupper</p>
+					</div>
+					<div class="card kpi-card">
+						<p class="mini-label text-muted m-0">Släptid</p>
+						<p class="kpi-value text-red">55,5 h</p>
+						<p class="kpi-sub">Total släptid</p>
+					</div>
+					<div class="card kpi-card">
+						<p class="mini-label text-muted m-0">Beläggning</p>
+						<p class="kpi-value text-darkblue">90%</p>
+						<p class="kpi-sub">222,8 h mot 247,5 h kapacitet</p>
+					</div>
+				</div>
+
+				<div class="panel table-panel">
+					<h2 class="table-title mb-3">Produktionsgrupper</h2>
+					<div class="table-shell">
+						<table>
+							<thead>
+								<tr>
+									<th>Produktionsgrupp</th>
+									<th>Klart / Planerat</th>
+									<th>Rest.</th>
+									<th>Sent</th>
+									<th>Operationer</th>
+									<th>Tid</th>
+									<th>Körklara op</th>
+									<th>Släptid <span class="sort-arrow">↓</span></th>
+									<th>Beläggning</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td class="group-cell">
+										<strong>Press 530T</strong>
+									</td>
+									<td>780 / 1 200</td>
+									<td>420</td>
+									<td class="text-red font-bold">160</td>
+									<td>24</td>
+									<td>42,0 h</td>
+									<td>8</td>
+									<td class="text-red font-bold">12,5 h</td>
+									<td>
+										<div class="capacity-wrap">
+											<div class="capacity-bar"><span style="width: 82%; background: #64748b;"></span></div>
+											<span class="capacity-text text-darkblue">82%</span>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td class="group-cell">
+										<strong>Laser 3</strong>
+									</td>
+									<td>930 / 1 250</td>
+									<td>320</td>
+									<td class="text-red font-bold">120</td>
+									<td>20</td>
+									<td>38,5 h</td>
+									<td>10</td>
+									<td class="text-red font-bold">9,0 h</td>
+									<td>
+										<div class="capacity-wrap">
+											<div class="capacity-bar"><span style="width: 78%; background: #64748b;"></span></div>
+											<span class="capacity-text text-darkblue">78%</span>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td class="group-cell">
+										<strong>Kantpress 1</strong>
+									</td>
+									<td>640 / 900</td>
+									<td>260</td>
+									<td class="text-red font-bold">90</td>
+									<td>18</td>
+									<td>31,0 h</td>
+									<td>7</td>
+									<td class="text-red font-bold">6,5 h</td>
+									<td>
+										<div class="capacity-wrap">
+											<div class="capacity-bar"><span style="width: 73%; background: #64748b;"></span></div>
+											<span class="capacity-text text-darkblue">73%</span>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td class="group-cell">
+										<strong>Robotcell Svets 2</strong>
+									</td>
+									<td>510 / 700</td>
+									<td>190</td>
+									<td>0</td>
+									<td>14</td>
+									<td>24,5 h</td>
+									<td>6</td>
+									<td class="font-bold">0,0 h</td>
+									<td>
+										<div class="capacity-wrap">
+											<div class="capacity-bar"><span style="width: 104%; background: #b91c1c;"></span></div>
+											<span class="capacity-text text-red">104%</span>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td class="group-cell">
+										<strong>Avgradning / tvätt</strong>
+									</td>
+									<td>420 / 560</td>
+									<td>140</td>
+									<td>0</td>
+									<td>11</td>
+									<td>18,0 h</td>
+									<td>5</td>
+									<td class="font-bold">0,0 h</td>
+									<td>
+										<div class="capacity-wrap">
+											<div class="capacity-bar"><span style="width: 78%; background: #64748b;"></span></div>
+											<span class="capacity-text text-darkblue">78%</span>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td class="group-cell">
+										<strong>Hydraulpress 2</strong>
+									</td>
+									<td>520 / 760</td>
+									<td>240</td>
+									<td>0</td>
+									<td>16</td>
+									<td>27,5 h</td>
+									<td>6</td>
+									<td class="font-bold">0,0 h</td>
+									<td>
+										<div class="capacity-wrap">
+											<div class="capacity-bar"><span style="width: 101%; background: #b91c1c;"></span></div>
+											<span class="capacity-text text-red">101%</span>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td class="group-cell">
+										<strong>Eccenterpress 4</strong>
+									</td>
+									<td>470 / 680</td>
+									<td>210</td>
+									<td>0</td>
+									<td>15</td>
+									<td>21,0 h</td>
+									<td>5</td>
+									<td class="font-bold">0,0 h</td>
+									<td>
+										<div class="capacity-wrap">
+											<div class="capacity-bar"><span style="width: 99%; background: #64748b;"></span></div>
+											<span class="capacity-text text-darkblue">99%</span>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td class="group-cell">
+										<strong>Montering 1</strong>
+									</td>
+									<td>400 / 560</td>
+									<td>160</td>
+									<td>0</td>
+									<td>12</td>
+									<td>17,0 h</td>
+									<td>4</td>
+									<td class="font-bold">0,0 h</td>
+									<td>
+										<div class="capacity-wrap">
+											<div class="capacity-bar"><span style="width: 84%; background: #64748b;"></span></div>
+											<span class="capacity-text text-darkblue">84%</span>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td class="group-cell">
+										<strong>Laser 1</strong>
+									</td>
+									<td>560 / 780</td>
+									<td>220</td>
+									<td>0</td>
+									<td>17</td>
+									<td>26,5 h</td>
+									<td>7</td>
+									<td class="font-bold">0,0 h</td>
+									<td>
+										<div class="capacity-wrap">
+											<div class="capacity-bar"><span style="width: 106%; background: #b91c1c;"></span></div>
+											<span class="capacity-text text-red">106%</span>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td class="group-cell">
+										<strong>Montering 2</strong>
+									</td>
+									<td>350 / 480</td>
+									<td>130</td>
+									<td>0</td>
+									<td>10</td>
+									<td>15,5 h</td>
+									<td>4</td>
+									<td class="font-bold">0,0 h</td>
+									<td>
+										<div class="capacity-wrap">
+											<div class="capacity-bar"><span style="width: 88%; background: #64748b;"></span></div>
+											<span class="capacity-text text-darkblue">88%</span>
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+
+			<aside class="order-column">
+				<div class="panel order-panel">
+					<h2 style="font-size: 1.1rem;" class="mb-3">Artiklar</h2>
+
+					<div class="order-list">
+						<div class="card order-card">
+							<p class="order-title text-darkblue">Artikel 604-1892 · Pressdetalj Haldex stag</p>
+							<div class="order-metrics">
+								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-softdark">420 / 720</p></div>
+								<div class="metric-row"><p class="metric-key">Sent antal</p><p class="metric-value text-red">120</p></div>
+								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-softdark">300</p></div>
+								<div class="metric-row"><p class="metric-key">Släptid</p><p class="metric-value text-red">7,5 h</p></div>
+							</div>
+						</div>
+
+						<div class="card order-card">
+							<p class="order-title text-darkblue">Artikel 912-0068 · Sidoplatta JTEKT</p>
+							<div class="order-metrics">
+								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-softdark">260 / 540</p></div>
+								<div class="metric-row"><p class="metric-key">Sent antal</p><p class="metric-value text-red">95</p></div>
+								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-softdark">280</p></div>
+								<div class="metric-row"><p class="metric-key">Släptid</p><p class="metric-value text-red">6,0 h</p></div>
+							</div>
+						</div>
+
+						<div class="card order-card">
+							<p class="order-title text-darkblue">Artikel 330-4510 · Chassibricka Volvo CE</p>
+							<div class="order-metrics">
+								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-softdark">180 / 360</p></div>
+								<div class="metric-row"><p class="metric-key">Sent antal</p><p class="metric-value text-red">70</p></div>
+								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-softdark">180</p></div>
+								<div class="metric-row"><p class="metric-key">Släptid</p><p class="metric-value text-red">5,5 h</p></div>
+							</div>
+						</div>
+
+						<div class="card order-card">
+							<p class="order-title text-darkblue">Artikel 782-1501 · Fästöra Scania drivlina</p>
+							<div class="order-metrics">
+								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-softdark">190 / 310</p></div>
+								<div class="metric-row"><p class="metric-key">Sent antal</p><p class="metric-value text-red">40</p></div>
+								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-softdark">120</p></div>
+								<div class="metric-row"><p class="metric-key">Släptid</p><p class="metric-value text-red">3,5 h</p></div>
+							</div>
+						</div>
+
+						<div class="card order-card">
+							<p class="order-title text-darkblue">Artikel 533-8842 · Tvättad detaljsats Volvo FH</p>
+							<div class="order-metrics">
+								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-softdark">150 / 220</p></div>
+								<div class="metric-row"><p class="metric-key">Sent antal</p><p class="metric-value text-red">18</p></div>
+								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-softdark">70</p></div>
+								<div class="metric-row"><p class="metric-key">Släptid</p><p class="metric-value text-red">1,5 h</p></div>
+							</div>
+						</div>
+
+						<div class="card order-card">
+							<p class="order-title text-darkblue">Artikel 441-2084 · Konsol Scania batterilåda</p>
+							<div class="order-metrics">
+								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-softdark">210 / 340</p></div>
+								<div class="metric-row"><p class="metric-key">Sent antal</p><p class="metric-value text-red">28</p></div>
+								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-softdark">130</p></div>
+								<div class="metric-row"><p class="metric-key">Släptid</p><p class="metric-value text-red">1,2 h</p></div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</aside>
+		</section>
+	</main>
+</body>
+</html>

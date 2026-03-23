@@ -1,30 +1,55 @@
-# OmniView, Skärmar, Digitala Rekvisitioner, Kanban
+# Skärmidéer
 
-# Om Digital Edge
+Vill kunna visa: per dag / vecka
+* (Per avdelning?)
+* Per maskin = produktionsgrupp
+* Per artikel = order
 
-# Dialogen mellan Linde Maskiner och Digital Edge hittills
+Features
+* Jämför med historiskt snitt? Förra veckan?
 
-Diskuterat hur Digital Edges lösningar och expertis kan användas i flera delar av Linde Maskiners tillverkningskedja
+## Skärm: summary
 
-1. OmniView
-    - Copy and use img from digitaledge.se/img/omniview.png
-2. Skärmar vid maskinerna
-    - No image yet
-3. Digitala Rekvisitioner
-    - No image yet
-4. Kanban med Maskinintegration
-    - No image yet
+Per vecka, exempel: 2026 v13
 
-# OmniView
-// Chapter slide: with img/omniview.png at the bottom
+KPI boxar ovanför tabell, horisontell (summera över alla produktionsgrupper)
+* Klart / Planerat
+* Rest antal
+* Sent antal
+* Släptid
+* Beläggning
 
-# Skärmar vid maskinerna
-// Chapter slide
-// TODO: Inspirationsbilder
+Tabell till vänster, sortera efter släptid fallande
+* Klart / Planerat
+* Rest.
+* Sent
+* Operationer
+* Tid
+* Körklara op
+* Släptid
+* Beläggning
 
-# Digitala Rekvisitioner
-// Chapter slide
-// TODO: Inspirationsbilder
+En kolumn till höger med rader av kort per order, sorterat efter släptid fallande
+* Klart / Planerat
+* Rest antal
+* Sent antal
+* Släptid
 
-# Digital Kanban med Maskinintegration
-// Chapter slide
+## TODO Skärm: summary
+
+Same as above but with more graphs
+
+## Skärm: detaljerad för en maskin
+
+same layout: KPI boxes on top left, below it is a table (but with concrete orders of that machine/operationsgrupp)
+the right side should be information about the next order
+table should have columns:
+* Ordernr
+* Artikelnr
+* Benämning
+* Op
+* Pl. start
+* Pl. färdig
+* Rest. antal
+* Status (väntar på material, väntar på op, redo, påbörjad)
+* Sen dagar

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Arbetsstation - Laser 3</title>
+	<link rel="stylesheet" href="../style.css">
+	<link rel="stylesheet" href="../tailwind.css">
+	<link rel="stylesheet" href="https://use.typekit.net/poa6lwb.css">
+	<style>
+		body {
+			margin: 0;
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: #ffffff;
+			font-family: var(--font-sans);
+		}
+
+		.screen {
+			width: 1280px;
+			height: 720px;
+			overflow: hidden;
+			border-radius: 28px;
+			background: linear-gradient(180deg, #fffaf8 0%, #fff1f2 100%);
+			box-shadow: 0 28px 70px rgba(13, 27, 42, 0.22);
+			color: #27272a;
+		}
+
+		.topbar {
+			height: 46px;
+			padding: 8px 20px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			background: rgba(255, 255, 255, 0.96);
+			color: #27272a;
+			border-bottom: 1px solid #e2e8f0;
+		}
+
+		.brand-row {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.brand-logo {
+			height: 22px;
+			width: auto;
+		}
+
+		.mini-label {
+			font-size: 0.68rem;
+			font-weight: 700;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+		}
+
+		.text-muted {
+			color: #64748b;
+		}
+
+		.text-red {
+			color: #b91c1c;
+		}
+
+		.text-darkblue {
+			color: #27272a;
+		}
+
+		.text-softdark {
+			color: #3f3f46;
+		}
+
+		.text-teal {
+			color: var(--color-teal);
+		}
+
+		.screen-body {
+			height: 674px;
+			padding: 18px 22px 22px;
+			display: grid;
+			grid-template-columns: 1.74fr 0.8fr;
+			gap: 18px;
+		}
+
+		.panel,
+		.card {
+			border: 1px solid #e2e8f0;
+			background: rgba(255, 255, 255, 0.88);
+			box-shadow: 0 18px 40px rgba(13, 27, 42, 0.08);
+		}
+
+		.panel {
+			border-radius: 22px;
+		}
+
+		.card {
+			border-radius: 18px;
+		}
+
+		.left-column {
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+		}
+
+		.kpi-grid {
+			display: grid;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+			gap: 12px;
+		}
+
+		.kpi-card {
+			padding: 14px 14px 12px;
+			min-width: 0;
+		}
+
+		.kpi-value {
+			font-family: var(--font-display);
+			font-size: 1.68rem;
+			line-height: 1;
+			margin: 8px 0 4px;
+		}
+
+		.kpi-value-compact {
+			font-family: var(--font-display);
+			font-size: 1.24rem;
+			line-height: 1.05;
+			margin: 8px 0 4px;
+		}
+
+		.kpi-sub {
+			font-size: 0.78rem;
+			color: #64748b;
+			margin: 0;
+		}
+
+		.table-panel {
+			padding: 14px 14px 10px;
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+			flex: 1;
+		}
+
+		.table-header {
+			display: flex;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: 16px;
+			margin-bottom: 12px;
+		}
+
+		.table-title {
+			font-size: 1.24rem;
+			margin: 0;
+		}
+
+		.table-note {
+			font-size: 0.74rem;
+			font-weight: 700;
+			color: #64748b;
+			margin: 0;
+			white-space: nowrap;
+		}
+
+		.table-shell {
+			min-width: 0;
+			overflow: hidden;
+			border-radius: 18px;
+		}
+
+		table {
+			width: 100%;
+			margin: 0;
+			box-shadow: none;
+			border-radius: 18px;
+			overflow: hidden;
+			table-layout: fixed;
+		}
+
+		th {
+			background: rgb(45, 62, 77);
+			color: #ffffff;
+			font-size: 0.57rem;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			padding: 0.64rem 0.3rem;
+			white-space: nowrap;
+			text-align: center;
+		}
+
+		td {
+			padding: 0.58rem 0.3rem;
+			font-size: 0.7rem;
+			vertical-align: middle;
+			text-align: center;
+			line-height: 1.25;
+		}
+
+		th:first-child,
+		td:first-child {
+			width: 11%;
+		}
+
+		th:nth-child(2),
+		td:nth-child(2) {
+			width: 11%;
+		}
+
+		th:nth-child(3),
+		td:nth-child(3) {
+			text-align: left;
+			width: 20%;
+		}
+
+		th:nth-child(4),
+		td:nth-child(4) {
+			width: 6%;
+		}
+
+		th:nth-child(5),
+		td:nth-child(5),
+		th:nth-child(6),
+		td:nth-child(6) {
+			width: 11%;
+		}
+
+		th:nth-child(7),
+		td:nth-child(7) {
+			width: 9%;
+		}
+
+		th:nth-child(8),
+		td:nth-child(8) {
+			width: 14%;
+		}
+
+		th:nth-child(9),
+		td:nth-child(9) {
+			width: 8%;
+		}
+
+		.order-name strong {
+			display: block;
+			font-size: 0.76rem;
+			margin-bottom: 2px;
+		}
+
+		.status-pill {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			padding: 0.28rem 0.56rem;
+			border-radius: 999px;
+			font-size: 0.62rem;
+			font-weight: 700;
+			line-height: 1.1;
+			text-transform: uppercase;
+		}
+
+		.status-ready {
+			background: rgba(13, 95, 101, 0.12);
+			color: var(--color-teal);
+		}
+
+		.status-active {
+			background: rgba(39, 39, 42, 0.1);
+			color: #27272a;
+		}
+
+		.status-wait-op {
+			background: rgba(100, 116, 139, 0.14);
+			color: #64748b;
+		}
+
+		.status-material {
+			background: rgba(222, 73, 90, 0.12);
+			color: #b91c1c;
+		}
+
+		.next-column {
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+			min-width: 0;
+		}
+
+		.next-panel {
+			padding: 12px;
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+			min-height: 0;
+		}
+
+		.hero-card {
+			padding: 14px 15px;
+			background: linear-gradient(135deg, rgba(13, 95, 101, 0.95) 0%, rgba(13, 95, 101, 0.82) 100%);
+			color: #ffffff;
+			border: none;
+		}
+
+		.hero-card .mini-label {
+			color: rgba(255, 255, 255, 0.72);
+		}
+
+		.hero-title {
+			font-size: 1.24rem;
+			font-weight: 700;
+			line-height: 1.15;
+			margin: 4px 0;
+		}
+
+		.hero-sub {
+			font-size: 0.76rem;
+			margin: 0;
+			color: rgba(255, 255, 255, 0.84);
+		}
+
+		.info-card {
+			padding: 12px 13px;
+		}
+
+		.info-grid {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 8px 12px;
+		}
+
+		.metric-row {
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+		}
+
+		.metric-key {
+			font-size: 0.62rem;
+			font-weight: 700;
+			letter-spacing: 0.05em;
+			text-transform: uppercase;
+			color: #64748b;
+			margin: 0;
+		}
+
+		.metric-value {
+			font-size: 0.85rem;
+			font-weight: 700;
+			margin: 0;
+			color: #3f3f46;
+		}
+
+		.list-card {
+			padding: 12px 13px;
+		}
+
+		.action-row {
+			display: flex;
+			align-items: flex-start;
+			gap: 8px;
+		}
+
+		.dot {
+			width: 8px;
+			height: 8px;
+			border-radius: 999px;
+			margin-top: 7px;
+			flex: 0 0 auto;
+			background: #64748b;
+		}
+
+		.dot-teal {
+			background: var(--color-teal);
+		}
+
+		.dot-red {
+			background: var(--color-red);
+		}
+
+		.action-text {
+			font-size: 0.77rem;
+			line-height: 1.35;
+			margin: 0;
+			color: #3f3f46;
+		}
+
+		.alert-card {
+			padding: 12px 13px;
+			border: 1px solid rgba(222, 73, 90, 0.18);
+			background: rgba(222, 73, 90, 0.08);
+		}
+
+		.helper-card {
+			padding: 12px 13px;
+			border: 1px solid rgba(86, 179, 228, 0.18);
+			background: rgba(86, 179, 228, 0.08);
+		}
+	</style>
+</head>
+<body>
+	<main class="screen">
+		<header class="topbar">
+			<div class="brand-row">
+				<img src="../img/lindemaskiner.svg" alt="Linde Maskiner" class="brand-logo">
+				<p class="mini-label text-muted m-0">Produktionsgrupper och Artiklar</p>
+			</div>
+			<p class="font-bold m-0">2026 v13</p>
+		</header>
+
+		<section class="screen-body">
+			<div class="left-column">
+				<div class="kpi-grid">
+					<div class="card kpi-card">
+						<p class="mini-label text-muted m-0">Klart / Planerat</p>
+						<p class="kpi-value-compact text-darkblue">930 / 1 250</p>
+						<p class="kpi-sub">Laser 3 denna vecka</p>
+					</div>
+					<div class="card kpi-card">
+						<p class="mini-label text-muted m-0">Rest antal</p>
+						<p class="kpi-value text-darkblue">320</p>
+						<p class="kpi-sub">Kvar i maskinens kö</p>
+					</div>
+					<div class="card kpi-card">
+						<p class="mini-label text-muted m-0">Sena order</p>
+						<p class="kpi-value text-red">3</p>
+						<p class="kpi-sub">Order med positiva sena dagar</p>
+					</div>
+					<div class="card kpi-card">
+						<p class="mini-label text-muted m-0">Pågående</p>
+						<p class="kpi-value text-darkblue">1</p>
+						<p class="kpi-sub">Aktiv order i maskinen nu</p>
+					</div>
+					<div class="card kpi-card">
+						<p class="mini-label text-muted m-0">Redo att köra</p>
+						<p class="kpi-value text-teal">4</p>
+						<p class="kpi-sub">Order utan blockering</p>
+					</div>
+				</div>
+
+				<div class="panel table-panel">
+					<div class="table-header">
+						<div>
+							<p class="mini-label text-muted m-0">Arbetsstationsvy</p>
+							<h2 class="table-title">Laser 3 / Bystronic</h2>
+						</div>
+						<p class="table-note">Sorterad på planerad start</p>
+					</div>
+
+					<div class="table-shell">
+						<table>
+							<thead>
+								<tr>
+									<th>Ordernr</th>
+									<th>Artikelnr</th>
+									<th>Benämning</th>
+									<th>Op</th>
+									<th>Pl. start</th>
+									<th>Pl. färdig</th>
+									<th>Rest. antal</th>
+									<th>Status</th>
+									<th>Sen dagar</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>MO 241035</td>
+									<td>533-8842</td>
+									<td class="order-name">
+										<strong>Balkfäste Volvo FH</strong>
+										<span class="text-muted">8 mm varmvalsad</span>
+									</td>
+									<td>320</td>
+									<td>2026-03-23</td>
+									<td>2026-03-23</td>
+									<td>220</td>
+									<td><span class="status-pill status-active">påbörjad</span></td>
+									<td>0</td>
+								</tr>
+								<tr>
+									<td>MO 241041</td>
+									<td>782-1501</td>
+									<td class="order-name">
+										<strong>Fästöra Scania drivlina</strong>
+										<span class="text-muted">Rostfritt 3 mm</span>
+									</td>
+									<td>320</td>
+									<td>2026-03-23</td>
+									<td>2026-03-23</td>
+									<td>640</td>
+									<td><span class="status-pill status-ready">redo</span></td>
+									<td>0</td>
+								</tr>
+								<tr>
+									<td>MO 241022</td>
+									<td>604-1892</td>
+									<td class="order-name">
+										<strong>Pressdetalj Haldex stag</strong>
+										<span class="text-muted">HS-stål 4 mm</span>
+									</td>
+									<td>320</td>
+									<td>2026-03-24</td>
+									<td>2026-03-24</td>
+									<td>1 200</td>
+									<td><span class="status-pill status-wait-op">väntar på op</span></td>
+									<td class="text-red font-bold">1</td>
+								</tr>
+								<tr>
+									<td>MO 241017</td>
+									<td>912-0068</td>
+									<td class="order-name">
+										<strong>Sidoplatta JTEKT</strong>
+										<span class="text-muted">Aluminium 6 mm</span>
+									</td>
+									<td>320</td>
+									<td>2026-03-24</td>
+									<td>2026-03-24</td>
+									<td>340</td>
+									<td><span class="status-pill status-material">väntar på material</span></td>
+									<td class="text-red font-bold">2</td>
+								</tr>
+								<tr>
+									<td>MO 241058</td>
+									<td>330-4510</td>
+									<td class="order-name">
+										<strong>Chassibricka Volvo CE</strong>
+										<span class="text-muted">Hardox 10 mm</span>
+									</td>
+									<td>320</td>
+									<td>2026-03-25</td>
+									<td>2026-03-25</td>
+									<td>90</td>
+									<td><span class="status-pill status-ready">redo</span></td>
+									<td>0</td>
+								</tr>
+								<tr>
+									<td>MO 241064</td>
+									<td>441-2084</td>
+									<td class="order-name">
+										<strong>Konsol Scania batterilåda</strong>
+										<span class="text-muted">DC01 2,5 mm</span>
+									</td>
+									<td>320</td>
+									<td>2026-03-25</td>
+									<td>2026-03-25</td>
+									<td>280</td>
+									<td><span class="status-pill status-ready">redo</span></td>
+									<td>0</td>
+								</tr>
+								<tr>
+									<td>MO 241072</td>
+									<td>610-3321</td>
+									<td class="order-name">
+										<strong>Täckplåt Munters aggregat</strong>
+										<span class="text-muted">Galv 1,5 mm</span>
+									</td>
+									<td>320</td>
+									<td>2026-03-26</td>
+									<td>2026-03-26</td>
+									<td>520</td>
+									<td><span class="status-pill status-wait-op">väntar på op</span></td>
+									<td>0</td>
+								</tr>
+								<tr>
+									<td>MO 241080</td>
+									<td>905-7740</td>
+									<td class="order-name">
+										<strong>Stagplåt Atlas Copco</strong>
+										<span class="text-muted">S355 5 mm</span>
+									</td>
+									<td>320</td>
+									<td>2026-03-26</td>
+									<td>2026-03-26</td>
+									<td>260</td>
+									<td><span class="status-pill status-material">väntar på material</span></td>
+									<td class="text-red font-bold">1</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+
+			<aside class="next-column">
+				<div class="panel next-panel">
+					<h2 style="font-size: 1.1rem;" class="mb-0">Nästa order</h2>
+
+					<div class="card hero-card">
+						<p class="mini-label m-0">Nästa upp</p>
+						<p class="hero-title">MO 241041 · Fästöra Scania drivlina</p>
+						<p class="hero-sub">Artikel 782-1501 · Operation 320 · Rostfritt 3 mm</p>
+					</div>
+
+					<div class="card info-card">
+						<div class="info-grid">
+							<div class="metric-row">
+								<p class="metric-key">Planerad start</p>
+								<p class="metric-value">2026-03-23</p>
+							</div>
+							<div class="metric-row">
+								<p class="metric-key">Planerad färdig</p>
+								<p class="metric-value">2026-03-23</p>
+							</div>
+							<div class="metric-row">
+								<p class="metric-key">Rest. antal</p>
+								<p class="metric-value">640 st</p>
+							</div>
+							<div class="metric-row">
+								<p class="metric-key">Status</p>
+								<p class="metric-value text-teal">Redo</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="card list-card">
+						<p class="mini-label text-muted m-0">Körberedskap</p>
+						<div class="mt-3 space-y-3">
+							<div class="action-row">
+								<span class="dot dot-teal"></span>
+								<p class="action-text"><strong>Föregående op klar.</strong> Ordern är frisläppt från kantpress och kan startas direkt när MO 241035 är färdig.</p>
+							</div>
+							<div class="action-row">
+								<span class="dot dot-teal"></span>
+								<p class="action-text"><strong>Material finns vid station.</strong> Rostfri plåt 3 mm ligger på pall 14 enligt materiallistan.</p>
+							</div>
+							<div class="action-row">
+								<span class="dot"></span>
+								<p class="action-text"><strong>Program att ladda:</strong> `L3_7821501_REV4` med standardmunstycke för tunn rostfri plåt.</p>
+							</div>
+						</div>
+					</div>
+
+					<div class="alert-card card">
+						<p class="mini-label text-red m-0">Viktigt före start</p>
+						<p class="font-bold my-1 text-darkblue">Verifiera första detaljen mot ritning 782-1501 rev C</p>
+						<p class="m-0 text-softdark" style="font-size: 0.76rem;">Senaste körningen hade mindre grad vid hålbild på station B. Kontroll efter första 5 detaljer.</p>
+					</div>
+
+					<div class="helper-card card">
+						<p class="mini-label text-muted m-0">Därefter i kön</p>
+						<p class="font-bold my-1 text-darkblue">MO 241022 väntar på föregående operation</p>
+						<p class="m-0 text-softdark" style="font-size: 0.76rem;">Om den inte släpps i tid går nästa körbara order vidare till MO 241058 kl. 13:40.</p>
+					</div>
+				</div>
+			</aside>
+		</section>
+	</main>
+</body>
+</html>
