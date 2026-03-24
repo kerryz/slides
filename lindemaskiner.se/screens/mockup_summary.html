@@ -110,28 +110,139 @@
 		}
 
 		.kpi-card {
-			padding: 14px 14px 12px;
+			padding: 12px 12px 10px;
 			min-width: 0;
+			min-height: 118px;
+			display: flex;
+			flex-direction: column;
 		}
 
 		.kpi-value {
 			font-family: var(--font-display);
 			font-size: 1.72rem;
 			line-height: 1;
-			margin: 8px 0 4px;
+			margin: 6px 0 3px;
 		}
 
 		.kpi-value-compact {
 			font-family: var(--font-display);
 			font-size: 1.36rem;
 			line-height: 1.05;
-			margin: 8px 0 4px;
+			margin: 6px 0 3px;
 		}
 
 		.kpi-sub {
 			font-size: 0.78rem;
 			color: #64748b;
-			margin: 0;
+			margin: 0 0 6px;
+		}
+
+		.kpi-split .klart {
+			color: #22537c;
+		}
+
+		.kpi-split .planerat {
+			color: #94a3b8;
+		}
+
+		.kpi-chart {
+			margin-top: auto;
+		}
+
+		.kpi-chart svg {
+			display: block;
+			width: 100%;
+			height: 38px;
+			overflow: visible;
+		}
+
+		.kpi-chart .chart-frame {
+			fill: #f8fafc;
+			stroke: #e2e8f0;
+			stroke-width: 1;
+		}
+
+		.kpi-chart .chart-guide {
+			stroke: #cbd5e1;
+			stroke-width: 1;
+			stroke-dasharray: 3 4;
+		}
+
+		.kpi-chart .chart-line {
+			fill: none;
+			stroke-width: 2.5;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		.kpi-chart .chart-line.planerat {
+			stroke: #94a3b8;
+		}
+
+		.kpi-chart .chart-line.klart {
+			stroke: #22537c;
+		}
+
+		.kpi-chart .chart-line.rest {
+			stroke: #475569;
+		}
+
+		.kpi-chart .chart-line.sent {
+			stroke: #de495a;
+		}
+
+		.kpi-chart .chart-line.slaptid {
+			stroke: #b91c1c;
+		}
+
+		.kpi-chart .chart-line.belaggning {
+			stroke: #0d5f65;
+		}
+
+		.kpi-chart .chart-point {
+			stroke-width: 2;
+		}
+
+		.kpi-chart .chart-point.planerat {
+			fill: #94a3b8;
+			stroke: #ffffff;
+		}
+
+		.kpi-chart .chart-point.klart {
+			fill: #22537c;
+			stroke: #ffffff;
+		}
+
+		.kpi-chart .chart-point.rest {
+			fill: #475569;
+			stroke: #ffffff;
+		}
+
+		.kpi-chart .chart-point.sent {
+			fill: #de495a;
+			stroke: #ffffff;
+		}
+
+		.kpi-chart .chart-point.slaptid {
+			fill: #b91c1c;
+			stroke: #ffffff;
+		}
+
+		.kpi-chart .chart-point.belaggning {
+			fill: #0d5f65;
+			stroke: #ffffff;
+		}
+
+		.kpi-week {
+			display: grid;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+			gap: 4px;
+			margin-top: 2px;
+			font-size: 0.56rem;
+			font-weight: 700;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: #94a3b8;
 		}
 
 		.table-panel {
@@ -172,7 +283,7 @@
 		}
 
 		td {
-			padding: 0.62rem 0.34rem;
+			padding: 0.58rem 0.34rem;
 			font-size: 0.76rem;
 			vertical-align: middle;
 			text-align: center;
@@ -339,29 +450,106 @@
 			<div class="left-column">
 				<div class="kpi-grid">
 					<div class="card kpi-card">
-						<p class="mini-label text-muted m-0">Klart / Planerat</p>
-						<p class="kpi-value-compact text-darkblue">5 580 / 7 670</p>
+						<p class="mini-label m-0 kpi-split"><span class="klart">Klart</span> <span class="text-muted">/</span> <span class="planerat">Planerat</span></p>
+						<p class="kpi-value-compact kpi-split"><span class="klart">5 580</span> <span class="text-muted">/</span> <span class="planerat">7 670</span></p>
 						<p class="kpi-sub">73% klart totalt</p>
+						<div class="kpi-chart" aria-hidden="true">
+							<svg viewBox="0 0 130 46" role="img">
+								<rect class="chart-frame" x="0.5" y="0.5" width="129" height="34" rx="8"></rect>
+								<line class="chart-guide" x1="8" y1="30" x2="122" y2="30"></line>
+								<polyline class="chart-line planerat" points="8,24 36,15 65,6"></polyline>
+								<polyline class="chart-line klart" points="8,27 36,22 65,18"></polyline>
+								<circle class="chart-point planerat" cx="65" cy="6" r="3"></circle>
+								<circle class="chart-point klart" cx="65" cy="18" r="3"></circle>
+							</svg>
+							<div class="kpi-week">
+								<span>M</span>
+								<span>T</span>
+								<span>O</span>
+								<span>T</span>
+								<span>F</span>
+							</div>
+						</div>
 					</div>
 					<div class="card kpi-card">
 						<p class="mini-label text-muted m-0">Rest antal</p>
 						<p class="kpi-value text-darkblue">2 090</p>
 						<p class="kpi-sub">Återstår denna vecka</p>
+						<div class="kpi-chart" aria-hidden="true">
+							<svg viewBox="0 0 130 46" role="img">
+								<rect class="chart-frame" x="0.5" y="0.5" width="129" height="34" rx="8"></rect>
+								<line class="chart-guide" x1="8" y1="30" x2="122" y2="30"></line>
+								<polyline class="chart-line rest" points="8,10 36,15 65,20"></polyline>
+								<circle class="chart-point rest" cx="65" cy="20" r="3"></circle>
+							</svg>
+							<div class="kpi-week">
+								<span>M</span>
+								<span>T</span>
+								<span>O</span>
+								<span>T</span>
+								<span>F</span>
+							</div>
+						</div>
 					</div>
 					<div class="card kpi-card">
 						<p class="mini-label text-muted m-0">Sent antal</p>
 						<p class="kpi-value text-red">750</p>
 						<p class="kpi-sub">Summerat över grupper</p>
+						<div class="kpi-chart" aria-hidden="true">
+							<svg viewBox="0 0 130 46" role="img">
+								<rect class="chart-frame" x="0.5" y="0.5" width="129" height="34" rx="8"></rect>
+								<line class="chart-guide" x1="8" y1="30" x2="122" y2="30"></line>
+								<polyline class="chart-line sent" points="8,26 36,20 65,14"></polyline>
+								<circle class="chart-point sent" cx="65" cy="14" r="3"></circle>
+							</svg>
+							<div class="kpi-week">
+								<span>M</span>
+								<span>T</span>
+								<span>O</span>
+								<span>T</span>
+								<span>F</span>
+							</div>
+						</div>
 					</div>
 					<div class="card kpi-card">
 						<p class="mini-label text-muted m-0">Släptid</p>
 						<p class="kpi-value text-red">55,5 h</p>
 						<p class="kpi-sub">Total släptid</p>
+						<div class="kpi-chart" aria-hidden="true">
+							<svg viewBox="0 0 130 46" role="img">
+								<rect class="chart-frame" x="0.5" y="0.5" width="129" height="34" rx="8"></rect>
+								<line class="chart-guide" x1="8" y1="30" x2="122" y2="30"></line>
+								<polyline class="chart-line slaptid" points="8,27 36,20 65,11"></polyline>
+								<circle class="chart-point slaptid" cx="65" cy="11" r="3"></circle>
+							</svg>
+							<div class="kpi-week">
+								<span>M</span>
+								<span>T</span>
+								<span>O</span>
+								<span>T</span>
+								<span>F</span>
+							</div>
+						</div>
 					</div>
 					<div class="card kpi-card">
 						<p class="mini-label text-muted m-0">Beläggning</p>
 						<p class="kpi-value text-darkblue">90%</p>
-						<p class="kpi-sub">222,8 h mot 247,5 h kapacitet</p>
+						<p class="kpi-sub">222 / 247 h kapacitet</p>
+						<div class="kpi-chart" aria-hidden="true">
+							<svg viewBox="0 0 130 46" role="img">
+								<rect class="chart-frame" x="0.5" y="0.5" width="129" height="34" rx="8"></rect>
+								<line class="chart-guide" x1="8" y1="30" x2="122" y2="30"></line>
+								<polyline class="chart-line belaggning" points="8,17 36,11 65,14"></polyline>
+								<circle class="chart-point belaggning" cx="65" cy="14" r="3"></circle>
+							</svg>
+							<div class="kpi-week">
+								<span>M</span>
+								<span>T</span>
+								<span>O</span>
+								<span>T</span>
+								<span>F</span>
+							</div>
+						</div>
 					</div>
 				</div>
 
@@ -545,24 +733,6 @@
 										</div>
 									</td>
 								</tr>
-								<tr>
-									<td class="group-cell">
-										<strong>Montering 2</strong>
-									</td>
-									<td>350 / 480</td>
-									<td>130</td>
-									<td>0</td>
-									<td>10</td>
-									<td>15,5 h</td>
-									<td>4</td>
-									<td class="font-bold">0,0 h</td>
-									<td>
-										<div class="capacity-wrap">
-											<div class="capacity-bar"><span style="width: 88%; background: #64748b;"></span></div>
-											<span class="capacity-text text-darkblue">88%</span>
-										</div>
-									</td>
-								</tr>
 							</tbody>
 						</table>
 					</div>
@@ -577,9 +747,9 @@
 						<div class="card order-card">
 							<p class="order-title text-darkblue">Artikel 604-1892 · Pressdetalj Haldex stag</p>
 							<div class="order-metrics">
-								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-softdark">420 / 720</p></div>
+								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-muted">420 / 720</p></div>
 								<div class="metric-row"><p class="metric-key">Sent antal</p><p class="metric-value text-red">120</p></div>
-								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-softdark">300</p></div>
+								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-muted">300</p></div>
 								<div class="metric-row"><p class="metric-key">Släptid</p><p class="metric-value text-red">7,5 h</p></div>
 							</div>
 						</div>
@@ -587,9 +757,9 @@
 						<div class="card order-card">
 							<p class="order-title text-darkblue">Artikel 912-0068 · Sidoplatta JTEKT</p>
 							<div class="order-metrics">
-								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-softdark">260 / 540</p></div>
+								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-muted">260 / 540</p></div>
 								<div class="metric-row"><p class="metric-key">Sent antal</p><p class="metric-value text-red">95</p></div>
-								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-softdark">280</p></div>
+								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-muted">280</p></div>
 								<div class="metric-row"><p class="metric-key">Släptid</p><p class="metric-value text-red">6,0 h</p></div>
 							</div>
 						</div>
@@ -597,9 +767,9 @@
 						<div class="card order-card">
 							<p class="order-title text-darkblue">Artikel 330-4510 · Chassibricka Volvo CE</p>
 							<div class="order-metrics">
-								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-softdark">180 / 360</p></div>
+								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-muted">180 / 360</p></div>
 								<div class="metric-row"><p class="metric-key">Sent antal</p><p class="metric-value text-red">70</p></div>
-								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-softdark">180</p></div>
+								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-muted">180</p></div>
 								<div class="metric-row"><p class="metric-key">Släptid</p><p class="metric-value text-red">5,5 h</p></div>
 							</div>
 						</div>
@@ -607,9 +777,9 @@
 						<div class="card order-card">
 							<p class="order-title text-darkblue">Artikel 782-1501 · Fästöra Scania drivlina</p>
 							<div class="order-metrics">
-								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-softdark">190 / 310</p></div>
+								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-muted">190 / 310</p></div>
 								<div class="metric-row"><p class="metric-key">Sent antal</p><p class="metric-value text-red">40</p></div>
-								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-softdark">120</p></div>
+								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-muted">120</p></div>
 								<div class="metric-row"><p class="metric-key">Släptid</p><p class="metric-value text-red">3,5 h</p></div>
 							</div>
 						</div>
@@ -617,9 +787,9 @@
 						<div class="card order-card">
 							<p class="order-title text-darkblue">Artikel 533-8842 · Tvättad detaljsats Volvo FH</p>
 							<div class="order-metrics">
-								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-softdark">150 / 220</p></div>
+								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-muted">150 / 220</p></div>
 								<div class="metric-row"><p class="metric-key">Sent antal</p><p class="metric-value text-red">18</p></div>
-								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-softdark">70</p></div>
+								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-muted">70</p></div>
 								<div class="metric-row"><p class="metric-key">Släptid</p><p class="metric-value text-red">1,5 h</p></div>
 							</div>
 						</div>
@@ -627,9 +797,9 @@
 						<div class="card order-card">
 							<p class="order-title text-darkblue">Artikel 441-2084 · Konsol Scania batterilåda</p>
 							<div class="order-metrics">
-								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-softdark">210 / 340</p></div>
+								<div class="metric-row"><p class="metric-key">Klart / Planerat</p><p class="metric-value text-muted">210 / 340</p></div>
 								<div class="metric-row"><p class="metric-key">Sent antal</p><p class="metric-value text-red">28</p></div>
-								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-softdark">130</p></div>
+								<div class="metric-row"><p class="metric-key">Rest antal</p><p class="metric-value text-muted">130</p></div>
 								<div class="metric-row"><p class="metric-key">Släptid</p><p class="metric-value text-red">1,2 h</p></div>
 							</div>
 						</div>
