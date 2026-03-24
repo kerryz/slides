@@ -35,14 +35,10 @@ En kolumn till höger med rader av kort per order, sorterat efter släptid falla
 * Sent antal
 * Släptid
 
-## TODO Skärm: summary
-
-Same as above but with more graphs
-
 ## Skärm: detaljerad för en maskin
 
 same layout: KPI boxes on top left, below it is a table (but with concrete orders of that machine/operationsgrupp)
-the right side should be information about the next order
+the right side should be information about the current order
 table should have columns:
 * Ordernr
 * Artikelnr

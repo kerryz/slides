@@ -114,28 +114,139 @@
 		}
 
 		.kpi-card {
-			padding: 14px 14px 12px;
+			padding: 12px 12px 10px;
 			min-width: 0;
+			min-height: 118px;
+			display: flex;
+			flex-direction: column;
 		}
 
 		.kpi-value {
 			font-family: var(--font-display);
 			font-size: 1.68rem;
 			line-height: 1;
-			margin: 8px 0 4px;
+			margin: 6px 0 3px;
 		}
 
 		.kpi-value-compact {
 			font-family: var(--font-display);
-			font-size: 1.24rem;
+			font-size: 1.36rem;
 			line-height: 1.05;
-			margin: 8px 0 4px;
+			margin: 6px 0 3px;
 		}
 
 		.kpi-sub {
 			font-size: 0.78rem;
 			color: #64748b;
-			margin: 0;
+			margin: 0 0 6px;
+		}
+
+		.kpi-split .klart {
+			color: #22537c;
+		}
+
+		.kpi-split .planerat {
+			color: #94a3b8;
+		}
+
+		.kpi-chart {
+			margin-top: auto;
+		}
+
+		.kpi-chart svg {
+			display: block;
+			width: 100%;
+			height: 38px;
+			overflow: visible;
+		}
+
+		.kpi-chart .chart-frame {
+			fill: #f8fafc;
+			stroke: #e2e8f0;
+			stroke-width: 1;
+		}
+
+		.kpi-chart .chart-guide {
+			stroke: #cbd5e1;
+			stroke-width: 1;
+			stroke-dasharray: 3 4;
+		}
+
+		.kpi-chart .chart-line {
+			fill: none;
+			stroke-width: 2.5;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		.kpi-chart .chart-line.planerat {
+			stroke: #94a3b8;
+		}
+
+		.kpi-chart .chart-line.klart {
+			stroke: #22537c;
+		}
+
+		.kpi-chart .chart-line.rest {
+			stroke: #475569;
+		}
+
+		.kpi-chart .chart-line.sent {
+			stroke: #de495a;
+		}
+
+		.kpi-chart .chart-line.belaggning {
+			stroke: #0d5f65;
+		}
+
+		.kpi-chart .chart-line.ready {
+			stroke: #0d5f65;
+		}
+
+		.kpi-chart .chart-point {
+			stroke-width: 2;
+		}
+
+		.kpi-chart .chart-point.planerat {
+			fill: #94a3b8;
+			stroke: #ffffff;
+		}
+
+		.kpi-chart .chart-point.klart {
+			fill: #22537c;
+			stroke: #ffffff;
+		}
+
+		.kpi-chart .chart-point.rest {
+			fill: #475569;
+			stroke: #ffffff;
+		}
+
+		.kpi-chart .chart-point.sent {
+			fill: #de495a;
+			stroke: #ffffff;
+		}
+
+		.kpi-chart .chart-point.belaggning {
+			fill: #0d5f65;
+			stroke: #ffffff;
+		}
+
+		.kpi-chart .chart-point.ready {
+			fill: #0d5f65;
+			stroke: #ffffff;
+		}
+
+		.kpi-week {
+			display: grid;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+			gap: 4px;
+			margin-top: 2px;
+			font-size: 0.56rem;
+			font-weight: 700;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: #94a3b8;
 		}
 
 		.table-panel {
@@ -157,14 +268,6 @@
 		.table-title {
 			font-size: 1.24rem;
 			margin: 0;
-		}
-
-		.table-note {
-			font-size: 0.74rem;
-			font-weight: 700;
-			color: #64748b;
-			margin: 0;
-			white-space: nowrap;
 		}
 
 		.table-shell {
@@ -214,7 +317,7 @@
 		th:nth-child(3),
 		td:nth-child(3) {
 			text-align: left;
-			width: 20%;
+			width: 18%;
 		}
 
 		th:nth-child(4),
@@ -226,7 +329,7 @@
 		td:nth-child(5),
 		th:nth-child(6),
 		td:nth-child(6) {
-			width: 11%;
+			width: 9%;
 		}
 
 		th:nth-child(7),
@@ -236,12 +339,12 @@
 
 		th:nth-child(8),
 		td:nth-child(8) {
-			width: 14%;
+			width: 16%;
 		}
 
 		th:nth-child(9),
 		td:nth-child(9) {
-			width: 8%;
+			width: 7%;
 		}
 
 		.order-name strong {
@@ -255,6 +358,7 @@
 			align-items: center;
 			justify-content: center;
 			padding: 0.28rem 0.56rem;
+			min-width: 116px;
 			border-radius: 999px;
 			font-size: 0.62rem;
 			font-weight: 700;
@@ -263,23 +367,36 @@
 		}
 
 		.status-ready {
-			background: rgba(13, 95, 101, 0.12);
-			color: var(--color-teal);
+			background: rgba(55, 125, 186, 0.14);
+			color: #377dba;
 		}
 
 		.status-active {
-			background: rgba(39, 39, 42, 0.1);
-			color: #27272a;
+			background: linear-gradient(135deg, rgba(13, 95, 101, 0.95) 0%, rgba(13, 95, 101, 0.82) 100%);
+			color: #ffffff;
 		}
 
 		.status-wait-op {
-			background: rgba(100, 116, 139, 0.14);
-			color: #64748b;
+			background: rgba(222, 73, 90, 0.12);
+			color: #b91c1c;
 		}
 
 		.status-material {
 			background: rgba(222, 73, 90, 0.12);
 			color: #b91c1c;
+		}
+
+		.late-badge {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			min-width: 22px;
+			padding: 0.18rem 0.4rem;
+			border-radius: 999px;
+			background: rgba(222, 73, 90, 0.14);
+			color: #b91c1c;
+			font-weight: 700;
+			line-height: 1;
 		}
 
 		.next-column {
@@ -405,7 +522,7 @@
 		<header class="topbar">
 			<div class="brand-row">
 				<img src="../img/lindemaskiner.svg" alt="Linde Maskiner" class="brand-logo">
-				<p class="mini-label text-muted m-0">Produktionsgrupper och Artiklar</p>
+				<p class="mini-label text-muted m-0">Produktionsgrupp Laser 3</p>
 			</div>
 			<p class="font-bold m-0">2026 v13</p>
 		</header>
@@ -414,39 +531,114 @@
 			<div class="left-column">
 				<div class="kpi-grid">
 					<div class="card kpi-card">
-						<p class="mini-label text-muted m-0">Klart / Planerat</p>
-						<p class="kpi-value-compact text-darkblue">930 / 1 250</p>
+						<p class="mini-label m-0 kpi-split"><span class="klart">Klart</span> <span class="text-muted">/</span> <span class="planerat">Planerat</span></p>
+						<p class="kpi-value-compact kpi-split"><span class="klart">930</span> <span class="text-muted">/</span> <span class="planerat">1 250</span></p>
 						<p class="kpi-sub">Laser 3 denna vecka</p>
+						<div class="kpi-chart" aria-hidden="true">
+							<svg viewBox="0 0 130 46" role="img">
+								<rect class="chart-frame" x="0.5" y="0.5" width="129" height="34" rx="8"></rect>
+								<line class="chart-guide" x1="8" y1="30" x2="122" y2="30"></line>
+								<polyline class="chart-line planerat" points="8,24 36,16 65,8"></polyline>
+								<polyline class="chart-line klart" points="8,27 36,23 65,19"></polyline>
+								<circle class="chart-point planerat" cx="65" cy="8" r="3"></circle>
+								<circle class="chart-point klart" cx="65" cy="19" r="3"></circle>
+							</svg>
+							<div class="kpi-week">
+								<span>M</span>
+								<span>T</span>
+								<span>O</span>
+								<span>T</span>
+								<span>F</span>
+							</div>
+						</div>
 					</div>
 					<div class="card kpi-card">
 						<p class="mini-label text-muted m-0">Rest antal</p>
 						<p class="kpi-value text-darkblue">320</p>
 						<p class="kpi-sub">Kvar i maskinens kö</p>
+						<div class="kpi-chart" aria-hidden="true">
+							<svg viewBox="0 0 130 46" role="img">
+								<rect class="chart-frame" x="0.5" y="0.5" width="129" height="34" rx="8"></rect>
+								<line class="chart-guide" x1="8" y1="30" x2="122" y2="30"></line>
+								<polyline class="chart-line rest" points="8,10 36,16 65,21"></polyline>
+								<circle class="chart-point rest" cx="65" cy="21" r="3"></circle>
+							</svg>
+							<div class="kpi-week">
+								<span>M</span>
+								<span>T</span>
+								<span>O</span>
+								<span>T</span>
+								<span>F</span>
+							</div>
+						</div>
 					</div>
 					<div class="card kpi-card">
-						<p class="mini-label text-muted m-0">Sena order</p>
-						<p class="kpi-value text-red">3</p>
-						<p class="kpi-sub">Order med positiva sena dagar</p>
-					</div>
-					<div class="card kpi-card">
-						<p class="mini-label text-muted m-0">Pågående</p>
-						<p class="kpi-value text-darkblue">1</p>
-						<p class="kpi-sub">Aktiv order i maskinen nu</p>
+						<p class="mini-label text-muted m-0">Sena ordrar</p>
+						<p class="kpi-value text-red">2</p>
+						<p class="kpi-sub">Ordrar som är sena</p>
+						<div class="kpi-chart" aria-hidden="true">
+							<svg viewBox="0 0 130 46" role="img">
+								<rect class="chart-frame" x="0.5" y="0.5" width="129" height="34" rx="8"></rect>
+								<line class="chart-guide" x1="8" y1="30" x2="122" y2="30"></line>
+								<polyline class="chart-line sent" points="8,27 36,22 65,16"></polyline>
+								<circle class="chart-point sent" cx="65" cy="16" r="3"></circle>
+							</svg>
+							<div class="kpi-week">
+								<span>M</span>
+								<span>T</span>
+								<span>O</span>
+								<span>T</span>
+								<span>F</span>
+							</div>
+						</div>
 					</div>
 					<div class="card kpi-card">
 						<p class="mini-label text-muted m-0">Redo att köra</p>
-						<p class="kpi-value text-teal">4</p>
+						<p class="kpi-value text-teal">3</p>
 						<p class="kpi-sub">Order utan blockering</p>
+						<div class="kpi-chart" aria-hidden="true">
+							<svg viewBox="0 0 130 46" role="img">
+								<rect class="chart-frame" x="0.5" y="0.5" width="129" height="34" rx="8"></rect>
+								<line class="chart-guide" x1="8" y1="30" x2="122" y2="30"></line>
+								<polyline class="chart-line ready" points="8,24 36,18 65,12"></polyline>
+								<circle class="chart-point ready" cx="65" cy="12" r="3"></circle>
+							</svg>
+							<div class="kpi-week">
+								<span>M</span>
+								<span>T</span>
+								<span>O</span>
+								<span>T</span>
+								<span>F</span>
+							</div>
+						</div>
+					</div>
+					<div class="card kpi-card">
+						<p class="mini-label text-muted m-0">Beläggning</p>
+						<p class="kpi-value text-darkblue">78%</p>
+						<p class="kpi-sub">38 / 50 h kapacitet</p>
+						<div class="kpi-chart" aria-hidden="true">
+							<svg viewBox="0 0 130 46" role="img">
+								<rect class="chart-frame" x="0.5" y="0.5" width="129" height="34" rx="8"></rect>
+								<line class="chart-guide" x1="8" y1="30" x2="122" y2="30"></line>
+								<polyline class="chart-line belaggning" points="8,18 36,12 65,15"></polyline>
+								<circle class="chart-point belaggning" cx="65" cy="15" r="3"></circle>
+							</svg>
+							<div class="kpi-week">
+								<span>M</span>
+								<span>T</span>
+								<span>O</span>
+								<span>T</span>
+								<span>F</span>
+							</div>
+						</div>
 					</div>
 				</div>
 
 				<div class="panel table-panel">
 					<div class="table-header">
 						<div>
-							<p class="mini-label text-muted m-0">Arbetsstationsvy</p>
-							<h2 class="table-title">Laser 3 / Bystronic</h2>
+							<h2 class="table-title">Ordrar för produktionsgrupp: <span class="text-teal">Laser 3</span></h2>
 						</div>
-						<p class="table-note">Sorterad på planerad start</p>
 					</div>
 
 					<div class="table-shell">
@@ -457,7 +649,7 @@
 									<th>Artikelnr</th>
 									<th>Benämning</th>
 									<th>Op</th>
-									<th>Pl. start</th>
+									<th>Pl. start <span class="sort-arrow">↓</span></th>
 									<th>Pl. färdig</th>
 									<th>Rest. antal</th>
 									<th>Status</th>
@@ -473,8 +665,8 @@
 										<span class="text-muted">8 mm varmvalsad</span>
 									</td>
 									<td>320</td>
-									<td>2026-03-23</td>
-									<td>2026-03-23</td>
+									<td>26-03-23</td>
+									<td>26-03-23</td>
 									<td>220</td>
 									<td><span class="status-pill status-active">påbörjad</span></td>
 									<td>0</td>
@@ -487,8 +679,8 @@
 										<span class="text-muted">Rostfritt 3 mm</span>
 									</td>
 									<td>320</td>
-									<td>2026-03-23</td>
-									<td>2026-03-23</td>
+									<td>26-03-23</td>
+									<td>26-03-23</td>
 									<td>640</td>
 									<td><span class="status-pill status-ready">redo</span></td>
 									<td>0</td>
@@ -501,11 +693,11 @@
 										<span class="text-muted">HS-stål 4 mm</span>
 									</td>
 									<td>320</td>
-									<td>2026-03-24</td>
-									<td>2026-03-24</td>
+									<td>26-03-24</td>
+									<td>26-03-24</td>
 									<td>1 200</td>
-									<td><span class="status-pill status-wait-op">väntar på op</span></td>
-									<td class="text-red font-bold">1</td>
+									<td><span class="status-pill status-wait-op">Väntar på op</span></td>
+									<td>0</td>
 								</tr>
 								<tr>
 									<td>MO 241017</td>
@@ -515,11 +707,11 @@
 										<span class="text-muted">Aluminium 6 mm</span>
 									</td>
 									<td>320</td>
-									<td>2026-03-24</td>
-									<td>2026-03-24</td>
+									<td>26-03-24</td>
+									<td>26-03-24</td>
 									<td>340</td>
-									<td><span class="status-pill status-material">väntar på material</span></td>
-									<td class="text-red font-bold">2</td>
+									<td><span class="status-pill status-material">Väntar på material</span></td>
+									<td>0</td>
 								</tr>
 								<tr>
 									<td>MO 241058</td>
@@ -529,11 +721,11 @@
 										<span class="text-muted">Hardox 10 mm</span>
 									</td>
 									<td>320</td>
-									<td>2026-03-25</td>
-									<td>2026-03-25</td>
+									<td>26-03-25</td>
+									<td>26-03-25</td>
 									<td>90</td>
 									<td><span class="status-pill status-ready">redo</span></td>
-									<td>0</td>
+									<td><span class="late-badge">1</span></td>
 								</tr>
 								<tr>
 									<td>MO 241064</td>
@@ -543,24 +735,24 @@
 										<span class="text-muted">DC01 2,5 mm</span>
 									</td>
 									<td>320</td>
-									<td>2026-03-25</td>
-									<td>2026-03-25</td>
+									<td>26-03-25</td>
+									<td>26-03-25</td>
 									<td>280</td>
 									<td><span class="status-pill status-ready">redo</span></td>
-									<td>0</td>
+									<td><span class="late-badge">2</span></td>
 								</tr>
 								<tr>
 									<td>MO 241072</td>
 									<td>610-3321</td>
 									<td class="order-name">
-										<strong>Täckplåt Munters aggregat</strong>
+										<strong>Täckplåt Munters</strong>
 										<span class="text-muted">Galv 1,5 mm</span>
 									</td>
 									<td>320</td>
-									<td>2026-03-26</td>
-									<td>2026-03-26</td>
+									<td>26-03-26</td>
+									<td>26-03-26</td>
 									<td>520</td>
-									<td><span class="status-pill status-wait-op">väntar på op</span></td>
+									<td><span class="status-pill status-wait-op">Väntar på op</span></td>
 									<td>0</td>
 								</tr>
 								<tr>
@@ -571,11 +763,11 @@
 										<span class="text-muted">S355 5 mm</span>
 									</td>
 									<td>320</td>
-									<td>2026-03-26</td>
-									<td>2026-03-26</td>
+									<td>26-03-26</td>
+									<td>26-03-26</td>
 									<td>260</td>
 									<td><span class="status-pill status-material">väntar på material</span></td>
-									<td class="text-red font-bold">1</td>
+									<td>0</td>
 								</tr>
 							</tbody>
 						</table>
@@ -585,12 +777,11 @@
 
 			<aside class="next-column">
 				<div class="panel next-panel">
-					<h2 style="font-size: 1.1rem;" class="mb-0">Nästa order</h2>
+					<h2 style="font-size: 1.1rem;" class="mb-0">Pågående order</h2>
 
 					<div class="card hero-card">
-						<p class="mini-label m-0">Nästa upp</p>
-						<p class="hero-title">MO 241041 · Fästöra Scania drivlina</p>
-						<p class="hero-sub">Artikel 782-1501 · Operation 320 · Rostfritt 3 mm</p>
+						<p class="hero-title">MO 241035 · Balkfäste Volvo FH</p>
+						<p class="hero-sub">Artikel 533-8842 · Operation 320 · 8 mm varmvalsad</p>
 					</div>
 
 					<div class="card info-card">
@@ -605,11 +796,11 @@
 							</div>
 							<div class="metric-row">
 								<p class="metric-key">Rest. antal</p>
-								<p class="metric-value">640 st</p>
+								<p class="metric-value">220 st</p>
 							</div>
 							<div class="metric-row">
 								<p class="metric-key">Status</p>
-								<p class="metric-value text-teal">Redo</p>
+								<p class="metric-value text-darkblue">Påbörjad</p>
 							</div>
 						</div>
 					</div>
@@ -619,29 +810,29 @@
 						<div class="mt-3 space-y-3">
 							<div class="action-row">
 								<span class="dot dot-teal"></span>
-								<p class="action-text"><strong>Föregående op klar.</strong> Ordern är frisläppt från kantpress och kan startas direkt när MO 241035 är färdig.</p>
+								<p class="action-text"><strong>Körning pågår.</strong> Maskinen är i aktiv produktion och ordern har redan passerat första startkontroll.</p>
 							</div>
 							<div class="action-row">
 								<span class="dot dot-teal"></span>
-								<p class="action-text"><strong>Material finns vid station.</strong> Rostfri plåt 3 mm ligger på pall 14 enligt materiallistan.</p>
+								<p class="action-text"><strong>Material finns vid station.</strong> 8 mm varmvalsad plåt är framkörd och resten av batchen ligger vid laserbordet.</p>
 							</div>
 							<div class="action-row">
 								<span class="dot"></span>
-								<p class="action-text"><strong>Program att ladda:</strong> `L3_7821501_REV4` med standardmunstycke för tunn rostfri plåt.</p>
+								<p class="action-text"><strong>Aktivt program:</strong> `L3_5338842_REV2` med standardsetup för tjockare varmvalsad plåt.</p>
 							</div>
 						</div>
 					</div>
 
 					<div class="alert-card card">
 						<p class="mini-label text-red m-0">Viktigt före start</p>
-						<p class="font-bold my-1 text-darkblue">Verifiera första detaljen mot ritning 782-1501 rev C</p>
-						<p class="m-0 text-softdark" style="font-size: 0.76rem;">Senaste körningen hade mindre grad vid hålbild på station B. Kontroll efter första 5 detaljer.</p>
+						<p class="font-bold my-1 text-darkblue">Följ upp gradbild efter verktygsbyte i station B</p>
+						<p class="m-0 text-softdark" style="font-size: 0.76rem;">Senaste kontrollen visade mindre grad på detaljkant. Bekräfta kvalitet innan hela batchen är färdigkörd.</p>
 					</div>
 
 					<div class="helper-card card">
 						<p class="mini-label text-muted m-0">Därefter i kön</p>
-						<p class="font-bold my-1 text-darkblue">MO 241022 väntar på föregående operation</p>
-						<p class="m-0 text-softdark" style="font-size: 0.76rem;">Om den inte släpps i tid går nästa körbara order vidare till MO 241058 kl. 13:40.</p>
+						<p class="font-bold my-1 text-darkblue">MO 241041 är nästa körbara order</p>
+						<p class="m-0 text-softdark" style="font-size: 0.76rem;">När pågående order är klar kan produktionen gå vidare direkt utan material- eller operationsblockering.</p>
 					</div>
 				</div>
 			</aside>
