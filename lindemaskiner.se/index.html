@@ -127,13 +127,9 @@
 					</div>
 
 					<div class="group-column flex-1 items-center text-center">
-						<h3 style="margin-bottom: 1rem;">2. Skärmar vid maskinerna</h3>
-						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4" style="color: var(--color-gray);">
-							<div class="rounded-xl w-full flex flex-col items-center justify-center text-center px-6 py-6" style="background-color: var(--color-lightblue-tint);">
-							<i class="fas fa-images text-3xl" style="margin-bottom: 0.75rem;"></i>
-							<p>Ingen bild ännu</p>
-							<p style="font-size: 0.9rem;">Placeholder för inspirationsbilder</p>
-							</div>
+						<h3 style="margin-bottom: 1rem;">2. Skärmar i fabriken</h3>
+						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
+							<img src="img/screen_summary.png" alt="Screen Summary" class="max-h-full max-w-full screenshot-shadow rounded-lg">
 						</div>
 						<p class="mt-4">Operatörsnära gränssnitt för status, instruktioner och signaler.</p>
 					</div>
@@ -149,10 +145,8 @@
 					<div class="group-column flex-1 items-center text-center">
 						<h3 style="margin-bottom: 1rem; font-size: 1rem;">4. Kanban med Maskinintegration</h3>
 						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4" style="color: var(--color-gray);">
-							<div class="rounded-xl w-full flex flex-col items-center justify-center text-center px-6 py-6" style="background-color: var(--color-lightblue-tint);">
-							<i class="fas fa-link text-3xl" style="margin-bottom: 0.75rem;"></i>
-							<p>Ingen bild ännu</p>
-							<p style="font-size: 0.9rem;">Placeholder för maskinintegration</p>
+							<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
+								<img src="img/facto.png" alt="Facto" class="max-h-full max-w-full screenshot-shadow rounded-lg">
 							</div>
 						</div>
 						<p class="mt-4">Digital dragstyrning med direkt koppling till maskiner och flöden.</p>
@@ -186,16 +180,52 @@
 	</section>
 
 	<!----------------------------------------------------------------------------->
-	<!-- Chapter: Skärmar vid maskinerna -->
+	<!-- Chapter: Skärmar i fabriken -->
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
 		<div class="chapter-container" style="background-color: var(--color-red);">
-			<img src="../img/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-			<h1>Skärmar vid maskinerna</h1>
-			<div class="box-center shadow-xl border-2 border-dashed border-white/60" style="position: absolute; bottom: 9%; left: 50%; transform: translateX(-50%); width: 62%; min-height: 180px; background: rgba(255, 255, 255, 0.12);">
-				<i class="fas fa-images text-4xl" style="margin-bottom: 1rem;"></i>
-				<h3>TODO: Inspirationsbilder</h3>
-				<p>Scaffold för maskinnära skärmkoncept och operatörsvyer.</p>
+			<h1>Skärmar i fabriken</h1>
+			<div style="position: absolute; bottom: -52%; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-end; height: 36%;">
+				<div style="width: 92%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 22px; background: white;" class="screenshot-shadow">
+					<iframe
+						src="screens/mockup_summary.html"
+						title="Skärmar i fabriken"
+						scrolling="no"
+						style="width: 100%; height: 100%; border: 0; border-radius: 22px; background: white;"
+					></iframe>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- Skärmar: mockup_summary -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<div class="content-container" style="flex-direction: column; align-items: stretch; justify-content: stretch; min-height: 0; padding: 4px 10px 8px 10px;">
+			<div class="screenshot-shadow rounded-xl overflow-hidden bg-white" style="flex: 1; min-height: 0; width: 100%; border-radius: 10px;">
+				<iframe
+					src="screens/mockup_summary.html"
+					title="Översiktsmockup skärm vid maskin"
+					scrolling="no"
+					style="width: 100%; height: 100%; border: 0; border-radius: 10px; background: white;"
+				></iframe>
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- Skärmar: mockup_detailed -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<div class="content-container" style="flex-direction: column; align-items: stretch; justify-content: stretch; min-height: 0; padding: 4px 10px 8px 10px;">
+			<div class="screenshot-shadow rounded-xl overflow-hidden bg-white" style="flex: 1; min-height: 0; width: 100%; border-radius: 10px;">
+				<iframe
+					src="screens/mockup_detailed.html"
+					title="Detaljmockup skärm vid maskin"
+					scrolling="no"
+					style="width: 100%; height: 100%; border: 0; border-radius: 10px; background: white;"
+				></iframe>
 			</div>
 		</div>
 	</section>
@@ -216,16 +246,176 @@
 	</section>
 
 	<!----------------------------------------------------------------------------->
+	<!-- Digitala Rekvisitioner - Mobilapp -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		
+		<!-- Header -->
+		<div class="header">
+			<h1>Operatör kan göra avrop från mobil/webb-app</h1>
+		</div>
+		
+		<!-- Content -->
+		<div class="content-container">
+			
+			<!-- Features -->
+			<div class="content-text">
+				
+				<div class="group-column flex-1">
+					<div class="box-border-left">
+						<i class="icon fas fa-search"></i>
+						<div class="text-box">
+							<h3>Sök upp material</h3>
+							<p>
+								Sök upp material att göra avrop på från Monitors materialregister
+							</p>
+						</div>
+					</div>
+					
+					<div class="box-border-left">
+						<i class="icon fas fa-list"></i>
+						<div class="text-box">
+							<h3>Lista från order</h3>
+							<p>
+								Eller få upp en lista av material att avropa från ordern (tillverknings-, kund-, inköps-order, plocklistor)
+							</p>
+						</div>
+					</div>
+					
+					<div class="box-border-left">
+						<i class="icon fas fa-stream"></i>
+						<div class="text-box">
+							<h3>Se kö av pågående avrop</h3>
+							<ul>
+								<li>Vilken plats i kön ens avrop har</li>
+								<li>Timer på hur lång tid pågående uppdrag har pågått</li>
+							</ul>
+						</div>
+					</div>
+					
+					<div class="box-border-left">
+						<i class="icon fas fa-comments"></i>
+						<div class="text-box">
+							<h3>Chatta och kommentera</h3>
+							<p>
+								Chatta / kommentera på sitt avrop
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Visual -->
+			<div class="content-visual">
+				<div class="group-column">
+						<img src="img/plock0.png" alt="Plock-app skärm 1" 
+							class="screenshot-shadow transform rotate-3 w-60 rounded-3xl">
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- Digitala Rekvisitioner - Truckförare -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+
+		<div class="header">
+			<h1>Truckförare kan hantera uppdrag från mobil/webb-app</h1>
+		</div>
+
+		<div class="content-container">
+			<div class="content-text">
+				<div class="group-column flex-1">
+					<div class="box-border-left">
+						<i class="icon fas fa-stream"></i>
+						<div class="text-box">
+							<h3>Se kön</h3>
+							<p>Se kön av avrop från operatörer</p>
+						</div>
+					</div>
+
+					<div class="box-border-left">
+						<i class="icon fas fa-sort"></i>
+						<div class="text-box">
+							<h3>Ändra ordning</h3>
+							<p>Kan ändra i ordningen, valt uppdrag hamnar längst upp i kön</p>
+						</div>
+					</div>
+
+					<div class="box-border-left">
+						<i class="icon fas fa-clock"></i>
+						<div class="text-box">
+							<h3>Styr avrapportering</h3>
+							<p>Kan ställa in när avrapporteringen av material ska göras mot Monitor</p>
+						</div>
+					</div>
+
+					<div class="box-border-left">
+						<i class="icon fas fa-boxes"></i>
+						<div class="text-box">
+							<h3>Registrera utfall</h3>
+							<p>Faktisk hämtad antal och eventuella nya lagerplatser kan registreras</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- Digitala Rekvisitioner - För ledaren -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+
+		<div class="header">
+			<h1>För ledaren</h1>
+		</div>
+
+		<div class="content-container">
+			<div class="content-text">
+				<div class="group-column flex-1">
+					<div class="box-border-left">
+						<i class="icon fas fa-chart-line"></i>
+						<div class="text-box">
+							<h3>All statistik sparas</h3>
+							<p>All statistik sparas och kan tillgängliggöras i webbgränssnitt</p>
+						</div>
+					</div>
+
+					<div class="box-border-left">
+						<i class="icon fas fa-warehouse"></i>
+						<div class="text-box">
+							<h3>Optimera lagerplacering</h3>
+							<p>För att optimera lagerplacering</p>
+						</div>
+					</div>
+
+					<div class="box-border-left">
+						<i class="icon fas fa-stopwatch"></i>
+						<div class="text-box">
+							<h3>Mät effektivitet</h3>
+							<p>Mäta effektivitet av truckförare</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+	<!----------------------------------------------------------------------------->
 	<!-- Chapter: Digital Kanban med Maskinintegration -->
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
 		<div class="chapter-container" style="background-color: var(--color-blue);">
 			<img src="../img/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
 			<h1>Digital Kanban med Maskinintegration</h1>
-			<div class="box-center shadow-xl border-2 border-dashed border-white/60" style="position: absolute; bottom: 9%; left: 50%; transform: translateX(-50%); width: 68%; min-height: 180px; background: rgba(255, 255, 255, 0.12);">
-				<i class="fas fa-link text-4xl" style="margin-bottom: 1rem;"></i>
-				<h3>Scaffold för nästa del i presentationen</h3>
-				<p>Plats för exempel på digitalt kanbanflöde, maskinsignaler och integrationspunkter.</p>
+			<div style="position: absolute; bottom: -50%; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-end; height: 35%;">
+				<img src="img/facto.png" alt="Digital Kanban med Maskinintegration" style="width: 90%; height: auto;" class="screenshot-shadow rounded-lg">
 			</div>
 		</div>
 	</section>

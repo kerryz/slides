@@ -49,3 +49,27 @@ table should have columns:
 * Rest. antal
 * Status (väntar på material, väntar på op, redo, påbörjad)
 * Sen dagar
+
+# Digitala Rekvisitioner
+
+## Operatör kan göra avrop från mobil/webb-app
+
+* Sök upp material att göra avrop på från Monitors materialregister
+* Eller få upp en lista av material att avropa från ordern (tillverknings-, kund-, inköps-order, plocklistor)
+* Se kö av pågående avrop
+    * Vilken plats i kön mitt avrop har
+    * Timer på hur lång tid pågående uppdrag har pågått
+* Chatta / kommentera på sitt avrop
+
+## Truckförare kan hantera uppdrag från mobil/webb-app
+
+* Se kön av avrop från operatörer
+* Kan ändra i ordningen, valt uppdrag hamnar längst upp i kön
+* Kan ställa in när avrapporteringen av material ska göras mot Monitor
+* Faktisk hämtad antal och eventuella nya lagerplatser kan registreras
+
+## För ledaren
+
+* All statistik sparas och kan tillgängliggöras i webbgränssnitt
+* För att optimera lagerplacering
+* Mäta effektivitet av truckförare
