@@ -68,6 +68,15 @@ table should have columns:
 * Kan ställa in när avrapporteringen av material ska göras mot Monitor
 * Faktisk hämtad antal och eventuella nya lagerplatser kan registreras
 
+### Truck.html mockup
+
+* Kö av materialavrop
+    * Ta bort "Flytta ett uppdrag längst upp i kön, se väntetid och avgör snabbt vad som ska hämtas härnäst."
+    * Titel av varje avrop ska endast vara materialnamnet, inte MO, KO etc. Under titeln kan man sätta "För huvudartikel: ..." för att visa att det materialavrop man gör (som oftast är en liten subkomponent), görs för huvudartikeln ...
+    * Ta bort alla taggar längst ner på kortet och till höger
+    * visa loggan med tre horisontella streck längst på höger, för att visa att man kan ändra ordning på korten
+    * gör det tydligare att korten är kort, annan bakgrundsfärg
+
 ## För ledaren
 
 * All statistik sparas och kan tillgängliggöras i webbgränssnitt

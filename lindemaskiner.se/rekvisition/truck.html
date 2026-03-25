@@ -18,27 +18,25 @@
 		}
 
 		body {
-			display: flex;
-			align-items: center;
-			justify-content: center;
 			background: var(--color-lightblue-tint);
 			font-family: var(--font-sans);
 			color: var(--color-darkblue-2);
 		}
 
 		.screen {
-			width: 1280px;
-			height: 720px;
+			width: 100%;
+			height: 100%;
 			display: flex;
 			flex-direction: column;
 			background: var(--color-white);
-			box-shadow: 0 24px 56px rgba(13, 27, 42, 0.14);
+			box-shadow: none;
+			border-radius: 0;
 			overflow: hidden;
 		}
 
 		.topbar {
-			height: 62px;
-			padding: 0 24px;
+			height: 46px;
+			padding: 0 18px;
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
@@ -50,7 +48,6 @@
 		.topbar-actions,
 		.queue-header,
 		.order-row,
-		.order-meta,
 		.detail-row,
 		.comment-row,
 		.footer-actions {
@@ -60,22 +57,22 @@
 
 		.brand-row,
 		.topbar-actions,
-		.order-meta,
 		.footer-actions {
 			gap: 10px;
 		}
 
 		.brand-logo {
-			height: 22px;
+			height: 19px;
 			width: auto;
 		}
 
 		.header-title {
 			margin: 0;
-			font-size: 1rem;
+			font-size: 0.88rem;
 			font-weight: 700;
 			letter-spacing: 0.04em;
 			text-transform: uppercase;
+			margin-left: 12px;
 		}
 
 		.topbar-note {
@@ -97,19 +94,21 @@
 		}
 
 		.topbar-chip {
-			padding: 8px 10px;
-			font-size: 0.75rem;
+			padding: 5px 9px;
+			font-size: 0.7rem;
 			background: rgba(255, 255, 255, 0.12);
 			color: var(--color-white);
 		}
 
 		.screen-body {
 			flex: 1;
+			min-height: 0;
 			padding: 18px 18px 14px;
 			display: grid;
 			grid-template-columns: 1.68fr 0.92fr;
 			gap: 16px;
 			background: var(--color-lightblue-tint);
+			align-items: stretch;
 		}
 
 		.panel {
@@ -120,22 +119,23 @@
 		}
 
 		.queue-panel {
-			padding: 16px;
+			padding: 14px;
 			display: flex;
 			flex-direction: column;
 			min-height: 0;
+			overflow: hidden;
 		}
 
 		.queue-header {
 			justify-content: space-between;
 			align-items: flex-start;
-			margin-bottom: 12px;
+			margin-bottom: 10px;
 			gap: 12px;
 		}
 
 		.section-title {
 			margin: 0 0 4px;
-			font-size: 1.08rem;
+			font-size: 1.5rem;
 			color: var(--color-darkblue-2);
 		}
 
@@ -159,32 +159,35 @@
 		}
 
 		.order-list {
+			flex: 1;
 			display: flex;
 			flex-direction: column;
-			gap: 10px;
+			gap: 8px;
 			min-height: 0;
+			overflow-y: auto;
 		}
 
 		.order-card {
-			padding: 14px 16px;
-			border-radius: 18px;
-			border: 1px solid rgba(34, 83, 124, 0.12);
-			background: var(--color-white);
+			padding: 12px 16px;
+			border-radius: 20px;
+			border: 1px solid rgba(55, 125, 186, 0.16);
+			background: rgba(55, 125, 186, 0.09);
 			display: grid;
-			grid-template-columns: 54px minmax(0, 1fr) auto;
+			grid-template-columns: 54px minmax(0, 1fr) 306px;
 			gap: 14px;
 			align-items: center;
+			box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
 		}
 
 		.order-card.active {
-			border-color: rgba(13, 95, 101, 0.28);
-			background: rgba(13, 95, 101, 0.05);
-			box-shadow: 0 10px 20px rgba(13, 95, 101, 0.08);
+			border-color: rgba(13, 95, 101, 0.26);
+			background: rgba(13, 95, 101, 0.12);
+			box-shadow: 0 10px 20px rgba(13, 95, 101, 0.10);
 		}
 
 		.order-rank {
-			width: 46px;
-			height: 46px;
+			width: 42px;
+			height: 42px;
 			border-radius: 14px;
 			display: flex;
 			align-items: center;
@@ -192,7 +195,7 @@
 			background: var(--color-lightblue-tint);
 			color: var(--color-darkblue-2);
 			font-family: var(--font-display);
-			font-size: 1.25rem;
+			font-size: 1.15rem;
 		}
 
 		.order-card.active .order-rank {
@@ -202,20 +205,45 @@
 
 		.order-main {
 			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
 		}
 
 		.order-row {
 			justify-content: space-between;
-			align-items: flex-start;
+			align-items: center;
 			gap: 12px;
-			margin-bottom: 6px;
+			margin-bottom: 4px;
 		}
 
 		.order-title {
 			margin: 0;
-			font-size: 0.95rem;
+			font-size: 0.98rem;
 			font-weight: 700;
 			color: var(--color-darkblue-2);
+			min-width: 0;
+		}
+
+		.order-parent {
+			margin: 0 0 4px;
+			font-size: 0.73rem;
+			line-height: 1.35;
+			color: var(--color-darkblue);
+		}
+
+		.order-location {
+			margin: 0;
+			font-size: 0.78rem;
+			font-weight: 700;
+			color: var(--color-blue);
+			margin-left: auto;
+			margin-right: 0px;
+			text-align: right;
+			white-space: nowrap;
+			width: 92px;
+			max-width: 92px;
+			flex: 0 0 92px;
 		}
 
 		.meta-pill {
@@ -224,6 +252,7 @@
 			border: 1px solid transparent;
 			background: var(--color-lightblue-tint);
 			color: var(--color-darkblue);
+			justify-content: center;
 		}
 
 		.meta-pill.status-active {
@@ -238,17 +267,41 @@
 			border-color: rgba(222, 73, 90, 0.18);
 		}
 
-		.meta-pill.source {
-			background: rgba(55, 125, 186, 0.1);
-			color: var(--color-blue);
-			border-color: rgba(55, 125, 186, 0.14);
+		.order-side {
+			display: flex;
+			flex-direction: row;
+			gap: 8px;
+			align-items: center;
+			align-self: center;
+			justify-self: end;
+			justify-content: flex-end;
+			width: 306px;
 		}
 
-		.order-actions {
+		.meta-pill.wait-time {
+			width: 92px;
+		}
+
+		.meta-pill.status-active {
+			width: 112px;
+		}
+
+		.order-handle {
+			width: 34px;
+			height: 34px;
+			border-radius: 11px;
 			display: flex;
-			flex-direction: column;
-			gap: 8px;
-			align-items: flex-end;
+			align-items: center;
+			justify-content: center;
+			background: rgba(255, 255, 255, 0.68);
+			border: 1px solid rgba(34, 83, 124, 0.12);
+			color: var(--color-gray);
+			font-size: 0.82rem;
+		}
+
+		.order-card.active .order-handle {
+			background: rgba(255, 255, 255, 0.82);
+			color: var(--color-teal);
 		}
 
 		.action-chip {
@@ -266,14 +319,16 @@
 		}
 
 		.detail-panel {
-			padding: 16px;
+			padding: 14px;
 			display: flex;
 			flex-direction: column;
-			gap: 12px;
+			gap: 10px;
+			min-height: 0;
+			overflow-y: auto;
 		}
 
 		.detail-card {
-			padding: 14px;
+			padding: 12px;
 			border-radius: 18px;
 			border: 1px solid rgba(34, 83, 124, 0.12);
 			background: var(--color-white);
@@ -289,6 +344,30 @@
 			font-size: 0.95rem;
 			font-weight: 700;
 			color: var(--color-darkblue-2);
+		}
+
+		.detail-subtitle {
+			margin: 2px 0 0;
+			font-size: 0.88rem;
+			font-weight: 700;
+			color: var(--color-blue);
+		}
+
+		.detail-image-frame {
+			padding: 10px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			min-height: 150px;
+			background: rgba(55, 125, 186, 0.05);
+		}
+
+		.detail-image {
+			max-width: 100%;
+			max-height: 130px;
+			border-radius: 16px;
+			box-shadow: 0 10px 22px rgba(13, 27, 42, 0.12);
+			background: var(--color-white);
 		}
 
 		.detail-grid {
@@ -332,7 +411,7 @@
 			align-items: flex-start;
 			justify-content: space-between;
 			gap: 10px;
-			padding: 10px 12px;
+			padding: 9px 11px;
 			border-radius: 14px;
 			background: var(--color-lightblue-tint);
 		}
@@ -358,7 +437,7 @@
 		}
 
 		.footer-actions .action-chip {
-			padding: 11px 14px;
+			padding: 10px 13px;
 			font-size: 0.78rem;
 		}
 	</style>
@@ -367,10 +446,9 @@
 	<main class="screen">
 		<header class="topbar">
 			<div class="brand-row">
-				<img src="../img/lindemaskiner.svg" alt="Linde Maskiner" class="brand-logo">
+				<img src="../../img/DE_white.svg" alt="DE" class="brand-logo">
 				<div>
-					<p class="header-title">Truckvy: materialavrop</p>
-					<p class="topbar-note">Enkel kö för att prioritera, hämta och avrapportera material</p>
+					<p class="header-title">Digitala Rekvisitioner - Truckvy</p>
 				</div>
 			</div>
 			<div class="topbar-actions">
@@ -383,8 +461,7 @@
 			<section class="panel queue-panel">
 				<div class="queue-header">
 					<div>
-						<h2 class="section-title">Kö av materialavrop</h2>
-						<p class="section-copy">Flytta ett uppdrag längst upp i kön, se väntetid och avgör snabbt vad som ska hämtas härnäst.</p>
+						<h2 class="section-title">Rekvisitioner</h2>
 					</div>
 					<span class="small-chip">6 aktiva avrop</span>
 				</div>
@@ -394,19 +471,17 @@
 						<div class="order-rank">1</div>
 						<div class="order-main">
 							<div class="order-row">
-								<p class="order-title">MO 241041 · Fästöra Scania drivlina</p>
-								<span class="meta-pill status-active">Pågående 06:14</span>
+									<p class="order-title">120-1041 · Fästöra · 20 st</p>
+								<p class="order-location">Lagerplats A1-04</p>
 							</div>
-							<p class="order-sub">Rostfritt 3 mm · 640 st · Laser 3</p>
-							<div class="order-meta">
-								<span class="meta-pill source">Tillverkningsorder</span>
-								<span class="meta-pill">Avrapportera vid leverans</span>
-								<span class="meta-pill">Kommentar finns</span>
-							</div>
+							<p class="order-parent">Huvudartikel: 880-2201 · Scania drivlina</p>
+							<p class="order-sub">Hanna Edlund · Laser 3</p>
 						</div>
-						<div class="order-actions">
-							<span class="action-chip primary"><i class="fas fa-angle-double-up"></i> Flytta överst</span>
-							<span class="action-chip"><i class="fas fa-check"></i> Hämtat</span>
+						<div class="order-side">
+							<span class="meta-pill status-active">Pågående 6 m 14 s</span>
+							<span class="order-handle" aria-label="Kommentar finns"><i class="fas fa-comment"></i></span>
+							<span class="meta-pill status-urgent wait-time">Väntat 31 min</span>
+							<span class="order-handle" aria-label="Ändra ordning"><i class="fas fa-bars"></i></span>
 						</div>
 					</div>
 
@@ -414,17 +489,15 @@
 						<div class="order-rank">2</div>
 						<div class="order-main">
 							<div class="order-row">
-								<p class="order-title">KO 88214 · Konsol Scania batterilåda</p>
-								<span class="meta-pill status-urgent">Väntat 12:48</span>
+									<p class="order-title">220-8814 · Konsol · 18 st</p>
+								<p class="order-location">Lagerplats B3-12</p>
 							</div>
-							<p class="order-sub">DC01 2,5 mm · 280 st · Press 2</p>
-							<div class="order-meta">
-								<span class="meta-pill source">Kundorder</span>
-								<span class="meta-pill">Avrapportera direkt vid plock</span>
-							</div>
+							<p class="order-parent">Huvudartikel: 880-4418 · Scania batterilåda</p>
+							<p class="order-sub">Elin Sandberg · Press 2</p>
 						</div>
-						<div class="order-actions">
-							<span class="action-chip"><i class="fas fa-angle-up"></i> Prioritera</span>
+						<div class="order-side">
+								<span class="meta-pill status-urgent wait-time">Väntat 26 min</span>
+							<span class="order-handle" aria-label="Ändra ordning"><i class="fas fa-bars"></i></span>
 						</div>
 					</div>
 
@@ -432,17 +505,16 @@
 						<div class="order-rank">3</div>
 						<div class="order-main">
 							<div class="order-row">
-								<p class="order-title">IO 57209 · Hardox 10 mm till Chassibricka Volvo CE</p>
-								<span class="meta-pill">Ej startad</span>
+									<p class="order-title">330-4510 · Hardox 10 mm · 12 st</p>
+								<p class="order-location">Lagerplats C2-08</p>
 							</div>
-							<p class="order-sub">Artikel 330-4510 · 90 st · Inköp</p>
-							<div class="order-meta">
-								<span class="meta-pill source">Inköpsorder</span>
-								<span class="meta-pill">Avrapportera manuellt senare</span>
-							</div>
+							<p class="order-parent">Huvudartikel: 990-1180 · Chassibricka Volvo CE</p>
+							<p class="order-sub">Johan Bergqvist · Svets 2</p>
 						</div>
-						<div class="order-actions">
-							<span class="action-chip"><i class="fas fa-angle-up"></i> Prioritera</span>
+						<div class="order-side">
+							<span class="order-handle" aria-label="Kommentar finns"><i class="fas fa-comment"></i></span>
+							<span class="meta-pill wait-time">Väntat 19 min</span>
+							<span class="order-handle" aria-label="Ändra ordning"><i class="fas fa-bars"></i></span>
 						</div>
 					</div>
 
@@ -450,17 +522,16 @@
 						<div class="order-rank">4</div>
 						<div class="order-main">
 							<div class="order-row">
-								<p class="order-title">MO 241035 · Balkfäste Volvo FH</p>
-								<span class="meta-pill">Pågående 18:02</span>
+									<p class="order-title">140-5035 · Balkfäste · 9 st</p>
+								<p class="order-location">Lagerplats A4-02</p>
 							</div>
-							<p class="order-sub">8 mm varmvalsad · 220 st · Laser 3</p>
-							<div class="order-meta">
-								<span class="meta-pill source">Tillverkningsorder</span>
-								<span class="meta-pill">Material finns delvis</span>
-							</div>
+							<p class="order-parent">Huvudartikel: 770-9004 · Volvo FH</p>
+							<p class="order-sub">Mikael Norberg · Laser 3</p>
 						</div>
-						<div class="order-actions">
-							<span class="action-chip"><i class="fas fa-comment"></i> Kommentar</span>
+						<div class="order-side">
+							<span class="order-handle" aria-label="Kommentar finns"><i class="fas fa-comment"></i></span>
+							<span class="meta-pill wait-time">Väntat 14 min</span>
+							<span class="order-handle" aria-label="Ändra ordning"><i class="fas fa-bars"></i></span>
 						</div>
 					</div>
 
@@ -468,17 +539,15 @@
 						<div class="order-rank">5</div>
 						<div class="order-main">
 							<div class="order-row">
-								<p class="order-title">MO 241017 · Sidoplatta JTEKT</p>
-								<span class="meta-pill">Väntar</span>
+									<p class="order-title">140-5017 · Sidoplatta · 6 st</p>
+								<p class="order-location">Lagerplats D1-05</p>
 							</div>
-							<p class="order-sub">Aluminium 6 mm · 340 st · Bockcell 1</p>
-							<div class="order-meta">
-								<span class="meta-pill source">Tillverkningsorder</span>
-								<span class="meta-pill">Ny lagerplats behövs</span>
-							</div>
+							<p class="order-parent">Huvudartikel: 660-0411 · JTEKT</p>
+							<p class="order-sub">Sara Lindholm · Bockcell 1</p>
 						</div>
-						<div class="order-actions">
-							<span class="action-chip"><i class="fas fa-map-marker-alt"></i> Lagerplats</span>
+						<div class="order-side">
+							<span class="meta-pill wait-time">Väntat 8 min</span>
+							<span class="order-handle" aria-label="Ändra ordning"><i class="fas fa-bars"></i></span>
 						</div>
 					</div>
 
@@ -486,68 +555,41 @@
 						<div class="order-rank">6</div>
 						<div class="order-main">
 							<div class="order-row">
-								<p class="order-title">KO 88227 · Tvättad detaljsats Volvo FH</p>
-								<span class="meta-pill">Ny kommentar</span>
+									<p class="order-title">533-8842 · Tvättad detaljsats · 4 st</p>
+								<p class="order-location">Lagerplats E2-11</p>
 							</div>
-							<p class="order-sub">Artikel 533-8842 · 70 st · Montering 4</p>
-							<div class="order-meta">
-								<span class="meta-pill source">Kundorder</span>
-								<span class="meta-pill">Avrapportera vid leverans</span>
-							</div>
+							<p class="order-parent">Huvudartikel: 770-9004 · Volvo FH</p>
+							<p class="order-sub">Oskar Nilsson · Montering 4</p>
 						</div>
-						<div class="order-actions">
-							<span class="action-chip"><i class="fas fa-reply"></i> Svara</span>
+						<div class="order-side">
+							<span class="meta-pill wait-time">Väntat 3 min</span>
+							<span class="order-handle" aria-label="Ändra ordning"><i class="fas fa-bars"></i></span>
 						</div>
 					</div>
 				</div>
 			</section>
 
-			<aside class="panel detail-panel">
-				<div>
-					<h2 class="section-title">Valt avrop</h2>
-					<p class="detail-copy">En liten stödvy för valt uppdrag. Fokus ligger fortfarande på kön till vänster.</p>
+					<aside class="panel detail-panel">
+						<div>
+							<h2 class="section-title">120-1041 · Fästöra · 20 st</h2>
+							<p class="detail-subtitle">Lagerplats A1-04</p>
+						</div>
+
+					<div class="detail-card selected">
+						<p class="detail-copy">Huvudartikel: 880-2201 · Scania drivlina</p>
+						<p class="detail-copy">Beställt av Hanna Edlund · Laser 3</p>
 				</div>
 
-				<div class="detail-card selected">
-					<p class="detail-title">MO 241041 · Fästöra Scania drivlina</p>
-					<p class="detail-copy">Rostfritt 3 mm · 640 st · Beställt från Laser 3</p>
+				<div class="detail-card detail-image-frame">
+					<img src="../img/fa%CC%88sto%CC%88ra.png" alt="Fästöra" class="detail-image">
 				</div>
 
-				<div class="detail-card">
-					<div class="detail-grid">
-						<div class="detail-row">
-							<p class="detail-key">Källa</p>
-							<p class="detail-value">Tillverkningsorder</p>
-						</div>
-						<div class="detail-row">
-							<p class="detail-key">Köplats</p>
-							<p class="detail-value">1</p>
-						</div>
-						<div class="detail-row">
-							<p class="detail-key">Avrapportera</p>
-							<p class="detail-value">Vid leverans</p>
-						</div>
-						<div class="detail-row">
-							<p class="detail-key">Faktiskt hämtat</p>
-							<p class="detail-value">620 st</p>
-						</div>
-						<div class="detail-row">
-							<p class="detail-key">Ny lagerplats</p>
-							<p class="detail-value">B3-14</p>
-						</div>
-						<div class="detail-row">
-							<p class="detail-key">Status</p>
-							<p class="detail-value">Plock startat</p>
-						</div>
-					</div>
-				</div>
-
-				<div class="detail-card">
-					<p class="detail-title">Senaste kommentarer</p>
-					<div class="comment-list">
+					<div class="detail-card">
+						<p class="detail-title">Senaste kommentarer</p>
+						<div class="comment-list">
 						<div class="comment-row">
 							<div>
-								<p class="comment-author">Anton · Laser 3</p>
+								<p class="comment-author">Hanna Edlund</p>
 								<p class="comment-body">Prioritera detta före nästa batch. Vi kan köra direkt när materialet står vid station.</p>
 							</div>
 							<p class="comment-time">09:28</p>
@@ -559,15 +601,16 @@
 							</div>
 							<p class="comment-time">09:34</p>
 						</div>
+						</div>
 					</div>
-				</div>
 
-				<div class="footer-actions">
-					<span class="action-chip primary"><i class="fas fa-play"></i> Starta</span>
-					<span class="action-chip"><i class="fas fa-check"></i> Markera hämtat</span>
-					<span class="action-chip"><i class="fas fa-comment"></i> Kommentera</span>
-				</div>
-			</aside>
+					<div class="footer-actions">
+						<span class="action-chip primary"><i class="fas fa-clock"></i> Startad: 6 m 14 s</span>
+						<span class="action-chip"><i class="fas fa-check"></i> Markera hämtat</span>
+						<span class="action-chip"><i class="fas fa-comment"></i> Kommentera</span>
+					</div>
+
+					</aside>
 		</section>
 	</main>
 </body>

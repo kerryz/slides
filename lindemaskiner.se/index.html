@@ -37,7 +37,7 @@
 					<h2>av Digital Edge</h2>
 				</div>
 				<div class="group-column items-center">
-					<h3>2026-03</h3>
+					<h3>2026-04</h3>
 				</div>
 			</div>
 		</div>
@@ -123,7 +123,7 @@
 						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
 							<img src="img/omniview.png" alt="OmniView" class="max-h-full max-w-full screenshot-shadow rounded-lg">
 						</div>
-						<p class="mt-4">Realtidsöversikt över order, status och beroenden.</p>
+						<p class="mt-4">Realtidsöversikt över ordrar på operationsnivå, ställ frågor mha AI</p>
 					</div>
 
 					<div class="group-column flex-1 items-center text-center">
@@ -131,25 +131,23 @@
 						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
 							<img src="img/screen_summary.png" alt="Screen Summary" class="max-h-full max-w-full screenshot-shadow rounded-lg">
 						</div>
-						<p class="mt-4">Operatörsnära gränssnitt för status, instruktioner och signaler.</p>
+						<p class="mt-4">Skärmar i fabrik för att öka produktiviteten</p>
 					</div>
 
 					<div class="group-column flex-1 items-center text-center">
 						<h3 style="margin-bottom: 1rem;">3. Digitala Rekvisitioner</h3>
 						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
-							<img src="img/plock0.png" alt="Digitala Rekvisitioner" style="max-height: 88%; width: auto;" class="max-w-full screenshot-shadow rounded-lg">
+							<img src="img/truck.png" alt="Digitala Rekvisitioner" style="max-height: 88%; width: auto;" class="max-w-full screenshot-shadow rounded-lg">
 						</div>
-						<p class="mt-4">Digital hantering av materialbehov och interna beställningar.</p>
+						<p class="mt-4">Digitala avrop på material till truckförare</p>
 					</div>
 
 					<div class="group-column flex-1 items-center text-center">
 						<h3 style="margin-bottom: 1rem; font-size: 1rem;">4. Kanban med Maskinintegration</h3>
-						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4" style="color: var(--color-gray);">
-							<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
-								<img src="img/facto.png" alt="Facto" class="max-h-full max-w-full screenshot-shadow rounded-lg">
-							</div>
+						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
+							<img src="img/facto.png" alt="Facto" class="max-h-full max-w-full screenshot-shadow rounded-lg">
 						</div>
-						<p class="mt-4">Digital dragstyrning med direkt koppling till maskiner och flöden.</p>
+						<p class="mt-4">Kanban för att se hur artiklar genomgår operationer</p>
 					</div>
 				</div>
 
@@ -237,10 +235,15 @@
 		<div class="chapter-container" style="background-color: var(--color-purple);">
 			<img src="../img/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
 			<h1>Digitala Rekvisitioner</h1>
-			<div class="box-center shadow-xl border-2 border-dashed border-white/60" style="position: absolute; bottom: 9%; left: 50%; transform: translateX(-50%); width: 62%; min-height: 180px; background: rgba(255, 255, 255, 0.12);">
-				<i class="fas fa-clipboard-list text-4xl" style="margin-bottom: 1rem;"></i>
-				<h3>TODO: Inspirationsbilder</h3>
-				<p>Scaffold för digital rekvisition, prioritering och spårbarhet.</p>
+			<div style="position: absolute; bottom: -52%; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-end; height: 36%;">
+				<div style="width: 92%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 22px; background: white;" class="screenshot-shadow">
+					<iframe
+						src="rekvisition/truck.html"
+						title="Digitala Rekvisitioner"
+						scrolling="no"
+						style="width: 100%; height: 100%; border: 0; border-radius: 22px; background: white;"
+					></iframe>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -317,7 +320,7 @@
 	</section>
 
 	<!----------------------------------------------------------------------------->
-	<!-- Digitala Rekvisitioner - Truckförare -->
+	<!-- Digitala Rekvisitioner - Truckförare & För ledaren -->
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
 		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
@@ -326,14 +329,15 @@
 			<h1>Truckförare kan hantera uppdrag från mobil/webb-app</h1>
 		</div>
 
-		<div class="content-container">
-			<div class="content-text">
-				<div class="group-column flex-1">
+		<div class="content-container" style="gap: 1.25rem; align-items: flex-start;">
+			<div class="content-text" style="flex: 1; min-width: 0;">
+				<h2 style="margin: 0 0 0.5rem 0;">För truckföraren</h2>
+				<div class="group-column flex-1" style="gap: 0.35rem;">
 					<div class="box-border-left">
 						<i class="icon fas fa-stream"></i>
 						<div class="text-box">
 							<h3>Se kön</h3>
-							<p>Se kön av avrop från operatörer</p>
+							<p>Se kön av avrop från operatörer med eventuella bilder på material</p>
 						</div>
 					</div>
 
@@ -342,6 +346,14 @@
 						<div class="text-box">
 							<h3>Ändra ordning</h3>
 							<p>Kan ändra i ordningen, valt uppdrag hamnar längst upp i kön</p>
+						</div>
+					</div>
+
+					<div class="box-border-left">
+						<i class="icon fas fa-barcode"></i>
+						<div class="text-box">
+							<h3>Scanna material</h3>
+							<p>Möjlighet at scanna materialets streckkod för att bekräfta att materialet har hämtats i rätt kvantitet</p>
 						</div>
 					</div>
 
@@ -362,22 +374,10 @@
 					</div>
 				</div>
 			</div>
-		</div>
-	</section>
 
-	<!----------------------------------------------------------------------------->
-	<!-- Digitala Rekvisitioner - För ledaren -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-
-		<div class="header">
-			<h1>För ledaren</h1>
-		</div>
-
-		<div class="content-container">
-			<div class="content-text">
-				<div class="group-column flex-1">
+			<div class="content-text" style="flex: 1; min-width: 0;">
+				<h2 style="margin: 0 0 0.5rem 0;">För ledaren</h2>
+				<div class="group-column flex-1" style="gap: 0.35rem;">
 					<div class="box-border-left">
 						<i class="icon fas fa-chart-line"></i>
 						<div class="text-box">
@@ -390,7 +390,7 @@
 						<i class="icon fas fa-warehouse"></i>
 						<div class="text-box">
 							<h3>Optimera lagerplacering</h3>
-							<p>För att optimera lagerplacering</p>
+							<p>Analysera vilka artiklar som är mest efterfrågade / tar längst tid och optimera lagerplacering därefter</p>
 						</div>
 					</div>
 
@@ -398,7 +398,7 @@
 						<i class="icon fas fa-stopwatch"></i>
 						<div class="text-box">
 							<h3>Mät effektivitet</h3>
-							<p>Mäta effektivitet av truckförare</p>
+							<p>Mät effektivitet av olika truckförare</p>
 						</div>
 					</div>
 				</div>
@@ -406,6 +406,21 @@
 		</div>
 	</section>
 
+	<!----------------------------------------------------------------------------->
+	<!-- Rekvisition: truck -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<div class="content-container" style="flex-direction: column; align-items: stretch; justify-content: stretch; min-height: 0; padding: 4px 10px 8px 10px;">
+			<div class="screenshot-shadow rounded-xl overflow-hidden bg-white" style="flex: 1; min-height: 0; width: 100%; border-radius: 10px;">
+				<iframe
+					src="rekvisition/truck.html"
+					title="Truckvy – materialavrop"
+					scrolling="no"
+					style="width: 100%; height: 100%; border: 0; border-radius: 10px; background: white;"
+				></iframe>
+			</div>
+		</div>
+	</section>
 
 	<!----------------------------------------------------------------------------->
 	<!-- Chapter: Digital Kanban med Maskinintegration -->
@@ -416,6 +431,66 @@
 			<h1>Digital Kanban med Maskinintegration</h1>
 			<div style="position: absolute; bottom: -50%; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-end; height: 35%;">
 				<img src="img/facto.png" alt="Digital Kanban med Maskinintegration" style="width: 90%; height: auto;" class="screenshot-shadow rounded-lg">
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- Sammanfattning -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Sammanfattning</h1>
+		</div>
+		<div class="content-container" style="flex-direction: column;">
+			<div class="content-text w-full">
+				<div class="group-column">
+					<p>Diskuterat hur Digital Edges lösningar och expertis kan användas i flera delar av Linde Maskiners tillverkningskedja.</p>
+				</div>
+
+				<div class="group-row" style="flex-wrap: nowrap; gap: 1.5rem; align-items: flex-start;">
+					<div class="group-column flex-1 items-center text-center">
+						<h3 style="margin-bottom: 1rem;">1. OmniView</h3>
+						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
+							<img src="img/omniview.png" alt="OmniView" class="max-h-full max-w-full screenshot-shadow rounded-lg">
+						</div>
+						<p class="mt-4">Realtidsöversikt över ordrar på operationsnivå, ställ frågor mha AI</p>
+					</div>
+
+					<div class="group-column flex-1 items-center text-center">
+						<h3 style="margin-bottom: 1rem;">2. Skärmar i fabriken</h3>
+						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
+							<img src="img/screen_summary.png" alt="Screen Summary" class="max-h-full max-w-full screenshot-shadow rounded-lg">
+						</div>
+						<p class="mt-4">Skärmar i fabrik för att öka produktiviteten</p>
+					</div>
+
+					<div class="group-column flex-1 items-center text-center">
+						<h3 style="margin-bottom: 1rem;">3. Digitala Rekvisitioner</h3>
+						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
+							<img src="img/truck.png" alt="Digitala Rekvisitioner" style="max-height: 88%; width: auto;" class="max-w-full screenshot-shadow rounded-lg">
+						</div>
+						<p class="mt-4">Digitala avrop på material till truckförare</p>
+					</div>
+
+					<div class="group-column flex-1 items-center text-center">
+						<h3 style="margin-bottom: 1rem; font-size: 1rem;">4. Kanban med Maskinintegration</h3>
+						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
+							<img src="img/facto.png" alt="Facto" class="max-h-full max-w-full screenshot-shadow rounded-lg">
+						</div>
+						<p class="mt-4">Kanban för att se hur artiklar genomgår operationer</p>
+					</div>
+				</div>
+
+				<div class="group-column">
+					<div class="text-box-highlight">
+						<h2>
+							<i class="fas fa-comments" style="margin-right: 10px;"></i>
+							Diskussion och frågor?
+						</h2>
+					</div>
+				</div>
 			</div>
 		</div>
 	</section>
