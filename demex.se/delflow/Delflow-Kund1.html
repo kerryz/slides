@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="sv" translate="no">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+	<style>
+		* { font-size: 13px }
+		.group:hover .group-hover\:block { display: block; }
+		.sort-chosen { opacity: 1; color: #facc15; }
+	</style>
+	<title>Utleveransplanering</title>
+</head>
+<body class="h-screen w-screen overflow-hidden min-h-0 flex flex-col bg-neutral-800">
+	<div class="h-screen w-screen overflow-hidden min-h-0 flex flex-col">
+		<header class="flex-initial bg-neutral-900 text-white flex items-center justify-between px-4 py-2">
+			<div class="flex-1 text-left"><img class="h-8" alt="Demex" src="./Delflow_files/demex-logo.svg" style="filter: brightness(0) invert(1);"></div>
+			<nav class="flex-1 flex justify-center space-x-2">
+				<a class="px-3 py-1 hover:bg-neutral-800 rounded-full cursor-pointer font-bold">Delivery Flow</a>
+				<a class="px-3 py-1 hover:bg-neutral-800 rounded-full cursor-pointer">Capacity Planning</a>
+			</nav>
+			<div class="flex-1 justify-end flex space-x-2 items-center">
+				<button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Exportera plocklista</button>
+				<button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Urval</button>
+				<button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Visningsalt.</button>
+				<button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Excel</button>
+				<button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Logga ut</button>
+			</div>
+		</header>
+		<!-- <div class="bg-neutral-800 px-4 py-2 flex items-center gap-2">
+			<input id="ai-prompt-input" type="text" name="ai-prompt" placeholder="Ask AI exempel: visa ordrar som ska skickas 2026-04-25" value="visa ordrar för Kund1" class="flex-1 px-3 py-1 rounded bg-neutral-700 text-white border border-neutral-600 placeholder-neutral-400">
+			<button id="ai-prompt-button" type="button" class="px-4 py-1 text-white hover:bg-neutral-800 rounded-full cursor-pointer border border-neutral-600">Ask AI</button>
+		</div> -->
+		<main class="flex-1 bg-neutral-600 relative overflow-scroll">
+			<div class="max-w-full w-full relative">
+				<table class="relative max-w-full table-fixed w-full text-sm border-separate" style="border-spacing: 0 5px;">
+					<tr class="sticky top-0 bg-neutral-700 text-white z-20">
+						<th class="w-28 border border-neutral-600 bg-neutral-700">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Ta med</p>
+								</div>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
+							</div>
+						</th>
+						<th class="w-36 border border-neutral-600 bg-neutral-700">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Ordernummer</p>
+									<p class="opacity-25">▲</p>
+								</div>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
+							</div>
+						</th>
+						<th class="w-36 border border-neutral-600 bg-gradient-to-b from-neutral-600 via-neutral-500 to-neutral-500 shadow-white inset-ring inset-ring-neutral-600">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Kund</p>
+									<p class="sort-chosen">▼</p>
+								</div>
+								<div class="pb-2 px-1">
+									<div class="relative w-full">
+										<input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black peer not-placeholder-shown:text-yellow-300" value="Kund1">
+										<button class="peer-placeholder-shown:hidden absolute right-0 top-0 bottom-0 bg-yellow-400 px-2 text-black border border-neutral-500">X</button>
+									</div>
+								</div>
+							</div>
+						</th>
+						<th class="w-36 border border-neutral-600 bg-neutral-700">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Kundorderdatum</p>
+									<p class="opacity-25">▲</p>
+								</div>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
+							</div>
+						</th>
+						<th class="w-36 border border-neutral-600 bg-neutral-700">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Tillv. start</p>
+									<p class="opacity-25">▲</p>
+								</div>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
+							</div>
+						</th>
+						<th class="w-36 border border-neutral-600 bg-neutral-700">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Tillv. färdig</p>
+									<p class="opacity-25">▲</p>
+								</div>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
+							</div>
+						</th>
+						<th class="w-36 border border-neutral-600 bg-neutral-700">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Fraktdatum</p>
+									<p class="opacity-25">▲</p>
+								</div>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
+							</div>
+						</th>
+						<th class="w-44 border border-neutral-600 bg-neutral-700">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Kundorderstatus</p>
+									<p class="opacity-25">▲</p>
+								</div>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
+							</div>
+						</th>
+						<th class="w-1/2 border border-neutral-600 bg-neutral-700 text-left">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Artikelstatus</p>
+								</div>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
+							</div>
+						</th>
+					</tr>
+					<tr class="bg-neutral-50">
+						<td class="border border-neutral-400 text-center px-2 py-2"><input type="checkbox" class="w-5 h-5 accent-neutral-600"></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">1001</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate font-bold">Kund1</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-04-01</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-04-10</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-04-20</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-04-25</p></td>
+						<td class="border border-neutral-400 relative"><div class="absolute inset-1 shadow-sm bg-green-300 text-green-900 font-bold border border-green-900 flex items-center justify-center m-1"><p class="truncate px-2">Klar</p></div></td>
+						<td class="border border-neutral-400 px-4 pb-2">
+							<div class="flex flex-wrap space-x-2">
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex items-center space-x-2 mt-2 border border-green-900">
+									<p class="font-bold p-2 truncate max-w-46">B1001 Bom Standard</p>
+									<div class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-green-300 text-green-900 border border-2 border-green-900 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 2</p>
+										<p class="leading-none">Tillg. saldo: 6</p>
+										<p class="leading-none">Artikelnr: B1001</p>
+										<p class="leading-none">Benämning: Bom Standard</p>
+										<p class="leading-none">Lev.datum: 2026-04-25</p>
+									</div>
+								</div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">F1001 Fot</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">F2001 Fotocell</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">G1001 Grind Standard</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">L1001 Lås</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">P1001 Panel</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">S1001 Stolpe</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">S2001 Skruv</p></div>
+							</div>
+						</td>
+					</tr>
+					<tr class="bg-neutral-100">
+						<td class="border border-neutral-400 text-center px-2 py-2"><input type="checkbox" class="w-5 h-5 accent-neutral-600"></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">1057</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate font-bold">Kund1</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-04-05</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-04-10</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-04-20</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-05-01</p></td>
+						<td class="border border-neutral-400 relative"><div class="absolute inset-1 shadow-sm bg-green-300 text-green-900 font-bold border border-green-900 flex items-center justify-center m-1"><p class="truncate px-2">Klar</p></div></td>
+						<td class="border border-neutral-400 px-4 pb-2">
+							<div class="flex flex-wrap space-x-2">
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex items-center space-x-2 mt-2 border border-green-900">
+									<p class="font-bold p-2 truncate max-w-46">P2001 Pollare Rhino 140</p>
+									<div class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-green-300 text-green-900 border border-2 border-green-900 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 2</p>
+										<p class="leading-none">Tillg. saldo: 6</p>
+										<p class="leading-none">Artikelnr: P2001</p>
+										<p class="leading-none">Benämning: Pollare Rhino 140</p>
+										<p class="leading-none">Lev.datum: 2026-05-01</p>
+									</div>
+								</div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">P3001 Pump</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">H1001 Lackerad Hylsa</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">S1001 Präglad Stålplatta</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">S2002 Skruv</p></div>
+							</div>
+						</td>
+					</tr>
+					<tr class="bg-neutral-50">
+						<td class="border border-neutral-400 text-center px-2 py-2"><input type="checkbox" class="w-5 h-5 accent-neutral-600"></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">1058</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate font-bold">Kund1</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-04-05</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-04-10</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-04-20</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-05-01</p></td>
+						<td class="border border-neutral-400 relative"><div class="absolute inset-1 shadow-sm bg-green-300 text-green-900 font-bold border border-green-900 flex items-center justify-center m-1"><p class="truncate px-2">Klar</p></div></td>
+						<td class="border border-neutral-400 px-4 pb-2">
+							<div class="flex flex-wrap space-x-2">
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex items-center space-x-2 mt-2 border border-green-900">
+									<p class="font-bold p-2 truncate max-w-46">14551 Överliggarebeslag änd</p>
+									<div class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-green-300 text-green-900 border border-2 border-green-900 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 2</p>
+										<p class="leading-none">Tillg. saldo: 6</p>
+										<p class="leading-none">Artikelnr: 14551</p>
+										<p class="leading-none">Benämning: Överliggarebeslag änd</p>
+										<p class="leading-none">Lev.datum: 2026-05-01</p>
+									</div>
+								</div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">A5531 Lock</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">A5532 Räckeshållare</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">A5520 Stolpe Smidig</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">A1427 Rör Ø44x1,5 L=7000</p></div>
+							</div>
+						</td>
+					</tr>
+					<tr class="bg-neutral-100">
+						<td class="border border-neutral-400 text-center px-2 py-2"><input type="checkbox" class="w-5 h-5 accent-neutral-600"></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">1059</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate font-bold">Kund1</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-04-10</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-04-20</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-05-01</p></td>
+						<td class="border border-neutral-400 text-center px-4 py-2"><p class="truncate">2026-05-10</p></td>
+						<td class="border border-neutral-400 relative"><div class="absolute inset-1 shadow-sm bg-gray-300 text-gray-800 font-bold border border-neutral-500 flex items-center justify-center m-1"><p class="truncate px-2">Tillverkas</p></div></td>
+						<td class="border border-neutral-400 px-4 pb-2">
+							<div class="flex flex-wrap space-x-2">
+								<div class="group relative shadow-sm bg-gray-300 text-gray-800 p-1 flex justify-between items-center space-x-2 mt-2 border border-gray-700">
+									<p class="font-bold p-2 truncate max-w-46">S1002 Stolpe</p>
+									<span class="text-xs self-end text-gray-800">(1/0)</span>
+									<div class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-gray-300 text-gray-800 border border-2 border-gray-700 rounded-lg shadow-lg text-left p-4 space-y-4">
+										<p class="leading-none">Ant. att lev.: 1</p>
+										<p class="leading-none">Tillg. saldo: 0</p>
+										<p class="leading-none">Artikelnr: S1002</p>
+										<p class="leading-none">Benämning: Stolpe</p>
+										<p class="leading-none">Lev.datum: 2026-05-01</p>
+									</div>
+								</div>
+								<div class="group relative shadow-sm bg-gray-300 text-gray-800 p-1 flex justify-between items-center space-x-2 mt-2 border border-gray-700">
+									<p class="font-bold p-2 truncate max-w-46">S1001 Strålkastare</p>
+									<span class="text-xs self-end text-gray-800">(4/2)</span>
+								</div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">E1001 Elkabel</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">K1001 Kontrollpanel</p></div>
+								<div class="shadow-sm bg-green-300 text-green-900 p-1 mt-2 border border-green-900"><p class="font-bold p-2 truncate max-w-46">S2003 Skruv</p></div>
+							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</main>
+	</div>
+</body>
+</html>

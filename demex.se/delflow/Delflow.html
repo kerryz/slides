@@ -1,749 +1,121 @@
 <!DOCTYPE html>
-<!-- saved from url=(0022)http://127.0.0.1:3000/ -->
 <html lang="sv" translate="no">
-
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
 	<meta name="viewport" content="width=device-width,initial-scale=1.0">
-	<link rel="stylesheet" href="./Delflow_files/tailwind.css">
-	<link rel="preconnect" href="https://fonts.googleapis.com/">
-	<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 	<style>
-		* {
-			font-size: 13px
-		}
+		* { font-size: 13px }
+		.group:hover .group-hover\:block { display: block; }
+		.sort-chosen { opacity: 1; color: #facc15; }
 	</style>
-	<title>
-		Delflow
-	</title>
-	<script>// On load or changing themes, add inline in `head` to avoid FOUC
-		if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-			document.documentElement.classList.add('dark')
-		} else {
-			document.documentElement.classList.remove('dark')
-		}</script>
+	<title>Utleveransplanering</title>
 </head>
-
-<body class="min-h-screen bg-gray-50" cz-shortcut-listen="true">
-	<script type="module" src="./Delflow_files/index.js"></script>
-
-
-	<div class="relative flex flex-col">
-		<header class="flex-initial z-30">
-			<div class="flex justify-between items-center py-4 bg-zinc-50 dark:bg-zinc-950 dark:text-zinc-50 px-4">
-				<div class="flex-1 text-left"><img class="h-12" alt="Demex" src="./Delflow_files/demex-logo.svg"></div>
-				<nav class="flex-1 flex justify-center divide-x divide-zinc-500">
-					<a href="http://127.0.0.1:3000/">
-						<h1 class="text-lg px-4 font-bold disabled">Delivery Flow</h1>
-					</a>
-					<a href="http://127.0.0.1:3000/capman/">
-						<h1 class="text-lg px-4 ">Capacity Planning</h1>
-					</a>
-				</nav>
-				<div class="flex-1 justify-end flex space-x-2 tiems-center">
-					<div slot="headerbuttons" class="space-x-2">
-						<button
-							class="font-medium px-4 py-1 rounded bg-zinc-100 dark:bg-zinc-600 hover:bg-zinc-200 dark:hover:bg-zinc-700">
-							Exportera plocklista
-						</button>
-						<button
-							class="font-medium px-4 py-1 rounded bg-zinc-100 dark:bg-zinc-600 hover:bg-zinc-200 dark:hover:bg-zinc-700">
-							Visningsalt.
-						</button>
-						<button
-							class="font-medium px-4 py-1 rounded bg-zinc-100 dark:bg-zinc-600 hover:bg-zinc-200 dark:hover:bg-zinc-700">
-							Urval
-						</button>
-						<button
-							class="font-medium px-4 py-1 rounded bg-zinc-100 dark:bg-zinc-600 hover:bg-zinc-200 dark:hover:bg-zinc-700 ">
-							Excel
-						</button>
-						<button
-							class="font-medium px-4 py-1 rounded bg-zinc-100 dark:bg-zinc-600 hover:bg-zinc-200 dark:hover:bg-zinc-700">
-							Logga ut
-						</button>
-					</div>
-				</div>
+<body class="h-screen w-screen overflow-hidden min-h-0 flex flex-col bg-neutral-800">
+	<div class="h-screen w-screen overflow-hidden min-h-0 flex flex-col">
+		<header class="flex-initial bg-neutral-900 text-white flex items-center justify-between px-4 py-2">
+			<div class="flex-1 text-left"><img class="h-8" alt="Demex" src="./Delflow_files/demex-logo.svg" style="filter: brightness(0) invert(1);"></div>
+			<nav class="flex-1 flex justify-center space-x-2">
+				<a class="px-3 py-1 hover:bg-neutral-800 rounded-full cursor-pointer font-bold">Delivery Flow</a>
+				<a class="px-3 py-1 hover:bg-neutral-800 rounded-full cursor-pointer">Capacity Planning</a>
+			</nav>
+			<div class="flex-1 justify-end flex space-x-2 items-center">
+				<button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Exportera plocklista</button><button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Urval</button><button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Visningsalt.</button><button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Excel</button><button class="px-3 py-1 shadow-md bg-neutral-600 hover:bg-neutral-500 text-neutral-200 hover:text-white select-none border border-neutral-500">Logga ut</button>
 			</div>
 		</header>
-		<main class="bg-zinc-600 relative overflow-scroll">
-			<div class="max-w-full w-full relative ">
-				<table class="relative max-w-full table-fixed w-full text-sm">
-					<tr class="sticky top-0 bg-zinc-300 dark:bg-zinc-700 text-zinc-700 dark:text-zinc-300 z-20">
-						<th class="w-20 border border-l-0 border-zinc-400 dark:border-zinc-500">
-							<div class="flex justify-between items-center p-2">
-								<p class="text-sm">Ta med</p>
+		<!-- <div class="bg-neutral-800 px-4 py-2 flex items-center gap-2">
+			<input id="ai-prompt-input" type="text" name="ai-prompt" placeholder="Ask AI exempel: visa ordrar som ska skickas 2026-04-25" value="visa ordrar som ska skickas 2026-04-25" class="flex-1 px-3 py-1 rounded bg-neutral-700 text-white border border-neutral-600 placeholder-neutral-400">
+			<button id="ai-prompt-button" type="button" class="px-4 py-1 text-white hover:bg-neutral-800 rounded-full cursor-pointer border border-neutral-600">Ask AI</button>
+		</div> -->
+		<main class="flex-1 bg-neutral-600 relative overflow-scroll">
+			<div class="max-w-full w-full relative">
+				<table class="relative max-w-full table-fixed w-full text-sm border-separate" style="border-spacing: 0 5px;">
+					<tr class="sticky top-0 bg-neutral-700 text-white z-20">
+						<th class="w-28 border border-neutral-600 bg-neutral-700 ">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Ta med</p>
+								</div>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
 							</div>
 						</th>
-						<th class=" border border-zinc-400 dark:border-zinc-500">
-							<div class="relative z-10">
-								<div class="flex justify-between items-center p-2 cursor-pointer false">
-									<p class="text-sm truncate">Ordernummer</p>
-									<div class="flex space-x-1"><svg xmlns="http://www.w3.org/2000/svg"
-											class="flex-shrink-0 w-4 h-4 fill-current rotate-180 text-zinc-400 dark:text-zinc-500"
-											viewBox="0 0 64 64">
-											<path
-												d="M50.418,15.025c0.919,1.479,1.007,3.293,0.235,4.854L36.482,48.551c-0.849,1.717-2.566,2.784-4.482,2.784	s-3.634-1.067-4.482-2.785L13.347,19.88c-0.771-1.561-0.684-3.375,0.235-4.854c0.919-1.479,2.507-2.361,4.247-2.361h28.342	C47.911,12.664,49.499,13.547,50.418,15.025z">
-											</path>
-										</svg> <button class="flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg"
-												class="w-4 h-4 fill-current" viewBox="0 0 30 30">
-												<path
-													d="M 4 4 A 1.0001 1.0001 0 1 0 4 6 L 4.8007812 6 L 12 15 L 18 15 L 25.199219 6 L 26 6 A 1.0001 1.0001 0 1 0 26 4 L 4 4 z M 12 17 L 12 26 L 18 24 L 18 17 L 12 17 z">
-												</path>
-											</svg></button></div>
+						<th class="w-36 border border-neutral-600 bg-neutral-700 ">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Ordernummer</p>
+									<p class="opacity-25">▲</p>
 								</div>
-								<dialog
-									class="absolute top-10 left-20 z-50 w-64 rounded-lg bg-zinc-300 dark:bg-zinc-700 space-y-2 border border-zinc-600 dark:border-zinc-400 text-zinc-700 dark:text-zinc-300 shadow p-2">
-									<header class="flex justify-between items-center"><button><svg
-												xmlns="http://www.w3.org/2000/svg"
-												class="w-6 h-6 fill-current text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-												viewBox="0 0 64 64">
-												<path
-													d="M 23.773438 12 C 12.855437 12 12 12.854437 12 23.773438 L 12 40.226562 C 12 51.144563 12.855438 52 23.773438 52 L 40.226562 52 C 51.144563 52 52 51.145563 52 40.226562 L 52 23.773438 C 52 12.854437 51.145563 12 40.226562 12 L 23.773438 12 z M 21.167969 16 L 42.832031 16 C 47.625031 16 48 16.374969 48 21.167969 L 48 42.832031 C 48 47.625031 47.624031 48 42.832031 48 L 21.167969 48 C 16.374969 48 16 47.624031 16 42.832031 L 16 21.167969 C 16 16.374969 16.374969 16 21.167969 16 z M 25.636719 23.636719 C 25.124969 23.636719 24.613156 23.832156 24.222656 24.222656 C 23.441656 25.003656 23.441656 26.269781 24.222656 27.050781 L 29.171875 32 L 24.222656 36.949219 C 23.441656 37.730219 23.441656 38.996344 24.222656 39.777344 C 25.003656 40.558344 26.269781 40.558344 27.050781 39.777344 L 32 34.828125 L 36.949219 39.777344 C 37.730219 40.558344 38.996344 40.558344 39.777344 39.777344 C 40.558344 38.996344 40.558344 37.730219 39.777344 36.949219 L 34.828125 32 L 39.777344 27.050781 C 40.558344 26.269781 40.558344 25.003656 39.777344 24.222656 C 38.996344 23.441656 37.730219 23.441656 36.949219 24.222656 L 32 29.171875 L 27.050781 24.222656 C 26.660281 23.832156 26.148469 23.636719 25.636719 23.636719 z">
-												</path>
-											</svg></button>
-										<h1 class="font-bold text-center">Filtrera</h1>
-										<div class="w-6 h-6"></div>
-									</header>
-									<div class="flex items-center space-x-2"><input type="text"
-											class="rounded w-full bg-white text-black"> <button
-											class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-2 py-1 text-black disabled:text-gray-500"
-											disabled=""><svg xmlns="http://www.w3.org/2000/svg"
-												class="fill-current w-6 h-6" viewBox="0 0 30 30">
-												<path
-													d="M27,6H8.552C7.563,6,6.639,6.486,6.08,7.301l-4.904,7.133c-0.234,0.341-0.234,0.792,0,1.133l4.904,7.133 C6.639,23.514,7.563,24,8.552,24H27c1.103,0,2-0.897,2-2V8C29,6.897,28.103,6,27,6z M21.707,18.293c0.391,0.391,0.391,1.023,0,1.414 C21.512,19.902,21.256,20,21,20s-0.512-0.098-0.707-0.293L17,16.414l-3.293,3.293C13.512,19.902,13.256,20,13,20 s-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414L15.586,15l-3.293-3.293c-0.391-0.391-0.391-1.023,0-1.414 s1.023-0.391,1.414,0L17,13.586l3.293-3.293c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414L18.414,15L21.707,18.293z">
-												</path>
-											</svg></button></div>
-								</dialog>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
 							</div>
 						</th>
-						<th class=" border border-zinc-400 dark:border-zinc-500">
-							<div class="relative z-10">
-								<div
-									class="flex justify-between items-center p-2 cursor-pointer bg-gradient-to-b from-zinc-300 dark:from-zinc-700 via-zinc-200 dark:via-zinc-600 to-zinc-200 dark:to-zinc-600 shadow-inner">
-									<p class="text-sm truncate">Kund</p>
-									<div class="flex space-x-1"><svg xmlns="http://www.w3.org/2000/svg"
-											class="flex-shrink-0 w-4 h-4 fill-current rotate-180 text-zinc-800 dark:text-zinc-200"
-											viewBox="0 0 64 64">
-											<path
-												d="M50.418,15.025c0.919,1.479,1.007,3.293,0.235,4.854L36.482,48.551c-0.849,1.717-2.566,2.784-4.482,2.784	s-3.634-1.067-4.482-2.785L13.347,19.88c-0.771-1.561-0.684-3.375,0.235-4.854c0.919-1.479,2.507-2.361,4.247-2.361h28.342	C47.911,12.664,49.499,13.547,50.418,15.025z">
-											</path>
-										</svg> <button class="flex-shrink-0"><svg xmlns="http://www.w3.org/2000/svg"
-												class="w-4 h-4 fill-current" viewBox="0 0 30 30">
-												<path
-													d="M 4 4 A 1.0001 1.0001 0 1 0 4 6 L 4.8007812 6 L 12 15 L 18 15 L 25.199219 6 L 26 6 A 1.0001 1.0001 0 1 0 26 4 L 4 4 z M 12 17 L 12 26 L 18 24 L 18 17 L 12 17 z">
-												</path>
-											</svg></button></div>
+						<th class="w-36 border border-neutral-600 bg-neutral-700 ">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Kund</p>
+									<p class="opacity-25">▲</p>
 								</div>
-								<dialog
-									class="absolute top-10 left-20 z-50 w-64 rounded-lg bg-zinc-300 dark:bg-zinc-700 space-y-2 border border-zinc-600 dark:border-zinc-400 text-zinc-700 dark:text-zinc-300 shadow p-2">
-									<header class="flex justify-between items-center"><button><svg
-												xmlns="http://www.w3.org/2000/svg"
-												class="w-6 h-6 fill-current text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-												viewBox="0 0 64 64">
-												<path
-													d="M 23.773438 12 C 12.855437 12 12 12.854437 12 23.773438 L 12 40.226562 C 12 51.144563 12.855438 52 23.773438 52 L 40.226562 52 C 51.144563 52 52 51.145563 52 40.226562 L 52 23.773438 C 52 12.854437 51.145563 12 40.226562 12 L 23.773438 12 z M 21.167969 16 L 42.832031 16 C 47.625031 16 48 16.374969 48 21.167969 L 48 42.832031 C 48 47.625031 47.624031 48 42.832031 48 L 21.167969 48 C 16.374969 48 16 47.624031 16 42.832031 L 16 21.167969 C 16 16.374969 16.374969 16 21.167969 16 z M 25.636719 23.636719 C 25.124969 23.636719 24.613156 23.832156 24.222656 24.222656 C 23.441656 25.003656 23.441656 26.269781 24.222656 27.050781 L 29.171875 32 L 24.222656 36.949219 C 23.441656 37.730219 23.441656 38.996344 24.222656 39.777344 C 25.003656 40.558344 26.269781 40.558344 27.050781 39.777344 L 32 34.828125 L 36.949219 39.777344 C 37.730219 40.558344 38.996344 40.558344 39.777344 39.777344 C 40.558344 38.996344 40.558344 37.730219 39.777344 36.949219 L 34.828125 32 L 39.777344 27.050781 C 40.558344 26.269781 40.558344 25.003656 39.777344 24.222656 C 38.996344 23.441656 37.730219 23.441656 36.949219 24.222656 L 32 29.171875 L 27.050781 24.222656 C 26.660281 23.832156 26.148469 23.636719 25.636719 23.636719 z">
-												</path>
-											</svg></button>
-										<h1 class="font-bold text-center">Filtrera</h1>
-										<div class="w-6 h-6"></div>
-									</header>
-									<div class="flex items-center space-x-2"><input type="text"
-											class="rounded w-full bg-white text-black"> <button
-											class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-2 py-1 text-black disabled:text-gray-500"
-											disabled=""><svg xmlns="http://www.w3.org/2000/svg"
-												class="fill-current w-6 h-6" viewBox="0 0 30 30">
-												<path
-													d="M27,6H8.552C7.563,6,6.639,6.486,6.08,7.301l-4.904,7.133c-0.234,0.341-0.234,0.792,0,1.133l4.904,7.133 C6.639,23.514,7.563,24,8.552,24H27c1.103,0,2-0.897,2-2V8C29,6.897,28.103,6,27,6z M21.707,18.293c0.391,0.391,0.391,1.023,0,1.414 C21.512,19.902,21.256,20,21,20s-0.512-0.098-0.707-0.293L17,16.414l-3.293,3.293C13.512,19.902,13.256,20,13,20 s-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414L15.586,15l-3.293-3.293c-0.391-0.391-0.391-1.023,0-1.414 s1.023-0.391,1.414,0L17,13.586l3.293-3.293c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414L18.414,15L21.707,18.293z">
-												</path>
-											</svg></button></div>
-								</dialog>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
 							</div>
 						</th>
-						<th class=" border border-zinc-400 dark:border-zinc-500">
-							<div class="relative z-10">
-								<div class="flex justify-between items-center p-2 cursor-pointer false">
-									<p class="text-sm truncate">Kundorderdatum</p>
-									<div class="flex space-x-1"><svg xmlns="http://www.w3.org/2000/svg"
-											class="flex-shrink-0 w-4 h-4 fill-current rotate-180 text-zinc-400 dark:text-zinc-500"
-											viewBox="0 0 64 64">
-											<path
-												d="M50.418,15.025c0.919,1.479,1.007,3.293,0.235,4.854L36.482,48.551c-0.849,1.717-2.566,2.784-4.482,2.784	s-3.634-1.067-4.482-2.785L13.347,19.88c-0.771-1.561-0.684-3.375,0.235-4.854c0.919-1.479,2.507-2.361,4.247-2.361h28.342	C47.911,12.664,49.499,13.547,50.418,15.025z">
-											</path>
-										</svg> </div>
+						<th class="w-36 border border-neutral-600 bg-neutral-700 ">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Kundorderdatum</p>
+									<p class="opacity-25">▲</p>
 								</div>
-								<dialog
-									class="absolute top-10 left-20 z-50 w-64 rounded-lg bg-zinc-300 dark:bg-zinc-700 space-y-2 border border-zinc-600 dark:border-zinc-400 text-zinc-700 dark:text-zinc-300 shadow p-2">
-									<header class="flex justify-between items-center"><button><svg
-												xmlns="http://www.w3.org/2000/svg"
-												class="w-6 h-6 fill-current text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-												viewBox="0 0 64 64">
-												<path
-													d="M 23.773438 12 C 12.855437 12 12 12.854437 12 23.773438 L 12 40.226562 C 12 51.144563 12.855438 52 23.773438 52 L 40.226562 52 C 51.144563 52 52 51.145563 52 40.226562 L 52 23.773438 C 52 12.854437 51.145563 12 40.226562 12 L 23.773438 12 z M 21.167969 16 L 42.832031 16 C 47.625031 16 48 16.374969 48 21.167969 L 48 42.832031 C 48 47.625031 47.624031 48 42.832031 48 L 21.167969 48 C 16.374969 48 16 47.624031 16 42.832031 L 16 21.167969 C 16 16.374969 16.374969 16 21.167969 16 z M 25.636719 23.636719 C 25.124969 23.636719 24.613156 23.832156 24.222656 24.222656 C 23.441656 25.003656 23.441656 26.269781 24.222656 27.050781 L 29.171875 32 L 24.222656 36.949219 C 23.441656 37.730219 23.441656 38.996344 24.222656 39.777344 C 25.003656 40.558344 26.269781 40.558344 27.050781 39.777344 L 32 34.828125 L 36.949219 39.777344 C 37.730219 40.558344 38.996344 40.558344 39.777344 39.777344 C 40.558344 38.996344 40.558344 37.730219 39.777344 36.949219 L 34.828125 32 L 39.777344 27.050781 C 40.558344 26.269781 40.558344 25.003656 39.777344 24.222656 C 38.996344 23.441656 37.730219 23.441656 36.949219 24.222656 L 32 29.171875 L 27.050781 24.222656 C 26.660281 23.832156 26.148469 23.636719 25.636719 23.636719 z">
-												</path>
-											</svg></button>
-										<h1 class="font-bold text-center">Filtrera</h1>
-										<div class="w-6 h-6"></div>
-									</header>
-									<div class="flex items-center space-x-2"><input type="text"
-											class="rounded w-full bg-white text-black"> <button
-											class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-2 py-1 text-black disabled:text-gray-500"
-											disabled=""><svg xmlns="http://www.w3.org/2000/svg"
-												class="fill-current w-6 h-6" viewBox="0 0 30 30">
-												<path
-													d="M27,6H8.552C7.563,6,6.639,6.486,6.08,7.301l-4.904,7.133c-0.234,0.341-0.234,0.792,0,1.133l4.904,7.133 C6.639,23.514,7.563,24,8.552,24H27c1.103,0,2-0.897,2-2V8C29,6.897,28.103,6,27,6z M21.707,18.293c0.391,0.391,0.391,1.023,0,1.414 C21.512,19.902,21.256,20,21,20s-0.512-0.098-0.707-0.293L17,16.414l-3.293,3.293C13.512,19.902,13.256,20,13,20 s-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414L15.586,15l-3.293-3.293c-0.391-0.391-0.391-1.023,0-1.414 s1.023-0.391,1.414,0L17,13.586l3.293-3.293c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414L18.414,15L21.707,18.293z">
-												</path>
-											</svg></button></div>
-								</dialog>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
 							</div>
 						</th>
-						<th class=" border border-zinc-400 dark:border-zinc-500">
-							<div class="relative z-10">
-								<div class="flex justify-between items-center p-2 cursor-pointer false">
-									<p class="text-sm truncate">Tillv. start</p>
-									<div class="flex space-x-1"><svg xmlns="http://www.w3.org/2000/svg"
-											class="flex-shrink-0 w-4 h-4 fill-current rotate-180 text-zinc-400 dark:text-zinc-500"
-											viewBox="0 0 64 64">
-											<path
-												d="M50.418,15.025c0.919,1.479,1.007,3.293,0.235,4.854L36.482,48.551c-0.849,1.717-2.566,2.784-4.482,2.784	s-3.634-1.067-4.482-2.785L13.347,19.88c-0.771-1.561-0.684-3.375,0.235-4.854c0.919-1.479,2.507-2.361,4.247-2.361h28.342	C47.911,12.664,49.499,13.547,50.418,15.025z">
-											</path>
-										</svg> </div>
+						<th class="w-36 border border-neutral-600 bg-neutral-700 ">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Tillv. start</p>
+									<p class="opacity-25">▲</p>
 								</div>
-								<dialog
-									class="absolute top-10 left-20 z-50 w-64 rounded-lg bg-zinc-300 dark:bg-zinc-700 space-y-2 border border-zinc-600 dark:border-zinc-400 text-zinc-700 dark:text-zinc-300 shadow p-2">
-									<header class="flex justify-between items-center"><button><svg
-												xmlns="http://www.w3.org/2000/svg"
-												class="w-6 h-6 fill-current text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-												viewBox="0 0 64 64">
-												<path
-													d="M 23.773438 12 C 12.855437 12 12 12.854437 12 23.773438 L 12 40.226562 C 12 51.144563 12.855438 52 23.773438 52 L 40.226562 52 C 51.144563 52 52 51.145563 52 40.226562 L 52 23.773438 C 52 12.854437 51.145563 12 40.226562 12 L 23.773438 12 z M 21.167969 16 L 42.832031 16 C 47.625031 16 48 16.374969 48 21.167969 L 48 42.832031 C 48 47.625031 47.624031 48 42.832031 48 L 21.167969 48 C 16.374969 48 16 47.624031 16 42.832031 L 16 21.167969 C 16 16.374969 16.374969 16 21.167969 16 z M 25.636719 23.636719 C 25.124969 23.636719 24.613156 23.832156 24.222656 24.222656 C 23.441656 25.003656 23.441656 26.269781 24.222656 27.050781 L 29.171875 32 L 24.222656 36.949219 C 23.441656 37.730219 23.441656 38.996344 24.222656 39.777344 C 25.003656 40.558344 26.269781 40.558344 27.050781 39.777344 L 32 34.828125 L 36.949219 39.777344 C 37.730219 40.558344 38.996344 40.558344 39.777344 39.777344 C 40.558344 38.996344 40.558344 37.730219 39.777344 36.949219 L 34.828125 32 L 39.777344 27.050781 C 40.558344 26.269781 40.558344 25.003656 39.777344 24.222656 C 38.996344 23.441656 37.730219 23.441656 36.949219 24.222656 L 32 29.171875 L 27.050781 24.222656 C 26.660281 23.832156 26.148469 23.636719 25.636719 23.636719 z">
-												</path>
-											</svg></button>
-										<h1 class="font-bold text-center">Filtrera</h1>
-										<div class="w-6 h-6"></div>
-									</header>
-									<div class="flex items-center space-x-2"><input type="text"
-											class="rounded w-full bg-white text-black"> <button
-											class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-2 py-1 text-black disabled:text-gray-500"
-											disabled=""><svg xmlns="http://www.w3.org/2000/svg"
-												class="fill-current w-6 h-6" viewBox="0 0 30 30">
-												<path
-													d="M27,6H8.552C7.563,6,6.639,6.486,6.08,7.301l-4.904,7.133c-0.234,0.341-0.234,0.792,0,1.133l4.904,7.133 C6.639,23.514,7.563,24,8.552,24H27c1.103,0,2-0.897,2-2V8C29,6.897,28.103,6,27,6z M21.707,18.293c0.391,0.391,0.391,1.023,0,1.414 C21.512,19.902,21.256,20,21,20s-0.512-0.098-0.707-0.293L17,16.414l-3.293,3.293C13.512,19.902,13.256,20,13,20 s-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414L15.586,15l-3.293-3.293c-0.391-0.391-0.391-1.023,0-1.414 s1.023-0.391,1.414,0L17,13.586l3.293-3.293c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414L18.414,15L21.707,18.293z">
-												</path>
-											</svg></button></div>
-								</dialog>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
 							</div>
 						</th>
-						<th class=" border border-zinc-400 dark:border-zinc-500">
-							<div class="relative z-10">
-								<div class="flex justify-between items-center p-2 cursor-pointer false">
-									<p class="text-sm truncate">Tillv. färdig</p>
-									<div class="flex space-x-1"><svg xmlns="http://www.w3.org/2000/svg"
-											class="flex-shrink-0 w-4 h-4 fill-current rotate-180 text-zinc-400 dark:text-zinc-500"
-											viewBox="0 0 64 64">
-											<path
-												d="M50.418,15.025c0.919,1.479,1.007,3.293,0.235,4.854L36.482,48.551c-0.849,1.717-2.566,2.784-4.482,2.784	s-3.634-1.067-4.482-2.785L13.347,19.88c-0.771-1.561-0.684-3.375,0.235-4.854c0.919-1.479,2.507-2.361,4.247-2.361h28.342	C47.911,12.664,49.499,13.547,50.418,15.025z">
-											</path>
-										</svg> </div>
+						<th class="w-36 border border-neutral-600 bg-neutral-700 ">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Tillv. färdig</p>
+									<p class="opacity-25">▲</p>
 								</div>
-								<dialog
-									class="absolute top-10 left-20 z-50 w-64 rounded-lg bg-zinc-300 dark:bg-zinc-700 space-y-2 border border-zinc-600 dark:border-zinc-400 text-zinc-700 dark:text-zinc-300 shadow p-2">
-									<header class="flex justify-between items-center"><button><svg
-												xmlns="http://www.w3.org/2000/svg"
-												class="w-6 h-6 fill-current text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-												viewBox="0 0 64 64">
-												<path
-													d="M 23.773438 12 C 12.855437 12 12 12.854437 12 23.773438 L 12 40.226562 C 12 51.144563 12.855438 52 23.773438 52 L 40.226562 52 C 51.144563 52 52 51.145563 52 40.226562 L 52 23.773438 C 52 12.854437 51.145563 12 40.226562 12 L 23.773438 12 z M 21.167969 16 L 42.832031 16 C 47.625031 16 48 16.374969 48 21.167969 L 48 42.832031 C 48 47.625031 47.624031 48 42.832031 48 L 21.167969 48 C 16.374969 48 16 47.624031 16 42.832031 L 16 21.167969 C 16 16.374969 16.374969 16 21.167969 16 z M 25.636719 23.636719 C 25.124969 23.636719 24.613156 23.832156 24.222656 24.222656 C 23.441656 25.003656 23.441656 26.269781 24.222656 27.050781 L 29.171875 32 L 24.222656 36.949219 C 23.441656 37.730219 23.441656 38.996344 24.222656 39.777344 C 25.003656 40.558344 26.269781 40.558344 27.050781 39.777344 L 32 34.828125 L 36.949219 39.777344 C 37.730219 40.558344 38.996344 40.558344 39.777344 39.777344 C 40.558344 38.996344 40.558344 37.730219 39.777344 36.949219 L 34.828125 32 L 39.777344 27.050781 C 40.558344 26.269781 40.558344 25.003656 39.777344 24.222656 C 38.996344 23.441656 37.730219 23.441656 36.949219 24.222656 L 32 29.171875 L 27.050781 24.222656 C 26.660281 23.832156 26.148469 23.636719 25.636719 23.636719 z">
-												</path>
-											</svg></button>
-										<h1 class="font-bold text-center">Filtrera</h1>
-										<div class="w-6 h-6"></div>
-									</header>
-									<div class="flex items-center space-x-2"><input type="text"
-											class="rounded w-full bg-white text-black"> <button
-											class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-2 py-1 text-black disabled:text-gray-500"
-											disabled=""><svg xmlns="http://www.w3.org/2000/svg"
-												class="fill-current w-6 h-6" viewBox="0 0 30 30">
-												<path
-													d="M27,6H8.552C7.563,6,6.639,6.486,6.08,7.301l-4.904,7.133c-0.234,0.341-0.234,0.792,0,1.133l4.904,7.133 C6.639,23.514,7.563,24,8.552,24H27c1.103,0,2-0.897,2-2V8C29,6.897,28.103,6,27,6z M21.707,18.293c0.391,0.391,0.391,1.023,0,1.414 C21.512,19.902,21.256,20,21,20s-0.512-0.098-0.707-0.293L17,16.414l-3.293,3.293C13.512,19.902,13.256,20,13,20 s-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414L15.586,15l-3.293-3.293c-0.391-0.391-0.391-1.023,0-1.414 s1.023-0.391,1.414,0L17,13.586l3.293-3.293c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414L18.414,15L21.707,18.293z">
-												</path>
-											</svg></button></div>
-								</dialog>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
 							</div>
 						</th>
-						<th class=" border border-zinc-400 dark:border-zinc-500">
-							<div class="relative z-10">
-								<div class="flex justify-between items-center p-2 cursor-pointer false">
-									<p class="text-sm truncate">Fraktdatum</p>
-									<div class="flex space-x-1"><svg xmlns="http://www.w3.org/2000/svg"
-											class="flex-shrink-0 w-4 h-4 fill-current rotate-180 text-zinc-400 dark:text-zinc-500"
-											viewBox="0 0 64 64">
-											<path
-												d="M50.418,15.025c0.919,1.479,1.007,3.293,0.235,4.854L36.482,48.551c-0.849,1.717-2.566,2.784-4.482,2.784	s-3.634-1.067-4.482-2.785L13.347,19.88c-0.771-1.561-0.684-3.375,0.235-4.854c0.919-1.479,2.507-2.361,4.247-2.361h28.342	C47.911,12.664,49.499,13.547,50.418,15.025z">
-											</path>
-										</svg> </div>
+						<th class="w-36 border border-neutral-600 bg-gradient-to-b from-neutral-600 via-neutral-500 to-neutral-500 shadow-white inset-ring inset-ring-neutral-600 ">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Fraktdatum</p>
+									<p class="sort-chosen">▼</p>
 								</div>
-								<dialog
-									class="absolute top-10 left-20 z-50 w-64 rounded-lg bg-zinc-300 dark:bg-zinc-700 space-y-2 border border-zinc-600 dark:border-zinc-400 text-zinc-700 dark:text-zinc-300 shadow p-2">
-									<header class="flex justify-between items-center"><button><svg
-												xmlns="http://www.w3.org/2000/svg"
-												class="w-6 h-6 fill-current text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-												viewBox="0 0 64 64">
-												<path
-													d="M 23.773438 12 C 12.855437 12 12 12.854437 12 23.773438 L 12 40.226562 C 12 51.144563 12.855438 52 23.773438 52 L 40.226562 52 C 51.144563 52 52 51.145563 52 40.226562 L 52 23.773438 C 52 12.854437 51.145563 12 40.226562 12 L 23.773438 12 z M 21.167969 16 L 42.832031 16 C 47.625031 16 48 16.374969 48 21.167969 L 48 42.832031 C 48 47.625031 47.624031 48 42.832031 48 L 21.167969 48 C 16.374969 48 16 47.624031 16 42.832031 L 16 21.167969 C 16 16.374969 16.374969 16 21.167969 16 z M 25.636719 23.636719 C 25.124969 23.636719 24.613156 23.832156 24.222656 24.222656 C 23.441656 25.003656 23.441656 26.269781 24.222656 27.050781 L 29.171875 32 L 24.222656 36.949219 C 23.441656 37.730219 23.441656 38.996344 24.222656 39.777344 C 25.003656 40.558344 26.269781 40.558344 27.050781 39.777344 L 32 34.828125 L 36.949219 39.777344 C 37.730219 40.558344 38.996344 40.558344 39.777344 39.777344 C 40.558344 38.996344 40.558344 37.730219 39.777344 36.949219 L 34.828125 32 L 39.777344 27.050781 C 40.558344 26.269781 40.558344 25.003656 39.777344 24.222656 C 38.996344 23.441656 37.730219 23.441656 36.949219 24.222656 L 32 29.171875 L 27.050781 24.222656 C 26.660281 23.832156 26.148469 23.636719 25.636719 23.636719 z">
-												</path>
-											</svg></button>
-										<h1 class="font-bold text-center">Filtrera</h1>
-										<div class="w-6 h-6"></div>
-									</header>
-									<div class="flex items-center space-x-2"><input type="text"
-											class="rounded w-full bg-white text-black"> <button
-											class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-2 py-1 text-black disabled:text-gray-500"
-											disabled=""><svg xmlns="http://www.w3.org/2000/svg"
-												class="fill-current w-6 h-6" viewBox="0 0 30 30">
-												<path
-													d="M27,6H8.552C7.563,6,6.639,6.486,6.08,7.301l-4.904,7.133c-0.234,0.341-0.234,0.792,0,1.133l4.904,7.133 C6.639,23.514,7.563,24,8.552,24H27c1.103,0,2-0.897,2-2V8C29,6.897,28.103,6,27,6z M21.707,18.293c0.391,0.391,0.391,1.023,0,1.414 C21.512,19.902,21.256,20,21,20s-0.512-0.098-0.707-0.293L17,16.414l-3.293,3.293C13.512,19.902,13.256,20,13,20 s-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414L15.586,15l-3.293-3.293c-0.391-0.391-0.391-1.023,0-1.414 s1.023-0.391,1.414,0L17,13.586l3.293-3.293c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414L18.414,15L21.707,18.293z">
-												</path>
-											</svg></button></div>
-								</dialog>
+								<div class="pb-2 px-1"><div class="relative w-full"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black peer not-placeholder-shown:text-yellow-300" value="2026-04-25"><button class="peer-placeholder-shown:hidden absolute right-0 top-0 bottom-0 bg-yellow-400 px-2 text-black border border-neutral-500">X</button></div></div>
 							</div>
 						</th>
-						<th class=" border border-zinc-400 dark:border-zinc-500">
-							<div class="relative z-10">
-								<div class="flex justify-between items-center p-2 cursor-pointer false">
-									<p class="text-sm truncate">Kundorderstatus</p>
-									<div class="flex space-x-1"><svg xmlns="http://www.w3.org/2000/svg"
-											class="flex-shrink-0 w-4 h-4 fill-current rotate-180 text-zinc-400 dark:text-zinc-500"
-											viewBox="0 0 64 64">
-											<path
-												d="M50.418,15.025c0.919,1.479,1.007,3.293,0.235,4.854L36.482,48.551c-0.849,1.717-2.566,2.784-4.482,2.784	s-3.634-1.067-4.482-2.785L13.347,19.88c-0.771-1.561-0.684-3.375,0.235-4.854c0.919-1.479,2.507-2.361,4.247-2.361h28.342	C47.911,12.664,49.499,13.547,50.418,15.025z">
-											</path>
-										</svg> </div>
+						<th class="w-44 border border-neutral-600 bg-neutral-700 ">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Kundorderstatus</p>
+									<p class="opacity-25">▲</p>
 								</div>
-								<dialog
-									class="absolute top-10 left-20 z-50 w-64 rounded-lg bg-zinc-300 dark:bg-zinc-700 space-y-2 border border-zinc-600 dark:border-zinc-400 text-zinc-700 dark:text-zinc-300 shadow p-2">
-									<header class="flex justify-between items-center"><button><svg
-												xmlns="http://www.w3.org/2000/svg"
-												class="w-6 h-6 fill-current text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-												viewBox="0 0 64 64">
-												<path
-													d="M 23.773438 12 C 12.855437 12 12 12.854437 12 23.773438 L 12 40.226562 C 12 51.144563 12.855438 52 23.773438 52 L 40.226562 52 C 51.144563 52 52 51.145563 52 40.226562 L 52 23.773438 C 52 12.854437 51.145563 12 40.226562 12 L 23.773438 12 z M 21.167969 16 L 42.832031 16 C 47.625031 16 48 16.374969 48 21.167969 L 48 42.832031 C 48 47.625031 47.624031 48 42.832031 48 L 21.167969 48 C 16.374969 48 16 47.624031 16 42.832031 L 16 21.167969 C 16 16.374969 16.374969 16 21.167969 16 z M 25.636719 23.636719 C 25.124969 23.636719 24.613156 23.832156 24.222656 24.222656 C 23.441656 25.003656 23.441656 26.269781 24.222656 27.050781 L 29.171875 32 L 24.222656 36.949219 C 23.441656 37.730219 23.441656 38.996344 24.222656 39.777344 C 25.003656 40.558344 26.269781 40.558344 27.050781 39.777344 L 32 34.828125 L 36.949219 39.777344 C 37.730219 40.558344 38.996344 40.558344 39.777344 39.777344 C 40.558344 38.996344 40.558344 37.730219 39.777344 36.949219 L 34.828125 32 L 39.777344 27.050781 C 40.558344 26.269781 40.558344 25.003656 39.777344 24.222656 C 38.996344 23.441656 37.730219 23.441656 36.949219 24.222656 L 32 29.171875 L 27.050781 24.222656 C 26.660281 23.832156 26.148469 23.636719 25.636719 23.636719 z">
-												</path>
-											</svg></button>
-										<h1 class="font-bold text-center">Filtrera</h1>
-										<div class="w-6 h-6"></div>
-									</header>
-									<div class="flex items-center space-x-2"><input type="text"
-											class="rounded w-full bg-white text-black"> <button
-											class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-2 py-1 text-black disabled:text-gray-500"
-											disabled=""><svg xmlns="http://www.w3.org/2000/svg"
-												class="fill-current w-6 h-6" viewBox="0 0 30 30">
-												<path
-													d="M27,6H8.552C7.563,6,6.639,6.486,6.08,7.301l-4.904,7.133c-0.234,0.341-0.234,0.792,0,1.133l4.904,7.133 C6.639,23.514,7.563,24,8.552,24H27c1.103,0,2-0.897,2-2V8C29,6.897,28.103,6,27,6z M21.707,18.293c0.391,0.391,0.391,1.023,0,1.414 C21.512,19.902,21.256,20,21,20s-0.512-0.098-0.707-0.293L17,16.414l-3.293,3.293C13.512,19.902,13.256,20,13,20 s-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414L15.586,15l-3.293-3.293c-0.391-0.391-0.391-1.023,0-1.414 s1.023-0.391,1.414,0L17,13.586l3.293-3.293c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414L18.414,15L21.707,18.293z">
-												</path>
-											</svg></button></div>
-								</dialog>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
 							</div>
 						</th>
-						<th class="w-1/2 border border-zinc-400 dark:border-zinc-500">
-							<div class="relative z-10">
-								<div class="flex justify-between items-center p-2 cursor-pointer false">
-									<p class="text-sm truncate">Artikelstatus</p>
-									<div class="flex space-x-1"> </div>
+						<th class="w-1/2 border border-neutral-600 bg-neutral-700 text-left">
+							<div class="relative w-full h-full">
+								<div class="px-3 flex items-center space-x-2 justify-between select-none pt-2">
+									<p class="font-medium truncate" style="font-variant: all-small-caps;">Artikelstatus</p>
+									<p class="opacity-25">▲</p>
 								</div>
-								<dialog
-									class="absolute top-10 left-20 z-50 w-64 rounded-lg bg-zinc-300 dark:bg-zinc-700 space-y-2 border border-zinc-600 dark:border-zinc-400 text-zinc-700 dark:text-zinc-300 shadow p-2">
-									<header class="flex justify-between items-center"><button><svg
-												xmlns="http://www.w3.org/2000/svg"
-												class="w-6 h-6 fill-current text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-												viewBox="0 0 64 64">
-												<path
-													d="M 23.773438 12 C 12.855437 12 12 12.854437 12 23.773438 L 12 40.226562 C 12 51.144563 12.855438 52 23.773438 52 L 40.226562 52 C 51.144563 52 52 51.145563 52 40.226562 L 52 23.773438 C 52 12.854437 51.145563 12 40.226562 12 L 23.773438 12 z M 21.167969 16 L 42.832031 16 C 47.625031 16 48 16.374969 48 21.167969 L 48 42.832031 C 48 47.625031 47.624031 48 42.832031 48 L 21.167969 48 C 16.374969 48 16 47.624031 16 42.832031 L 16 21.167969 C 16 16.374969 16.374969 16 21.167969 16 z M 25.636719 23.636719 C 25.124969 23.636719 24.613156 23.832156 24.222656 24.222656 C 23.441656 25.003656 23.441656 26.269781 24.222656 27.050781 L 29.171875 32 L 24.222656 36.949219 C 23.441656 37.730219 23.441656 38.996344 24.222656 39.777344 C 25.003656 40.558344 26.269781 40.558344 27.050781 39.777344 L 32 34.828125 L 36.949219 39.777344 C 37.730219 40.558344 38.996344 40.558344 39.777344 39.777344 C 40.558344 38.996344 40.558344 37.730219 39.777344 36.949219 L 34.828125 32 L 39.777344 27.050781 C 40.558344 26.269781 40.558344 25.003656 39.777344 24.222656 C 38.996344 23.441656 37.730219 23.441656 36.949219 24.222656 L 32 29.171875 L 27.050781 24.222656 C 26.660281 23.832156 26.148469 23.636719 25.636719 23.636719 z">
-												</path>
-											</svg></button>
-										<h1 class="font-bold text-center">Filtrera</h1>
-										<div class="w-6 h-6"></div>
-									</header>
-									<div class="flex items-center space-x-2"><input type="text"
-											class="rounded w-full bg-white text-black"> <button
-											class="text-xs font-medium bg-zinc-50 hover:bg-zinc-100 rounded shadow px-2 py-1 text-black disabled:text-gray-500"
-											disabled=""><svg xmlns="http://www.w3.org/2000/svg"
-												class="fill-current w-6 h-6" viewBox="0 0 30 30">
-												<path
-													d="M27,6H8.552C7.563,6,6.639,6.486,6.08,7.301l-4.904,7.133c-0.234,0.341-0.234,0.792,0,1.133l4.904,7.133 C6.639,23.514,7.563,24,8.552,24H27c1.103,0,2-0.897,2-2V8C29,6.897,28.103,6,27,6z M21.707,18.293c0.391,0.391,0.391,1.023,0,1.414 C21.512,19.902,21.256,20,21,20s-0.512-0.098-0.707-0.293L17,16.414l-3.293,3.293C13.512,19.902,13.256,20,13,20 s-0.512-0.098-0.707-0.293c-0.391-0.391-0.391-1.023,0-1.414L15.586,15l-3.293-3.293c-0.391-0.391-0.391-1.023,0-1.414 s1.023-0.391,1.414,0L17,13.586l3.293-3.293c0.391-0.391,1.023-0.391,1.414,0s0.391,1.023,0,1.414L18.414,15L21.707,18.293z">
-												</path>
-											</svg></button></div>
-								</dialog>
+								<div class="pb-2 px-1"><input type="text" placeholder="Filter..." class="w-full px-2 py-0.5 bg-neutral-600 text-white placeholder-neutral-400 border border-neutral-500 focus:outline-none focus:bg-neutral-300 focus:text-black"></div>
 							</div>
 						</th>
 					</tr>
-					<tr
-						class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 dark:border-zinc-900 border border-b-8">
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2" rowspan="1">
-							<input type="checkbox" class="w-5 h-5 accent-zinc-600 dark:accent-zinc-400">
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">1001</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate font-bold">Kund1</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-01</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-10</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-20</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-25</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<div
-								class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1">
-								<p class="font-bold p-2">9</p>
-							</div>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 pb-2">
-							<div class="flex flex-wrap space-x-2 w-full max-w-full">
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">B1001 Bom Standard</p>
-									<div
-										class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-green-500 text-green-900 border border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
-										<p class="leading-none">Ant. att lev.: 2</p>
-										<p class="leading-none">Tillg. saldo: 6</p>
-										<p class="leading-none">Artikelnr: B1001</p>
-										<p class="leading-none">Benämning: Bom Standard</p>
-										<p class="leading-none">Lev.datum: 25-07-25</p>
-									</div>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">F1001 Fot</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">F2001 Fotocell</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">G1001 Grind Standard</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">L1001 Lås</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">P1001 Panel</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">S1001 Stolpe</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">S2001 Skruv</p>
-								</div>
-							</div>
-						</td>
-					</tr>
-					<tr
-						class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 dark:border-zinc-900 border border-b-8">
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2" rowspan="1">
-							<input type="checkbox" class="w-5 h-5 accent-zinc-600 dark:accent-zinc-400">
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">1002</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate font-bold">Kund2</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-01</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-10</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-20</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-25</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<div
-								class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1">
-								<p class="font-bold p-2">9</p>
-							</div>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 pb-2">
-							<div class="flex flex-wrap space-x-2 w-full max-w-full">
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">B1002 Bom Industri</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">F1001 Fot</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">F2001 Fotocell</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">G1002 Grind Industri</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">L1001 Lås</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">P1001 Panel</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">S1001 Stolpe</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">S2001 Skruv</p>
-								</div>
-							</div>
-						</td>
-					</tr>
-					<tr
-						class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 dark:border-zinc-900 border border-b-8">
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2" rowspan="1">
-							<input type="checkbox" class="w-5 h-5 accent-zinc-600 dark:accent-zinc-400">
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">1003</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate font-bold">Kund3</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-01</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-10</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-20</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-25</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<div
-								class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1">
-								<p class="font-bold p-2">9</p>
-							</div>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 pb-2">
-							<div class="flex flex-wrap space-x-2 w-full max-w-full">
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">B1003 Bom Steel</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">F1001 Fot</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">F2001 Fotocell</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">G1003 Grind Steel</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">L1001 Lås</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">P1001 Panel</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">S1001 Stolpe</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">S2001 Skruv</p>
-								</div>
-							</div>
-						</td>
-					</tr>
-					<tr
-						class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 dark:border-zinc-900 border border-b-8">
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2" rowspan="1">
-							<input type="checkbox" class="w-5 h-5 accent-zinc-600 dark:accent-zinc-400">
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">1004</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate font-bold">Kund4</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-01</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-10</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-20</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-25</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<div
-								class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1">
-								<p class="font-bold p-2">2</p>
-							</div>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 pb-2">
-							<div class="flex flex-wrap space-x-2 w-full max-w-full">
-								<div
-									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">B1004 Bom Arena</p>
-									<span class="text-xs self-end text-zinc-300">(2/0)</span>
-									<div
-										class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-zinc-600 text-zinc-200 border border-2 rounded-lg shadow-lg text-left p-4 space-y-4">
-										<p class="leading-none">Ant. att lev.: 2</p>
-										<p class="leading-none">Tillg. saldo: 0</p>
-										<p class="leading-none">Artikelnr: B1004</p>
-										<p class="leading-none">Benämning: Bom Arena</p>
-										<p class="leading-none">Lev.datum: 25-07-25</p>
-									</div>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">F1001 Fot</p>
-									<span class="text-xs self-end text-zinc-300">(30/25)</span>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">F2001 Fotocell</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">G1004 Grind Arena</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">L1001 Lås</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">P1001 Panel</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">S1001 Stolpe</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">S2001 Skruv</p>
-								</div>
-							</div>
-						</td>
-					</tr>
-					<tr
-						class="bg-white dark:bg-zinc-800 dark:text-white border-zinc-700 dark:border-zinc-900 border border-b-8">
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-2 py-2" rowspan="1">
-							<input type="checkbox" class="w-5 h-5 accent-zinc-600 dark:accent-zinc-400">
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">1005</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate font-bold">Kund5</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-01</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-10</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-20</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<p class="truncate">25-07-25</p>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 py-2">
-							<div
-								class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1">
-								<p class="font-bold p-2">2</p>
-							</div>
-						</td>
-						<td class="border border-zinc-300 dark:border-zinc-900 text-center px-4 pb-2">
-							<div class="flex flex-wrap space-x-2 w-full max-w-full">
-								<div
-									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">B1005 Bom Pro</p>
-									<span class="text-xs self-end text-zinc-300">(1/0)</span>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">F1001 Fot</p>
-									<span class="text-xs self-end text-zinc-300">(35/25)</span>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">F2001 Fotocell</p>
-									<span class="text-xs self-end text-zinc-300">(5/4)</span>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-zinc-600 text-zinc-200 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">G1005 Grind Pro</p>
-									<span class="text-xs self-end text-zinc-300">(4/2)</span>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">L1001 Lås</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">P1001 Panel</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">S1001 Stolpe</p>
-								</div>
-								<div
-									class="shadow-sm rounded-sm bg-green-500 text-green-900 p-1 group relative null flex justify-between items-center space-x-2 mt-2">
-									<p class="font-bold p-2">S2001 Skruv</p>
-								</div>
-							</div>
-						</td>
-					</tr>
+<tr class="bg-neutral-50"> <td class="border border-neutral-400 text-center px-2 py-2" rowspan="1"> <input type="checkbox" class="w-5 h-5 accent-neutral-600"> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">1001</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate font-bold">Kund1</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-01</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-10</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-20</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-25</p> </td> <td class="border border-neutral-400 relative"><div class="absolute inset-1 shadow-sm bg-green-300 text-green-900 font-bold border border-green-900 flex items-center justify-center m-1"><p class="truncate px-2">Klar</p></div></td> <td class="border border-neutral-400 text-center px-4 pb-2"> <div class="flex flex-wrap space-x-2"> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">B1001 Bom Standard</p> <div class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-green-300 text-green-900 border border-2 border-green-900 rounded-lg shadow-lg text-left p-4 space-y-4"> <p class="leading-none">Ant. att lev.: 2</p> <p class="leading-none">Tillg. saldo: 6</p> <p class="leading-none">Artikelnr: B1001</p> <p class="leading-none">Benämning: Bom Standard</p> <p class="leading-none">Lev.datum: 2026-04-25</p> </div> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">F1001 Fot</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">F2001 Fotocell</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">G1001 Grind Standard</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">L1001 Lås</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">P1001 Panel</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">S1001 Stolpe</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">S2001 Skruv</p> </div> </div> </td> </tr> <tr class="bg-neutral-100"> <td class="border border-neutral-400 text-center px-2 py-2" rowspan="1"> <input type="checkbox" class="w-5 h-5 accent-neutral-600"> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">1002</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate font-bold">Kund2</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-01</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-10</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-20</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-25</p> </td> <td class="border border-neutral-400 relative"><div class="absolute inset-1 shadow-sm bg-green-300 text-green-900 font-bold border border-green-900 flex items-center justify-center m-1"><p class="truncate px-2">Klar</p></div></td> <td class="border border-neutral-400 text-center px-4 pb-2"> <div class="flex flex-wrap space-x-2"> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">B1002 Bom Industri</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">F1001 Fot</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">F2001 Fotocell</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">G1002 Grind Industri</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">L1001 Lås</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">P1001 Panel</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">S1001 Stolpe</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">S2001 Skruv</p> </div> </div> </td> </tr> <tr class="bg-neutral-50"> <td class="border border-neutral-400 text-center px-2 py-2" rowspan="1"> <input type="checkbox" class="w-5 h-5 accent-neutral-600"> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">1003</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate font-bold">Kund3</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-01</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-10</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-20</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-25</p> </td> <td class="border border-neutral-400 relative"><div class="absolute inset-1 shadow-sm bg-green-300 text-green-900 font-bold border border-green-900 flex items-center justify-center m-1"><p class="truncate px-2">Klar</p></div></td> <td class="border border-neutral-400 text-center px-4 pb-2"> <div class="flex flex-wrap space-x-2"> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">B1003 Bom Steel</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">F1001 Fot</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">F2001 Fotocell</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">G1003 Grind Steel</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">L1001 Lås</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">P1001 Panel</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">S1001 Stolpe</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">S2001 Skruv</p> </div> </div> </td> </tr> <tr class="bg-neutral-100"> <td class="border border-neutral-400 text-center px-2 py-2" rowspan="1"> <input type="checkbox" class="w-5 h-5 accent-neutral-600"> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">1004</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate font-bold">Kund4</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-01</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-10</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-20</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-25</p> </td> <td class="border border-neutral-400 relative"><div class="absolute inset-1 shadow-sm bg-gray-300 text-gray-800 font-bold border border-neutral-500 flex items-center justify-center m-1"><p class="truncate px-2">Tillverkas</p></div></td> <td class="border border-neutral-400 text-center px-4 pb-2"> <div class="flex flex-wrap space-x-2"> <div class="group relative shadow-sm bg-gray-300 text-gray-800 p-1 flex justify-between items-center space-x-2 mt-2 border border-gray-700"> <p class="font-bold p-2 truncate max-w-46">B1004 Bom Arena</p> <span class="text-xs self-end text-gray-800">(2/0)</span> <div class="hidden group-hover:block absolute z-10 right-0 top-12 w-60 bg-gray-300 text-gray-800 border border-2 border-gray-700 rounded-lg shadow-lg text-left p-4 space-y-4"> <p class="leading-none">Ant. att lev.: 2</p> <p class="leading-none">Tillg. saldo: 0</p> <p class="leading-none">Artikelnr: B1004</p> <p class="leading-none">Benämning: Bom Arena</p> <p class="leading-none">Lev.datum: 2026-04-25</p> </div> </div> <div class="group relative shadow-sm bg-gray-300 text-gray-800 p-1 flex justify-between items-center space-x-2 mt-2 border border-gray-700"> <p class="font-bold p-2 truncate max-w-46">F1001 Fot</p> <span class="text-xs self-end text-gray-800">(30/25)</span> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">F2001 Fotocell</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">G1004 Grind Arena</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">L1001 Lås</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">P1001 Panel</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">S1001 Stolpe</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">S2001 Skruv</p> </div> </div> </td> </tr> <tr class="bg-neutral-50"> <td class="border border-neutral-400 text-center px-2 py-2" rowspan="1"> <input type="checkbox" class="w-5 h-5 accent-neutral-600"> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">1005</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate font-bold">Kund5</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-01</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-10</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-20</p> </td> <td class="border border-neutral-400 text-center px-4 py-2"> <p class="truncate">2026-04-25</p> </td> <td class="border border-neutral-400 relative"><div class="absolute inset-1 shadow-sm bg-gray-300 text-gray-800 font-bold border border-neutral-500 flex items-center justify-center m-1"><p class="truncate px-2">Tillverkas</p></div></td> <td class="border border-neutral-400 text-center px-4 pb-2"> <div class="flex flex-wrap space-x-2"> <div class="group relative shadow-sm bg-gray-300 text-gray-800 p-1 flex justify-between items-center space-x-2 mt-2 border border-gray-700"> <p class="font-bold p-2 truncate max-w-46">B1005 Bom Pro</p> <span class="text-xs self-end text-gray-800">(1/0)</span> </div> <div class="group relative shadow-sm bg-gray-300 text-gray-800 p-1 flex justify-between items-center space-x-2 mt-2 border border-gray-700"> <p class="font-bold p-2 truncate max-w-46">F1001 Fot</p> <span class="text-xs self-end text-gray-800">(35/25)</span> </div> <div class="group relative shadow-sm bg-gray-300 text-gray-800 p-1 flex justify-between items-center space-x-2 mt-2 border border-gray-700"> <p class="font-bold p-2 truncate max-w-46">F2001 Fotocell</p> <span class="text-xs self-end text-gray-800">(5/4)</span> </div> <div class="group relative shadow-sm bg-gray-300 text-gray-800 p-1 flex justify-between items-center space-x-2 mt-2 border border-gray-700"> <p class="font-bold p-2 truncate max-w-46">G1005 Grind Pro</p> <span class="text-xs self-end text-gray-800">(4/2)</span> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">L1001 Lås</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">P1001 Panel</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">S1001 Stolpe</p> </div> <div class="shadow-sm bg-green-300 text-green-900 p-1 group relative flex justify-between items-center space-x-2 mt-2 border border-green-900"> <p class="font-bold p-2 truncate max-w-46">S2001 Skruv</p> </div> </div> </td> </tr>
 				</table>
 			</div>
 		</main>
 	</div>
-	<div data-lastpass-root=""
-		style="position: absolute !important; top: 0px !important; left: 0px !important; height: 0px !important; width: 0px !important;">
-		<template shadowrootmode="closed"></template></div>
-	<div
-		style="z-index: 2147483647 !important; padding: 0px !important; margin: 0px !important; border-radius: 8px !important; position: fixed !important; color-scheme: normal !important; box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 4px 0px, rgba(0, 0, 0, 0.18) 0px 8px 15px 6px !important; border: 1px solid rgba(0, 0, 0, 0.2) !important; overflow: hidden !important; backdrop-filter: blur(20px) !important; background-color: rgba(230, 230, 230, 0.8) !important; top: 202px !important; left: -999999px !important; opacity: 0 !important; visibility: hidden !important;">
-		<template shadowrootmode="open"><iframe
-				src="chrome-extension://pejdijmoenmkgeppbflobdenhhabjlaj/completion_list.html?username=kerry&amp;colorScheme=undefined&amp;screenX=0&amp;screenY=25&amp;effectiveWindowWidth=1870"
-				frameborder="0"
-				style="width: 9001px !important; height: 100% !important; display: block !important;"></iframe></template>
-	</div>
 </body>
-
 </html>
