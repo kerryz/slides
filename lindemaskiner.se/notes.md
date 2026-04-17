@@ -82,3 +82,108 @@ table should have columns:
 * All statistik sparas och kan tillgängliggöras i webbgränssnitt
 * För att optimera lagerplacering
 * Mäta effektivitet av truckförare
+
+# OmniView för skiftledare
+
+Bakgrund
+
+* Linde Maskiner har skiftledare i produktionen som ansvarar för ett flertal avdelningar, där varje avdelning har flera maskiner
+* Flera skiftledare jobbar parallellt och de behöver kontinuerligt se till att rätt personal jobbar på rätt order i rätt maskin vid rätt tillfälle
+* Personal delas mellan avdelningarna och behöver fördelas där behovet är störst
+* För att planera rätt behöver man snabbt kunna för en överblick av bl.a. vilka ordrar som
+    * är planerade att köras idag i vilka maskiner
+    * faktiskt är redo att köras eller är blockerad av någon anledning
+    * släpar och ligger efter leveransplanen
+    * redan är bemannad eller saknar personal
+
+Complication
+
+* Informationen finns i Monitor, men presenteras inte i en samlad och tydlig operativ vy
+* En order kan ligga i körplanen men ändå inte vara möjlig att köra, till exempel eftersom material eller verktyg saknas, eller andra förutsättningar inte är uppfyllda
+* Informationen är begravd i klick, då man behöver klicka sig in i varje enskild order och operation för att se många av de blockerande faktorerna och bemanningen per ordrer
+* Systemet är inte helt utformat för hur man faktiskt jobbar, exempelvis förväntas man klarera materialet innan man påbörjar jobbet, vilket inte är praktiskt och därmed inte görs
+
+* Allt detta leder till att planeringen blir svår att styra och prioriteringen av vad som körs kan bli fel
+* Personalen delas mellan avdelningar och ibland uppstår situationer där en avdelning har satt personal på nästa veckas ordrar medan en annan avdelning har brist på personal för redan släpande ordrar
+
+Lösning
+
+* För att adressera dessa problem har Linde Maskiner bett Digital Edge anpassa sin lösning, OmniView, för skiftledarna
+* Lösningen samlar all information som skiftledarna behöver för den operativa körplaneringen i en enda webbvy
+* Vyn utformas för att stödja de dagliga frågorna:
+    * Vad ska vi köra idag?
+    * Vad är försenat eller riskerar att bli försenat?
+    * Var ska vi sätta personalen nu?
+* Fokus flyttas från enbart maskinplanering till operativ bemannings- och körbarhetsplanering
+* Målet är att ge en gemensam lägesbild över flera avdelningar samtidigt
+
+
+Lösning - överblick
+
+* En rad per maskin eller resursgrupp
+* Varje order visas som en box i tidsordning
+* Färgkodning visar direkt status, exempelvis:
+    * pågående
+    * körklar
+    * blockerad av saknad material
+    * blockerad av föregående operation
+    * verktygsrelaterad spärr
+    * om den är sen eller riskerar att bli sen baserat på resterande tiden
+* Vyn visar vilka ordrar som redan har personal instämplad och lyfter fram de som saknar bemanning
+* Viktig data kan lyftas fram direkt i order-boxen
+    * Planerad färdigdatum
+    * Resterande tid
+    * Kund
+* Skiftledaren får direkt en överblick över vad som är möjligt att starta utan att klicka in på varje order
+
+Lösning - detaljvy
+
+* Klick på ordern expanderar detaljvyn som kan innehålla all information som man vill om ordern, exempelvis
+    * Alla artiklar
+    * Alla operationer
+    * Rest antal, tid
+    * Släptid
+    * Redan producerad antal
+    * Data från kundorder: orderdatum, leveransdatum
+    * Planerad start- och slutdatum
+    * etc.
+
+Lösning - stöder affärsregler anpassade efter hur fabriken faktiskt fungerar
+
+* Lösningen tar hänsyn till att kunden inte fullt ut arbetar med materialklarering i Monitor
+* I stället bedöms körbarhet utifrån tillgängliga signaler, exempelvis:
+    * saldo på material
+    * status på föregående operation
+    * pågående instämpling
+    * spärrar eller verktygsinformation
+* Artiklar som inte är saldohanterade, exempelvis vissa förbrukningsartiklar, kan undantas via mappning så att de inte blockerar körbarhet i onödan
+* Lösningen kan också ta hänsyn till undantag i operationsordning, där vissa operationer kan köras parallellt
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
