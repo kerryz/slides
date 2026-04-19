@@ -229,6 +229,248 @@
 	</section>
 
 	<!----------------------------------------------------------------------------->
+	<!-- OmniView - Bakgrund -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Bakgrund</h1>
+		</div>
+		<div class="content-container" style="flex-direction: column;">
+			<div class="content-text w-full">
+				<div class="group-column">
+					<ul>
+						<li>Linde Maskiner har skiftledare i produktionen som ansvarar för ett flertal avdelningar, där varje avdelning har flera maskiner</li>
+						<li>Flera skiftledare jobbar parallellt och de behöver kontinuerligt se till att rätt personal jobbar på rätt order i rätt maskin vid rätt tillfälle</li>
+						<li>Personal delas mellan avdelningarna och behöver fördelas där behovet är störst</li>
+						<li>För att planera rätt behöver skiftledarna snabbt kunna för en överblick av bl.a. vilka ordrar som
+							<ul>
+								<li>är planerade att köras idag i vilka maskiner</li>
+								<li>faktiskt är redo att köras eller egentligen är blockerad av någon anledning</li>
+								<li>släpar och ligger efter leveransplanen</li>
+								<li>redan är bemannad eller saknar personal</li>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- OmniView - Utmaning -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Complication</h1>
+		</div>
+		<div class="content-container" style="flex-direction: column;">
+			<div class="content-text w-full">
+				<div class="group-column">
+					<ul>
+						<li>Informationen finns i Monitor, men presenteras inte i en samlad och tydlig operativ vy</li>
+						<li>En order kan ligga i körplanen men ändå inte vara möjlig att köra, till exempel eftersom material eller verktyg saknas, eller andra förutsättningar inte är uppfyllda</li>
+						<li>Informationen är begravd i klick, då man behöver klicka sig in i varje enskild order och operation för att se många av de blockerande faktorerna och bemanningen per ordrer</li>
+						<li>Systemet är inte helt utformat för hur man faktiskt jobbar, exempelvis förväntas man klarera materialet innan man påbörjar jobbet, vilket inte är praktiskt och därmed inte görs</li>
+						<li>Allt detta leder till att planeringen blir svår att styra och prioriteringen av vad som körs kan bli fel</li>
+						<li>Personalen delas mellan avdelningar och ibland uppstår situationer där en avdelning har satt personal på nästa veckas ordrar medan en annan avdelning har brist på personal för redan släpande ordrar</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- OmniView - Lösning för skiftledare -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Lösning: OmniView för Skiftledare</h1>
+		</div>
+		<div class="content-container" style="flex-direction: column;">
+			<div class="content-text w-full">
+				<div class="group-column">
+					<ul>
+						<li>För att adressera dessa problem har Linde Maskiner bett Digital Edge anpassa sin lösning, OmniView, för skiftledarna</li>
+						<li>Lösningen samlar all information som skiftledarna behöver för den operativa körplaneringen i en enda webbvy</li>
+						<li>Vyn utformas för att stödja de dagliga frågorna:
+							<ul>
+								<li>Vad ska vi köra idag?</li>
+								<li>Vad är försenat eller riskerar att bli försenat?</li>
+								<li>Var ska vi sätta personalen nu?</li>
+							</ul>
+						</li>
+						<li>Fokus flyttas från enbart maskinplanering till operativ bemannings- och körbarhetsplanering</li>
+						<li>Målet är att ge en gemensam lägesbild över flera avdelningar samtidigt</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- OmniView - Överblick -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Lösning - Överblick</h1>
+		</div>
+		<div class="content-container" style="gap: 1.5rem; align-items: flex-start;">
+			<div class="content-text" style="flex: 1.1; min-width: 0;">
+				<div class="group-column">
+					<ul>
+						<li>En rad per maskin eller resursgrupp</li>
+						<li>Varje order visas som en box i tidsordning</li>
+						<li>Färgkodning visar direkt status, exempelvis:
+							<ul>
+								<li>pågående</li>
+								<li>redo att köras</li>
+								<li>blockerad av saknad material</li>
+								<li>verktygsrelaterad spärr</li>
+								<li>om den är sen</li>
+								<li>om den riskerar att bli sen baserat på rest-tiden</li>
+							</ul>
+						</li>
+						<li>Visa vilka ordrar som redan har personal instämplad och lyfter fram de som saknar bemanning</li>
+						<li>Viktig data kan lyftas fram direkt i order-boxen
+							<ul>
+								<li>Planerad färdigdatum</li>
+								<li>Resterande tid</li>
+								<li>Kund</li>
+							</ul>
+						</li>
+						<li>Skiftledaren får direkt en överblick över vad som är möjligt att starta utan att klicka in på varje order</li>
+					</ul>
+				</div>
+			</div>
+			<div class="content-visual" style="flex: 0 0 39%; min-width: 0;">
+				<div class="group-column items-center" style="width: 100%;">
+					<div class="shadow-xl rounded-xl overflow-hidden bg-white flex items-center justify-center p-4" style="width: 100%;">
+						<img src="img/omniview.png" alt="OmniView överblick" class="max-h-full max-w-full screenshot-shadow rounded-lg">
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- OmniView - Detaljvy -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Lösning - Detaljvy</h1>
+		</div>
+		<div class="content-container" style="gap: 1.5rem; align-items: flex-start;">
+			<div class="content-text" style="flex: 1; min-width: 0;">
+				<div class="group-column">
+					<div class="text-box-highlight" style="text-align: left; background-color: var(--color-darkblue);">
+						<h2 style="margin-bottom: 0.75rem;">Klick på ordern expanderar detaljvyn</h2>
+						<p>Klick på ordern expanderar detaljvyn som kan innehålla all information som man vill om ordern, exempelvis</p>
+					</div>
+				</div>
+				<div class="group-grid grid-cols-2" style="gap: 0.75rem 1.2rem;">
+					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
+						<i class="icon fas fa-cubes"></i>
+						<div class="text-box">
+							<h3>Struktur</h3>
+							<p>Alla artiklar</p>
+						</div>
+					</div>
+					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
+						<i class="icon fas fa-hourglass-half"></i>
+						<div class="text-box">
+							<h3>Operationer</h3>
+							<p>Alla operationer</p>
+						</div>
+					</div>
+					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
+						<i class="icon fas fa-industry"></i>
+						<div class="text-box">
+							<h3>Status</h3>
+							<p>Rest antal, tid</p>
+						</div>
+					</div>
+					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
+						<i class="icon fas fa-file-alt"></i>
+						<div class="text-box">
+							<h3>Planering</h3>
+							<p>Släptid</p>
+						</div>
+					</div>
+					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
+						<i class="icon fas fa-chart-bar"></i>
+						<div class="text-box">
+							<h3>Produktion</h3>
+							<p>Redan producerad antal</p>
+						</div>
+					</div>
+					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
+						<i class="icon fas fa-file-invoice"></i>
+						<div class="text-box">
+							<h3>Kundorder</h3>
+							<p>Data från kundorder: orderdatum, leveransdatum</p>
+						</div>
+					</div>
+					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
+						<i class="icon fas fa-calendar-alt"></i>
+						<div class="text-box">
+							<h3>Datum</h3>
+							<p>Planerad start- och slutdatum</p>
+						</div>
+					</div>
+					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
+						<i class="icon fas fa-ellipsis-h"></i>
+						<div class="text-box">
+							<h3>Övrigt</h3>
+							<p>etc.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="content-visual" style="flex: 0 0 36%; min-width: 0;">
+				<div class="group-column items-center" style="width: 100%;">
+					<div class="shadow-xl rounded-xl overflow-hidden bg-white flex items-center justify-center p-4" style="width: 100%;">
+						<img src="img/omniview.png" alt="OmniView detaljvy" class="max-h-full max-w-full screenshot-shadow rounded-lg">
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- OmniView - Affärsregler -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Stöder affärsregler anpassade efter hur fabriken faktiskt fungerar</h1>
+		</div>
+		<div class="content-container" style="flex-direction: column;">
+			<div class="content-text w-full">
+				<div class="group-column">
+					<ul>
+						<li>Lösningen tar hänsyn till att kunden inte fullt ut arbetar med materialklarering i Monitor</li>
+						<li>I stället bedöms körbarhet utifrån tillgängliga signaler, exempelvis:
+							<ul>
+								<li>saldo på material</li>
+								<li>status på föregående operation</li>
+								<li>pågående instämpling</li>
+								<li>spärrar eller verktygsinformation</li>
+							</ul>
+						</li>
+						<li>Artiklar som inte är saldohanterade, exempelvis vissa förbrukningsartiklar, kan undantas via mappning så att de inte blockerar körbarhet i onödan</li>
+						<li>Lösningen kan också ta hänsyn till undantag i operationsordning, där vissa operationer kan köras parallellt</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
 	<!-- Chapter: Digitala Rekvisitioner -->
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
