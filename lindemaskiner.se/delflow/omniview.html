@@ -19,28 +19,47 @@
         }
 
         .ov-order-card {
-            min-width: 9.5rem;
-            max-width: 12.5rem;
+            width: 10.5rem;
+            flex: 0 0 10.5rem;
+            height: 4rem;
+            min-height: 4rem;
+            max-height: 4rem;
+            box-sizing: border-box;
             padding: 0.45rem 0.55rem;
             border-width: 1px;
             border-radius: 0.375rem;
             box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+            overflow-wrap: break-word;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
         .ov-order-card p {
             line-height: 1.15;
         }
 
-        .ov-order-customer {
+        .ov-order-card > p:first-of-type {
+            flex-shrink: 0;
+        }
+
+        .ov-huvudartikel {
             font-size: 0.65rem;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.02em;
+            flex: 1 1 0;
+            min-height: 0;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
         }
 
         .ov-order-meta {
             display: flex;
             flex-wrap: wrap;
             gap: 0.2rem;
-            margin-top: 0.3rem;
+            flex-shrink: 0;
+            margin-top: auto;
         }
 
         .ov-chip {
@@ -95,21 +114,9 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(21,50px);">
-                            <div class="text-white bg-neutral-700 h-full" style="grid-column-start: span 3;">
-                                <div class="px-3 flex items-center justify-between select-none pt-2"><p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Klart / Planerat</p></div>
-                                <div class="flex w-full relative pb-2"><div class="relative w-full"><input type="text" placeholder="Filter..." class="w-full z-110 peer bg-neutral-700 text-white placeholder:text-neutral-300 focus:ring-0 focus:bg-neutral-500 inner-shadow-md px-3" value=""></div></div>
-                            </div>
+                        <div class="grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(15,50px);">
                             <div class="text-white bg-neutral-700 h-full" style="grid-column-start: span 2;">
                                 <div class="px-3 flex items-center justify-between select-none pt-2"><p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Rest.</p></div>
-                                <div class="flex w-full relative pb-2"><div class="relative w-full"><input type="text" placeholder="Filter..." class="w-full z-110 peer bg-neutral-700 text-white placeholder:text-neutral-300 focus:ring-0 focus:bg-neutral-500 inner-shadow-md px-3" value=""></div></div>
-                            </div>
-                            <div class="text-white bg-neutral-700 h-full" style="grid-column-start: span 2;">
-                                <div class="px-3 flex items-center justify-between select-none pt-2"><p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Sent</p></div>
-                                <div class="flex w-full relative pb-2"><div class="relative w-full"><input type="text" placeholder="Filter..." class="w-full z-110 peer bg-neutral-700 text-white placeholder:text-neutral-300 focus:ring-0 focus:bg-neutral-500 inner-shadow-md px-3" value=""></div></div>
-                            </div>
-                            <div class="text-white bg-neutral-700 h-full" style="grid-column-start: span 3;">
-                                <div class="px-3 flex items-center justify-between select-none pt-2"><p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Operationer</p></div>
                                 <div class="flex w-full relative pb-2"><div class="relative w-full"><input type="text" placeholder="Filter..." class="w-full z-110 peer bg-neutral-700 text-white placeholder:text-neutral-300 focus:ring-0 focus:bg-neutral-500 inner-shadow-md px-3" value=""></div></div>
                             </div>
                             <div class="text-white bg-neutral-700 h-full" style="grid-column-start: span 2;">
@@ -117,15 +124,19 @@
                                 <div class="flex w-full relative pb-2"><div class="relative w-full"><input type="text" placeholder="Filter..." class="w-full z-110 peer bg-neutral-700 text-white placeholder:text-neutral-300 focus:ring-0 focus:bg-neutral-500 inner-shadow-md px-3" value=""></div></div>
                             </div>
                             <div class="text-white bg-neutral-700 h-full" style="grid-column-start: span 3;">
+                                <div class="px-3 flex items-center justify-between select-none pt-2"><p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Operationer</p></div>
+                                <div class="flex w-full relative pb-2"><div class="relative w-full"><input type="text" placeholder="Filter..." class="w-full z-110 peer bg-neutral-700 text-white placeholder:text-neutral-300 focus:ring-0 focus:bg-neutral-500 inner-shadow-md px-3" value=""></div></div>
+                            </div>
+                            <div class="text-white bg-neutral-700 h-full" style="grid-column-start: span 3;">
                                 <div class="px-3 flex items-center justify-between select-none pt-2"><p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Körklara op</p></div>
+                                <div class="flex w-full relative pb-2"><div class="relative w-full"><input type="text" placeholder="Filter..." class="w-full z-110 peer bg-neutral-700 text-white placeholder:text-neutral-300 focus:ring-0 focus:bg-neutral-500 inner-shadow-md px-3" value=""></div></div>
+                            </div>
+                            <div class="text-white bg-neutral-700 h-full" style="grid-column-start: span 2;">
+                                <div class="px-3 flex items-center justify-between select-none pt-2"><p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Sent</p></div>
                                 <div class="flex w-full relative pb-2"><div class="relative w-full"><input type="text" placeholder="Filter..." class="w-full z-110 peer bg-neutral-700 text-white placeholder:text-neutral-300 focus:ring-0 focus:bg-neutral-500 inner-shadow-md px-3" value=""></div></div>
                             </div>
                             <div class="text-white bg-neutral-700 h-full" style="grid-column-start: span 3;">
                                 <div class="px-3 flex items-center justify-between select-none pt-2"><p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Släptid</p><span class="text-xs text-neutral-300">↓</span></div>
-                                <div class="flex w-full relative pb-2"><div class="relative w-full"><input type="text" placeholder="Filter..." class="w-full z-110 peer bg-neutral-700 text-white placeholder:text-neutral-300 focus:ring-0 focus:bg-neutral-500 inner-shadow-md px-3" value=""></div></div>
-                            </div>
-                            <div class="text-white bg-neutral-700 h-full" style="grid-column-start: span 3;">
-                                <div class="px-3 flex items-center justify-between select-none pt-2"><p class="font-medium truncate ellipsis peer" style="font-variant: all-small-caps;">Beläggning</p></div>
                                 <div class="flex w-full relative pb-2"><div class="relative w-full"><input type="text" placeholder="Filter..." class="w-full z-110 peer bg-neutral-700 text-white placeholder:text-neutral-300 focus:ring-0 focus:bg-neutral-500 inner-shadow-md px-3" value=""></div></div>
                             </div>
                         </div>
@@ -152,34 +163,40 @@
                                     <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center" style="grid-column-start: span 4;"><p class="truncate ellipsis w-full px-3 text-right font-medium">Press 530T</p></div>
                                 </div>
                             </div>
-                            <div class="grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(21,50px);">
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">52 / 80</div>
+                            <div class="grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(15,50px);">
                                 <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 2;">28</div>
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-bold text-red-700" style="grid-column-start: span 2;">11</div>
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">24</div>
                                 <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 2;">42,0 h</div>
+                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">24</div>
                                 <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">8</div>
+                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 2;">
+                                    <div class="relative h-full flex items-center justify-end px-3">
+                                        <div class="p-1 bg-red-300 text-red-900 border border-red-900">
+                                            <div class="p-1 bg-red-300 text-red-900 border border-red-900 border-dotted inset-shadow-md inset-shadow-black/10">
+                                                <p class="min-w-[2rem] text-center text-sm font-bold">2</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-bold text-red-700" style="grid-column-start: span 3;">12,5 h</div>
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;"><div class="h-full flex items-center justify-end px-3"><p class="font-medium text-sm text-neutral-700">82%</p></div></div>
                             </div>
                             <div class="sticky right-0 z-10 bg-white">
                                 <div class="grid grid-cols-[repeat(8,minmax(50px,1fr))] auto-rows-[(minmax(0,50px)))]">
                                     <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 8;">
                                         <div class="flex h-full flex-wrap gap-1 p-1 content-start justify-start">
-                                            <div class="ov-order-card bg-green-300 text-green-900 border-green-700">
-                                                <p class="font-mono font-bold text-sm">MO 241035</p>
-                                                <p class="ov-order-customer font-semibold uppercase">Volvo FH</p>
-                                                <div class="ov-order-meta"><span class="ov-chip text-green-950">24 apr</span><span class="ov-chip text-green-950">6,5 h</span></div>
+                                            <div class="ov-order-card bg-red-200 text-red-950 border-red-600">
+                                                <p class="font-mono font-bold text-sm">MO 241064</p>
+                                                <p class="ov-huvudartikel font-semibold leading-tight">Konsol Scania batterilåda</p>
+                                                <div class="ov-order-meta"><span class="ov-chip bg-red-600 text-white">17 apr</span><span class="ov-chip bg-red-600 text-white">3,5 h</span></div>
                                             </div>
-                                            <div class="ov-order-card bg-orange-100 text-orange-950 border-orange-500">
-                                                <p class="font-mono font-bold text-sm">MO 241022</p>
-                                                <p class="ov-order-customer font-semibold uppercase">Haldex</p>
-                                                <div class="ov-order-meta"><span class="ov-chip">25 apr</span><span class="ov-chip bg-orange-500 text-white">9,0 h</span></div>
+                                            <div class="ov-order-card bg-red-200 text-red-950 border-red-600">
+                                                <p class="font-mono font-bold text-sm">MO 241072</p>
+                                                <p class="ov-huvudartikel font-semibold leading-tight">Täckplåt Munters</p>
+                                                <div class="ov-order-meta"><span class="ov-chip bg-red-600 text-white">17 apr</span><span class="ov-chip bg-red-600 text-white">2,0 h</span></div>
                                             </div>
-                                            <div class="ov-order-card bg-blue-300 text-blue-900 border-blue-700">
-                                                <p class="font-mono font-bold text-sm">MO 241058</p>
-                                                <p class="ov-order-customer font-semibold uppercase">Volvo CE</p>
-                                                <div class="ov-order-meta"><span class="ov-chip text-blue-950">24 apr</span><span class="ov-chip text-blue-950">2,5 h</span></div>
+                                            <div class="ov-order-card bg-neutral-200 text-neutral-900 border-neutral-500">
+                                                <p class="font-mono font-bold text-sm">MO 241094</p>
+                                                <p class="ov-huvudartikel font-semibold leading-tight">Stödprofil Volvo CE</p>
+                                                <div class="ov-order-meta"><span class="ov-chip">24 apr</span><span class="ov-chip">6,0 h</span></div>
                                             </div>
                                         </div>
                                     </div>
@@ -195,34 +212,40 @@
                                     <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center" style="grid-column-start: span 4;"><p class="truncate ellipsis w-full px-3 text-right font-medium">Laser 3</p></div>
                                 </div>
                             </div>
-                            <div class="grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(21,50px);">
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">62 / 83</div>
+                            <div class="grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(15,50px);">
                                 <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 2;">21</div>
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-bold text-red-700" style="grid-column-start: span 2;">8</div>
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">20</div>
                                 <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 2;">38,5 h</div>
+                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">20</div>
                                 <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">10</div>
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-bold text-red-700" style="grid-column-start: span 3;">9,0 h</div>
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;"><div class="h-full flex items-center justify-end px-3"><p class="font-medium text-sm text-neutral-700">78%</p></div></div>
+                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 2;">
+                                    <div class="relative h-full flex items-center justify-end px-3">
+                                        <div class="p-1 bg-yellow-300 text-yellow-950 border border-yellow-800">
+                                            <div class="p-1 bg-yellow-300 text-yellow-950 border border-yellow-800 border-dotted inset-shadow-md inset-shadow-black/10">
+                                                <p class="min-w-[2rem] text-center text-sm font-bold">1</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">0,0 h</div>
                             </div>
                             <div class="sticky right-0 z-10 bg-white">
                                 <div class="grid grid-cols-[repeat(8,minmax(50px,1fr))] auto-rows-[(minmax(0,50px)))]">
                                     <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 8;">
                                         <div class="flex h-full flex-wrap gap-1 p-1 content-start justify-start">
-                                            <div class="ov-order-card bg-blue-300 text-blue-900 border-blue-700">
+                                            <div class="ov-order-card bg-neutral-200 text-neutral-900 border-neutral-500">
                                                 <p class="font-mono font-bold text-sm">MO 241041</p>
-                                                <p class="ov-order-customer font-semibold uppercase">Scania</p>
-                                                <div class="ov-order-meta"><span class="ov-chip text-blue-950">24 apr</span><span class="ov-chip text-blue-950">4,0 h</span></div>
+                                                <p class="ov-huvudartikel font-semibold leading-tight">Fästöra Scania drivlina</p>
+                                                <div class="ov-order-meta"><span class="ov-chip">24 apr</span><span class="ov-chip">4,0 h</span></div>
                                             </div>
-                                            <div class="ov-order-card bg-red-300 text-red-900 border-red-700">
+                                            <div class="ov-order-card bg-blue-300 text-blue-900 border-blue-700">
                                                 <p class="font-mono font-bold text-sm">MO 241017</p>
-                                                <p class="ov-order-customer font-semibold uppercase">JTEKT</p>
-                                                <div class="ov-order-meta"><span class="ov-chip text-red-950">24 apr</span><span class="ov-chip text-red-950">5,5 h</span></div>
+                                                <p class="ov-huvudartikel font-semibold leading-tight">Sidoplatta JTEKT</p>
+                                                <div class="ov-order-meta"><span class="ov-chip text-blue-950">24 apr</span><span class="ov-chip bg-yellow-300 text-yellow-950">12,0 h</span></div>
                                             </div>
-                                            <div class="ov-order-card bg-red-300 text-red-900 border-red-700">
+                                            <div class="ov-order-card bg-blue-300 text-blue-900 border-blue-700">
                                                 <p class="font-mono font-bold text-sm">MO 241080</p>
-                                                <p class="ov-order-customer font-semibold uppercase">Atlas Copco</p>
-                                                <div class="ov-order-meta"><span class="ov-chip text-red-950">25 apr</span><span class="ov-chip text-red-950">4,0 h</span></div>
+                                                <p class="ov-huvudartikel font-semibold leading-tight">Stagplåt Atlas Copco</p>
+                                                <div class="ov-order-meta"><span class="ov-chip text-blue-950">24 apr</span><span class="ov-chip text-blue-950">4,0 h</span></div>
                                             </div>
                                         </div>
                                     </div>
@@ -238,34 +261,41 @@
                                     <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center" style="grid-column-start: span 4;"><p class="truncate ellipsis w-full px-3 text-right font-medium">Kantpress 1</p></div>
                                 </div>
                             </div>
-                            <div class="grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(21,50px);">
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">43 / 60</div>
+                            <div class="grid auto-rows-[(minmax(0,50px)))]" style="grid-template-columns: repeat(15,50px);">
                                 <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 2;">17</div>
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-bold text-red-700" style="grid-column-start: span 2;">6</div>
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">18</div>
                                 <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 2;">31,0 h</div>
+                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">18</div>
                                 <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">7</div>
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-bold text-red-700" style="grid-column-start: span 3;">6,5 h</div>
-                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 3;"><div class="h-full flex items-center justify-end px-3"><p class="font-medium text-sm text-neutral-700">73%</p></div></div>
+                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 2;">
+                                    <div class="relative h-full flex items-center justify-end px-3">
+                                        <div class="p-1 bg-green-300 text-green-900 border border-green-900">
+                                            <div class="p-1 bg-green-300 text-green-900 border border-green-900 border-dotted inset-shadow-md inset-shadow-black/10">
+                                                <p class="min-w-[2rem] text-center text-sm font-bold">0</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white flex items-center justify-end px-3 text-sm font-medium" style="grid-column-start: span 3;">0,0 h</div>
                             </div>
                             <div class="sticky right-0 z-10 bg-white">
                                 <div class="grid grid-cols-[repeat(8,minmax(50px,1fr))] auto-rows-[(minmax(0,50px)))]">
                                     <div class="border-neutral-400 border-x -ml-px border-y -mb-px bg-white" style="grid-column-start: span 8;">
                                         <div class="flex h-full flex-wrap gap-1 p-1 content-start justify-start">
-                                            <div class="ov-order-card bg-red-100 text-red-950 border-red-600">
-                                                <p class="font-mono font-bold text-sm">MO 241064</p>
-                                                <p class="ov-order-customer font-semibold uppercase">Scania</p>
-                                                <div class="ov-order-meta"><span class="ov-chip bg-red-600 text-white">23 apr</span><span class="ov-chip">3,5 h</span></div>
+                                            <div class="ov-order-card relative bg-green-300 text-green-900 border-green-700">
+                                                <div class="absolute right-1 top-1 z-10 rounded bg-green-950 px-1 py-0.5 font-mono text-[0.6rem] font-bold leading-none text-white shadow-sm" title="Anders Svensson">NS</div>
+                                                <p class="font-mono font-bold text-sm">MO 241035</p>
+                                                <p class="ov-huvudartikel font-semibold leading-tight">Balkfäste Volvo FH</p>
+                                                <div class="ov-order-meta"><span class="ov-chip text-green-950">30 apr</span><span class="ov-chip text-green-950">6,5 h</span></div>
                                             </div>
-                                            <div class="ov-order-card bg-red-100 text-red-950 border-red-600">
-                                                <p class="font-mono font-bold text-sm">MO 241072</p>
-                                                <p class="ov-order-customer font-semibold uppercase">Munters</p>
-                                                <div class="ov-order-meta"><span class="ov-chip bg-red-600 text-white">22 apr</span><span class="ov-chip">2,0 h</span></div>
+                                            <div class="ov-order-card bg-blue-300 text-blue-900 border-blue-700">
+                                                <p class="font-mono font-bold text-sm">MO 241022</p>
+                                                <p class="ov-huvudartikel font-semibold leading-tight">Pressdetalj Haldex stag</p>
+                                                <div class="ov-order-meta"><span class="ov-chip">30 apr</span><span class="ov-chip text-blue-950">9,0 h</span></div>
                                             </div>
-                                            <div class="ov-order-card bg-orange-100 text-orange-950 border-orange-500">
-                                                <p class="font-mono font-bold text-sm">MO 241094</p>
-                                                <p class="ov-order-customer font-semibold uppercase">Volvo CE</p>
-                                                <div class="ov-order-meta"><span class="ov-chip">24 apr</span><span class="ov-chip bg-orange-500 text-white">6,0 h</span></div>
+                                            <div class="ov-order-card bg-blue-300 text-blue-900 border-blue-700">
+                                                <p class="font-mono font-bold text-sm">MO 241058</p>
+                                                <p class="ov-huvudartikel font-semibold leading-tight">Chassibricka Volvo CE</p>
+                                                <div class="ov-order-meta"><span class="ov-chip text-blue-950">30 apr</span><span class="ov-chip text-blue-950">2,5 h</span></div>
                                             </div>
                                         </div>
                                     </div>
