@@ -149,7 +149,7 @@
 							<i class="fas fa-lightbulb" style="margin-right: 10px;"></i>
 							Tre möjliga lösningar för Linde Maskiner
 						</h3>
-						<p>Denna presentation innehåller projektförslag för de tre lösningarna som har diskuterats med Linde Maskiner.</p>
+						<p>Denna presentation innehåller projektförslag för de tre lösningarna som har diskuterats.</p>
 					</div>
 				</div>
 			</div>
@@ -160,11 +160,28 @@
 	<!-- Chapter: OmniView -->
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
-		<div class="chapter-container" style="background-color: var(--color-teal);">
+		<div
+			class="chapter-container"
+			style="background-color: var(--color-teal); justify-content: flex-start; min-height: 0;"
+		>
 			<img src="../img/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-			<h1>OmniView</h1>
-			<div style="position: absolute; bottom: -50%; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-end; height: 35%;">
-				<img src="img/omniview.png" alt="OmniView" style="width: 90%; height: auto;" class="screenshot-shadow rounded-lg">
+			<div
+				style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 100%; padding-top: 10rem; padding-bottom: 0.35rem;"
+			>
+				<h1>OmniView</h1>
+			</div>
+			<div
+				class="screenshot-shadow rounded-xl overflow-hidden bg-white"
+				style="flex: 0 0 70%; width: 97%; max-width: 1240px; margin-top: 2rem; margin-bottom: 0.35rem; align-self: center;"
+			>
+				<div style="width: 100%; height: 100%; overflow: hidden; border-radius: 10px;">
+					<iframe
+						src="delflow/körplan-expanded.html"
+						title="OmniView – körplan"
+						scrolling="yes"
+						style="width: calc(100% / 0.65); height: calc(100% / 0.65); border: 0; background: white; transform: scale(0.65); transform-origin: top left;"
+					></iframe>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -238,7 +255,7 @@
 						<li>Lösningen samlar all information som skiftledarna behöver för den operativa körplaneringen i en enda webbvy</li>
 						<li>Vyn utformas för att stödja de dagliga frågorna:
 							<ul>
-								<li>Vad ska vi köra idag?</li>
+								<li>Vilka ordrar ska vi köra idag?</li>
 								<li>Vad är försenat eller riskerar att bli försenat?</li>
 								<li>Var ska vi sätta personalen nu?</li>
 							</ul>
@@ -259,7 +276,7 @@
 		<div class="header">
 			<h1>OmniView ger en överblick över aktuella ordrar över flera produktionsgrupper</h1>
 		</div>
-		<div class="content-container" style="flex-direction: column; align-items: stretch; justify-content: stretch; min-height: 0; gap: 0.75rem;">
+		<div class="content-container" style="flex-direction: column; align-items: stretch; justify-content: stretch; min-height: 0; gap: 0.75rem; overflow: visible;">
 			<div class="content-text w-full" style="flex: 0 1 auto; min-width: 0;">
 				<div class="group-grid grid-cols-2" style="gap: 0.5rem 1.2rem; align-items: start;">
 					<div class="group-column min-w-0">
@@ -270,8 +287,7 @@
 								<ul>
 									<li>pågående körning</li>
 									<li>redo att köras</li>
-									<li>blockerad av saknad material</li>
-									<li>verktygsrelaterad spärr</li>
+									<li>blockerad (saknad material / verktyg)</li>
 									<li>sen order</li>
 									<li>riskerar att bli sen baserat på rest-tiden</li>
 								</ul>
@@ -283,9 +299,9 @@
 							<li>Visa vilka ordrar som redan har personal instämplad och lyfter fram de som saknar bemanning</li>
 							<li>Viktig data kan lyftas fram direkt i order-boxen
 								<ul>
-									<li>Planerad färdigdatum</li>
-									<li>Resterande tid</li>
-									<li>Namn på instämplad personal</li>
+									<li>planerad färdigdatum</li>
+									<li>resterande tid</li>
+									<li>namn på instämplad personal</li>
 								</ul>
 							</li>
 							<li>Skiftledaren får direkt en överblick över vad som är möjligt att köra utan att behöva klicka in på varje order</li>
@@ -294,7 +310,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="screenshot-shadow rounded-xl overflow-hidden bg-white" style="flex: 1; min-height: 0; width: 100%; border-radius: 10px;">
+			<div class="screenshot-shadow rounded-xl overflow-hidden bg-white" style="flex: 1; min-height: 0; width: calc(100% + 10.345%); margin-left: -5.172%; margin-right: -5.172%; border-radius: 10px;">
 				<div style="width: 100%; height: 100%; overflow: hidden; border-radius: 10px;">
 					<iframe
 						src="delflow/körplan.html"
@@ -315,107 +331,24 @@
 		<div class="header">
 			<h1>Expandera för att se alla ordrar för en produktionsgrupp</h1>
 		</div>
-		<div class="content-container" style="gap: 1.5rem; align-items: flex-start;">
-			<div class="content-text" style="flex: 1.1; min-width: 0;">
+		<div class="content-container" style="flex-direction: column; align-items: stretch; justify-content: stretch; min-height: 0; gap: 0.75rem; overflow: visible;">
+			<div class="content-text w-full" style="flex: 0 1 auto; min-width: 0;">
 				<div class="group-column">
 					<ul>
-						<li>I överblicken visas ofta de mest akuta ordrarna i raden för varje produktionsgrupp</li>
+						<li>I överblicken visas de mest brådskande ordrarna i raden för varje produktionsgrupp</li>
 						<li>Skiftledaren kan expandera raden för en vald produktionsgrupp och få hela kön – alla ordrar som hör till gruppen</li>
-						<li>Då syns både vad som körs nu, vad som står näst på tur och ordrar längre fram i tiden utan att behöva öppna detaljvy per order</li>
-						<li>Expansionen kan stängas igen så att vyn återgår till den kompakta överblicken över alla grupper</li>
+						<li>Då syns både vad som körs nu, vad som står näst på tur och ordrar längre fram i tiden</li>
 					</ul>
 				</div>
 			</div>
-			<div class="content-visual" style="flex: 0 0 39%; min-width: 0;">
-				<div class="group-column items-center" style="width: 100%;">
-					<div class="shadow-xl rounded-xl overflow-hidden bg-white flex items-center justify-center p-4" style="width: 100%;">
-						<img src="img/omniview.png" alt="OmniView – expanderad produktionsgrupp" class="max-h-full max-w-full screenshot-shadow rounded-lg">
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- OmniView - Detaljvy -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-		<div class="header">
-			<h1>Lösning - Detaljvy</h1>
-		</div>
-		<div class="content-container" style="gap: 1.5rem; align-items: flex-start;">
-			<div class="content-text" style="flex: 1; min-width: 0;">
-				<div class="group-column">
-					<div class="text-box-highlight" style="text-align: left; background-color: var(--color-darkblue);">
-						<h2 style="margin-bottom: 0.75rem;">Klick på ordern expanderar detaljvyn</h2>
-						<p>Klick på ordern expanderar detaljvyn som kan innehålla all information som man vill om ordern, exempelvis</p>
-					</div>
-				</div>
-				<div class="group-grid grid-cols-2" style="gap: 0.75rem 1.2rem;">
-					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
-						<i class="icon fas fa-cubes"></i>
-						<div class="text-box">
-							<h3>Struktur</h3>
-							<p>Alla artiklar</p>
-						</div>
-					</div>
-					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
-						<i class="icon fas fa-hourglass-half"></i>
-						<div class="text-box">
-							<h3>Operationer</h3>
-							<p>Alla operationer</p>
-						</div>
-					</div>
-					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
-						<i class="icon fas fa-industry"></i>
-						<div class="text-box">
-							<h3>Status</h3>
-							<p>Rest antal, tid</p>
-						</div>
-					</div>
-					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
-						<i class="icon fas fa-file-alt"></i>
-						<div class="text-box">
-							<h3>Planering</h3>
-							<p>Släptid</p>
-						</div>
-					</div>
-					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
-						<i class="icon fas fa-chart-bar"></i>
-						<div class="text-box">
-							<h3>Produktion</h3>
-							<p>Redan producerad antal</p>
-						</div>
-					</div>
-					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
-						<i class="icon fas fa-file-invoice"></i>
-						<div class="text-box">
-							<h3>Kundorder</h3>
-							<p>Data från kundorder: orderdatum, leveransdatum</p>
-						</div>
-					</div>
-					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
-						<i class="icon fas fa-calendar-alt"></i>
-						<div class="text-box">
-							<h3>Datum</h3>
-							<p>Planerad start- och slutdatum</p>
-						</div>
-					</div>
-					<div class="box-border-left" style="margin-right: 0; margin-bottom: 0;">
-						<i class="icon fas fa-ellipsis-h"></i>
-						<div class="text-box">
-							<h3>Övrigt</h3>
-							<p>etc.</p>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="content-visual" style="flex: 0 0 36%; min-width: 0;">
-				<div class="group-column items-center" style="width: 100%;">
-					<div class="shadow-xl rounded-xl overflow-hidden bg-white flex items-center justify-center p-4" style="width: 100%;">
-						<img src="img/omniview.png" alt="OmniView detaljvy" class="max-h-full max-w-full screenshot-shadow rounded-lg">
-					</div>
+			<div class="screenshot-shadow rounded-xl overflow-hidden bg-white" style="flex: 1; min-height: 0; width: calc(100% + 10.345%); margin-left: -5.172%; margin-right: -5.172%; border-radius: 10px;">
+				<div style="width: 100%; height: 100%; overflow: hidden; border-radius: 10px;">
+					<iframe
+						src="delflow/körplan-expanded.html"
+						title="OmniView – expanderad produktionsgrupp"
+						scrolling="yes"
+						style="width: calc(100% / 0.65); height: calc(100% / 0.65); border: 0; background: white; transform: scale(0.65); transform-origin: top left;"
+					></iframe>
 				</div>
 			</div>
 		</div>
@@ -427,7 +360,7 @@
 	<section class="slide-container">
 		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
 		<div class="header">
-			<h1>Stöder affärsregler anpassade efter hur fabriken faktiskt fungerar</h1>
+			<h1>Stöder affärsregler anpassade fabrikens faktiska arbetssätt</h1>
 		</div>
 		<div class="content-container" style="flex-direction: column;">
 			<div class="content-text w-full">
@@ -438,11 +371,10 @@
 							<ul>
 								<li>saldo på material</li>
 								<li>status på föregående operation</li>
-								<li>pågående instämpling</li>
 								<li>spärrar eller verktygsinformation</li>
 							</ul>
 						</li>
-						<li>Artiklar som inte är saldohanterade, exempelvis vissa förbrukningsartiklar, kan undantas via mappning så att de inte blockerar körbarhet i onödan</li>
+						<li>Artiklar som inte är saldohanterade, exempelvis vissa förbrukningsartiklar, kan undantas så att de inte blockerar körbarhet i onödan</li>
 						<li>Lösningen kan också ta hänsyn till undantag i operationsordning, där vissa operationer kan köras parallellt</li>
 					</ul>
 				</div>
@@ -696,54 +628,169 @@
 	</section>
 
 	<!----------------------------------------------------------------------------->
-	<!-- Sammanfattning -->
+	<!-- Förutsättningar -->
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
 		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
 		<div class="header">
-			<h1>Sammanfattning</h1>
+			<h1>Hur lösningarna tillhandahålls och förutsättningar</h1>
 		</div>
-		<div class="content-container" style="flex-direction: column;">
+		<div class="content-container" style="align-items: stretch;">
 			<div class="content-text w-full">
-				<div class="group-column">
-					<p>Diskuterat hur Digital Edges lösningar och expertis kan användas i flera delar av Linde Maskiners tillverkningskedja.</p>
+				<div class="group-column" style="gap: 0.9rem;">
+					<div class="box-border-left">
+						<i class="icon fas fa-plug"></i>
+						<div class="text-box">
+							<p>Åtkomst till Monitors API krävs för att lösningarna ska integreras med Monitor.</p>
+						</div>
+					</div>
+					<div class="box-border-left">
+						<i class="icon fas fa-database"></i>
+						<div class="text-box">
+							<p>Finns det möjlighet till databaskoppling via ODBC så är det fördelaktigt, men inte ett krav.</p>
+						</div>
+					</div>
+					<div class="box-border-left">
+						<i class="icon fas fa-cloud"></i>
+						<div class="text-box">
+							<p>Lösningarna driftas och underhålls via Digital Edges molntjänst.</p>
+						</div>
+					</div>
+					<div class="box-border-left">
+						<i class="icon fas fa-users"></i>
+						<div class="text-box">
+							<p>Ingen begränsning på antal användare, datorer eller skärmar.</p>
+						</div>
+					</div>
+					<div class="box-border-left">
+						<i class="icon fas fa-desktop"></i>
+						<div class="text-box">
+							<p>För lösningen "Skärmar i fabriken" stöds upp till 5 olika vyer.</p>
+						</div>
+					</div>
 				</div>
+			</div>
+		</div>
+	</section>
 
-				<div class="group-row" style="flex-wrap: nowrap; gap: 1.5rem; align-items: flex-start;">
-
-					<div class="group-column flex-1 items-center text-center">
-						<h3 style="margin-bottom: 1rem;">1. OmniView</h3>
-						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
-							<img src="img/omniview.png" alt="OmniView" class="max-h-full max-w-full screenshot-shadow rounded-lg">
+	<!----------------------------------------------------------------------------->
+	<!-- Tidsplan -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Tidsplan</h1>
+		</div>
+		<div class="content-container" style="align-items: stretch;">
+			<div class="content-text w-full">
+				<div class="group-column" style="gap: 0.9rem;">
+					<div class="box-border-left">
+						<i class="icon fas fa-user-cog"></i>
+						<div class="text-box">
+							<p>Tar gärna kontakt med IT-ansvarig så fort som möjligt. Koppling till Monitor, nätverkskonfiguration etc. kan dra ut på tiden.</p>
 						</div>
-						<p class="mt-4">Realtidsöversikt över ordrar på operationsnivå, ställ frågor mha AI</p>
 					</div>
-
-					<div class="group-column flex-1 items-center text-center">
-						<h3 style="margin-bottom: 1rem;">2. Skärmar i fabriken</h3>
-						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
-							<img src="img/screen_summary.png" alt="Screen Summary" class="max-h-full max-w-full screenshot-shadow rounded-lg">
+					<div class="box-border-left">
+						<i class="icon fas fa-hourglass-start"></i>
+						<div class="text-box">
+							<p>Ca 8 veckors implementationstid från att vi får tillgång till Monitors API tills att första lösningen kan vara på plats.</p>
 						</div>
-						<p class="mt-4">Skärmar i fabrik för att öka produktiviteten</p>
 					</div>
-
-					<div class="group-column flex-1 items-center text-center">
-						<h3 style="margin-bottom: 1rem;">3. Digitala Rekvisitioner</h3>
-						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
-							<img src="img/truck.png" alt="Digitala Rekvisitioner" style="max-height: 88%; width: auto;" class="max-w-full screenshot-shadow rounded-lg">
+					<div class="box-border-left">
+						<i class="icon fas fa-layer-group"></i>
+						<div class="text-box">
+							<p>Därefter ca 6 veckors implementationstid för varje ny lösning.</p>
 						</div>
-						<p class="mt-4">Digitala avrop på material till truckförare</p>
+					</div>
+					<div class="box-border-left">
+						<i class="icon fas fa-pencil-ruler"></i>
+						<div class="text-box">
+							<p>Bilderna i denna presentation är en utgångspunkt. Slutgiltig utformning bestäms under projektets första två veckor.</p>
+						</div>
+					</div>
+					<div class="box-border-left">
+						<i class="icon fas fa-vial"></i>
+						<div class="text-box">
+							<p>Efter att en lösning lanseras inleds en testperiod på 3 veckor där Linde Maskiner kan komma med feedback.</p>
+						</div>
 					</div>
 				</div>
+			</div>
+		</div>
+	</section>
 
-				<div class="group-column">
+	<!----------------------------------------------------------------------------->
+	<!-- Budget -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Budget</h1>
+		</div>
+		<div class="content-container" style="flex-direction: column; align-items: stretch; gap: 1.5rem;">
+			<div class="group-row" style="gap: 1.5rem; align-items: stretch;">
+				<div class="content-text" style="flex: 1; min-width: 0;">
+					<div class="text-box-highlight" style="height: 100%; display: flex; flex-direction: column;">
+						<h2 style="margin-bottom: 0.6rem;">Installationsavgift per lösning: 50 tkr</h2>
+						<p style="margin-top: auto;">Finansierar utvecklingsarbetet avseende anpassningar samt arbetet vi nedlägger för installation och framdrift i allmänhet.</p>
+					</div>
+				</div>
+				<div class="content-text" style="flex: 1; min-width: 0;">
 					<div class="text-box-highlight">
-						<h2>
-							<i class="fas fa-comments" style="margin-right: 10px;"></i>
-							Diskussion och frågor?
-						</h2>
+						<h2 style="margin-bottom: 0.6rem;">Baslicensavgift inkl. en lösning: 5 tkr / månad</h2>
+						<p>Därefter ytterligare 1 tkr / månad för varje extra lösning.</p>
+						<p style="margin-top: 0.6rem;">Finansierar drift och löpande tillgång till systemet, och all nödvändig licens till mjukvaran.</p>
 					</div>
 				</div>
+			</div>
+			<div class="content-text w-full">
+				<div class="group-row" style="gap: 1.5rem; align-items: stretch;">
+					<div class="box-border-left" style="flex: 1;">
+						<i class="icon fas fa-microchip"></i>
+						<div class="text-box">
+							<p>Kostnader för eventuell hårdvara ingår inte i priset.</p>
+						</div>
+					</div>
+					<div class="box-border-left" style="flex: 1;">
+						<i class="icon fas fa-file-invoice-dollar"></i>
+						<div class="text-box">
+							<p>Alla priser anges exkl. moms.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<p style="position: absolute; bottom: 2.5%; left: 4.7%; margin: 0; font-size: 0.85rem; color: var(--color-gray);">Priserna är giltiga till 2026-05-31</p>
+	</section>
+	<!----------------------------------------------------------------------------->
+	<!-- Chapter: Thank you and contact -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<div class="chapter-container" style="background-color: var(--color-red);">
+			<img src="../img/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+			<h1>Vi ser fram emot ett bra samarbete!</h1>
+			<div class="content-container" style="align-self: stretch;">
+				<div class="content-text" style="color: var(--color-white);">
+					<div style="width: 100%; text-align: center;">
+						<p style="margin: 0; text-align: center;">
+							Vid frågor och funderingar, vänligen kontakta:
+							<br/>
+							<br/>Kerry Zhang
+							<br/><u><a href="mailto:kerry@digitaledge.se">kerry@digitaledge.se</a></u>
+							<br/>+46 73 763 37 21
+						</p>
+					</div>
+				</div>
+			</div>
+			<!-- Background image -->
+			<div class="absolute inset-0 z-0 overflow-hidden">
+				<img
+					src="../img/hands.png"
+					class="absolute opacity-50
+						top-[20%] left-[30%] opacity-60
+						w-[900px] shadow_custom"
+					style="transform: scaleX(-1);"
+					>
 			</div>
 		</div>
 	</section>
