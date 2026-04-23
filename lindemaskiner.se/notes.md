@@ -158,13 +158,32 @@ table should have columns:
 * Artiklar som inte är saldohanterade, exempelvis vissa förbrukningsartiklar, kan undantas via mappning så att de inte blockerar körbarhet i onödan
 * Lösningen kan också ta hänsyn till undantag i operationsordning, där vissa operationer kan köras parallellt
 
+# Hur lösningarna tillhandahålls och förutsättningar
 
+* Åtkomst till Monitors API krävs för att lösningarna ska integreras med Monitor
+* Finns det möjlighet till databas-koppling via ODBC så är det fördelaktigt, men inte ett krav
+* Lösningarna driftas och underhålls via Digital Edges molntjänst
+* Ingen begränsning på antal användare, datorer eller skärmar
+* För lösningen "Skärmar i fabriken" stöds upp till 5 olika vyer
 
+# Tidslinje
 
+* Tar gärna kontakt med IT-ansvarig så fort som möjligt, koppling till Monitor, nätverkskonfiguration etc. kan dra ut på tiden
+* Ca 8 veckors implementationstid från att vi får tillgång till Monitors API tills att första lösningen kan vara på plats
+* Därefter ca 6 veckors implementationstid för varje ny lösning
+* Bilderna i denna presentation kan ses som förslag - slutgiltig utformning bestäms under projektets första två veckor
+* Efter en lösning lanseras inleds en testperiod på 3 veckor där Linde Maskiner kan komma med feedback
 
+# Budget
 
+* 50 tkr startarvode per lösning
+    * Finansierar utvecklingsarbetet avseende anpassningar samt arbetet vi nedlägger för installation och framdrift i allmänhet
+* Baslicensavgift inkl en lösning: 5 tkr / månad
+    * Därefter ytterligare 1 tkr / månad för varje extra lösning
+    * Finansierar drift och löpande tillgång till systemet, och all nödvändig licens till mjukvaran
 
-
+* Kostnader för eventuell hårdvara ingår inte i priset
+* Alla priser anges exkl moms
 
 
 
