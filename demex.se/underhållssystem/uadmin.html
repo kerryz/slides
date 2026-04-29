@@ -1,0 +1,374 @@
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="/static/tailwind.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .peer\/photos:checked~.peer-checked\/photos\:font-bold {
+            font-weight: 700;
+        }
+
+        .peer\/checklists:checked~.peer-checked\/checklists\:font-bold {
+            font-weight: 700;
+        }
+
+        .peer\/trace:checked~.peer-checked\/trace\:font-bold {
+            font-weight: 700;
+        }
+
+        .peer\/uadmin:checked~.peer-checked\/uadmin\:font-bold {
+            font-weight: 700;
+        }
+
+        .peer\/admin:checked~.peer-checked\/admin\:font-bold {
+            font-weight: 700;
+        }
+    </style>
+    <style>
+        .peer\/admin\/refims:checked~.peer-checked\/admin\/refims\:font-bold {
+            font-weight: 700;
+        }
+
+        .peer\/admin\/uprefims:checked~.peer-checked\/admin\/uprefims\:font-bold {
+            font-weight: 700;
+        }
+
+        .peer\/admin\/upphotos:checked~.peer-checked\/admin\/upphotos\:font-bold {
+            font-weight: 700;
+        }
+
+        .peer\/admin\/swvs:checked~.peer-checked\/admin\/swvs\:font-bold {
+            font-weight: 700;
+        }
+
+        .peer\/admin\/batchstops:checked~.peer-checked\/admin\/batchstops\:font-bold {
+            font-weight: 700;
+        }
+
+        .peer\/admin\/motds:checked~.peer-checked\/admin\/motds\:font-bold {
+            font-weight: 700;
+        }
+    </style>
+    <style>
+        .htmx-indicator {
+            opacity: 0
+        }
+
+        .htmx-request .htmx-indicator {
+            opacity: 1;
+            transition: opacity 200ms ease-in;
+        }
+
+        .htmx-request.htmx-indicator {
+            opacity: 1;
+            transition: opacity 200ms ease-in;
+        }
+    </style>
+</head>
+
+<body hx-ext="response-targets">
+    <div class="h-screen max-h-screen w-full overflow-hidden flex flex-col">
+        <header class="
+                flex-0 w-full 
+                border-b border-neutral-200
+                bg-gradient-to-b from-neutral-100 via-white to-white
+                px-4 pt-3 pb-2
+            ">
+            <div class="relative flex items-center justify-end min-h-[2.25rem]">
+                <span class="absolute left-1/2 -translate-x-1/2 font-bold text-neutral-800 select-none">Users</span>
+                <div class="flex items-center">
+                    <p class="text-neutral-700 bg-neutral-50 border border-r-0 border-neutral-200 rounded-l-full pl-4 pr-3 py-1">test.admin</p>
+                    <button hx-delete="/sessions" class="font-bold text-neutral-700 rounded-r-full pl-3 pr-4 py-1 border border-neutral-200 bg-neutral-100">Log out</button>
+                </div>
+            </div>
+        </header>
+        <main class="
+                w-full flex-grow
+                overflow-hidden min-h-0">
+            <div id="tab-main" class="h-full w-full min-h-0">
+                <div class="h-full w-full min-h-0 flex">
+                    <section class="flex-initial flex-shrink-0 h-full bg-neutral-300 p-1">
+                        <div id="master" class="
+                w-96
+                max-h-full h-full min-h-0 overflow-hidden
+                bg-neutral-200
+                flex flex-col gap-4
+            ">
+                            <div class="flex-1 h-0 min-h-0 flex flex-col">
+                                <section class="flex-1 h-0 flex flex-col min-h-0">
+                                    <header class="
+                            flex-0 w-full px-4 py-2 border-b border-neutral-100
+                            bg-gradient-to-b from-transparent to-neutral-300
+                        ">
+                                        <h3 class="font-bold text-neutral-800">Existing users</h3>
+                                    </header>
+                                    <div class="flex-1 h-0 flex flex-col min-h-0 p-4 space-y-4 overflow-hidden">
+                                        <ul class="flex-1 h-0 min-h-0 w-full border-l-2 border-neutral-400 shadow overflow-y-auto w-96" id="users-list">
+                                            <li hx-get="/uadmin/users/erik.andersson" hx-target="#detail" class="px-4 py-2 cursor-pointer odd:bg-white even:bg-neutral-50 w-full flex justify-between space-x-4">
+                                                <p class="truncate">erik.andersson</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/lina.bergstrand" hx-target="#detail" class="
+                        px-4 py-2 cursor-pointer
+                        odd:bg-white even:bg-neutral-50
+                        w-full
+                        flex justify-between space-x-4
+                    ">
+                                                <p class="truncate">lina.bergstrand</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/markus.carlsson" hx-target="#detail" class="px-4 py-2 cursor-pointer odd:bg-white even:bg-neutral-50 w-full flex justify-between space-x-4">
+                                                <p class="truncate">markus.carlsson</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/sofia.dahlquist" hx-target="#detail" class="px-4 py-2 cursor-pointer odd:bg-white even:bg-neutral-50 w-full flex justify-between space-x-4">
+                                                <p class="truncate">sofia.dahlquist</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/jonas.eriksson" hx-target="#detail" class="
+                        px-4 py-2 cursor-pointer
+                        odd:bg-white even:bg-neutral-50
+                        w-full
+                        flex justify-between space-x-4
+                    ">
+                                                <p class="truncate">jonas.eriksson</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/peter.flink" hx-target="#detail" class="px-4 py-2 cursor-pointer odd:bg-white even:bg-neutral-50 w-full flex justify-between space-x-4">
+                                                <p class="truncate">peter.flink</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/emma.gustafsson" hx-target="#detail" class="
+                        px-4 py-2 cursor-pointer
+                        odd:bg-white even:bg-neutral-50
+                        w-full
+                        flex justify-between space-x-4
+                    ">
+                                                <p class="truncate">emma.gustafsson</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/anders.haglund" hx-target="#detail" class="
+                        px-4 py-2 cursor-pointer
+                        odd:bg-white even:bg-neutral-50
+                        w-full
+                        flex justify-between space-x-4
+                    ">
+                                                <p class="truncate">anders.haglund</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/sara.ibrahim" hx-target="#detail" class="
+                        px-4 py-2 cursor-pointer
+                        odd:bg-white even:bg-neutral-50
+                        w-full
+                        flex justify-between space-x-4
+                    ">
+                                                <p class="truncate">sara.ibrahim</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/per.jansson" hx-target="#detail" class="
+                        px-4 py-2 cursor-pointer
+                        odd:bg-white even:bg-neutral-50
+                        w-full
+                        flex justify-between space-x-4
+                    ">
+                                                <p class="truncate">per.jansson</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/nadia.khalil" hx-target="#detail" class="
+                        px-4 py-2 cursor-pointer
+                        odd:bg-white even:bg-neutral-50
+                        w-full
+                        flex justify-between space-x-4
+                    ">
+                                                <p class="truncate">nadia.khalil</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/klas.lundqvist" hx-target="#detail" class="
+                        px-4 py-2 cursor-pointer
+                        odd:bg-white even:bg-neutral-50
+                        w-full
+                        flex justify-between space-x-4
+                    ">
+                                                <p class="truncate">klas.lundqvist</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/ida.nilsson" hx-target="#detail" class="px-4 py-2 cursor-pointer odd:bg-white even:bg-neutral-50 w-full flex justify-between space-x-4">
+                                                <p class="truncate">ida.nilsson</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/magnus.oberg" hx-target="#detail" class="px-4 py-2 cursor-pointer odd:bg-white even:bg-neutral-50 w-full flex justify-between space-x-4">
+                                                <p class="truncate">magnus.oberg</p>
+                                            </li>
+                                            <li hx-get="/uadmin/users/majken.vikstrom" hx-target="#detail" class="px-4 py-2 cursor-pointer odd:bg-white even:bg-neutral-50 w-full flex justify-between space-x-4">
+                                                <p class="truncate">majken.vikstrom</p>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </section>
+                            </div>
+                            <div class="shrink-0">
+                                <form class="flex flex-col space-y-2 max-w-lg" hx-swap="outerHTML" hx-post="/uadmin/users/">
+                                    <section class="bg-white shadow border border-neutral-200">
+                                        <header class="w-full px-4 py-2 bg-white border-b border-neutral-100">
+                                            <h3 class="font-bold text-neutral-800">Add user</h3>
+                                        </header>
+                                        <div class="p-4 space-y-4 bg-gradient-to-b from-neutral-50 via-white to-white"><label for="new-username" class="space-y-1">
+                                                <p>Enter username:</p><input type="text" name="username" id="new-username" class="border border-neutral-300 w-full shadow-inner">
+                                            </label>
+                                            <p class="text-sm">Password and everything else can be set after the user has been added</p>
+                                            <div class="flex justify-end"><button type="submit" class="rounded shadow border px-4 py-2 bg-neutral-100 font-bold">Add user</button></div>
+                                        </div>
+                                    </section>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="flex-grow w-full h-full">
+                        <div id="detail" class="flex-grow w-full h-full overflow-y-scroll p-4 space-y-4">
+                            <section class="m-2">
+                                <header class="w-full px-4 py-2 border-b border-neutral-100">
+                                    <h3 class="font-bold text-neutral-800">Properties</h3>
+                                </header>
+                                <div class="p-4 space-y-4 overflow-y-scroll">
+                                    <p>Some values can be modified. Changes must be applied to take effect, typically on next login.</p>
+                                    <div class="w-full space-y-4">
+                                        <div class="flex items-start space-x-2">
+                                            <div class="w-1/6">
+                                                <p class="font-bold text-right p-2 text-neutral-700">Username</p>
+                                            </div>
+                                            <div class="w-5/6">
+                                                <div class="space-y-2"><input type="text" name="value" disabled="" class="border border-neutral-200 font-bold p-2 w-full bg-inherit focus:bg-white" value="erik.andersson">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <section class="bg-white shadow border border-neutral-200">
+                                <header class="w-full px-4 py-2 bg-white border-b border-neutral-100">
+                                    <h3 class="font-bold text-neutral-800">Privileges</h3>
+                                </header>
+                                <div class="p-4 space-y-4 bg-gradient-to-b from-neutral-50 via-white to-white">
+                                    <p>Each granted privilege allows some specific access and/or actions. Changes will take effect the next time the user logs in.</p>
+                                    <table class="w-full border-separate border border-neutral-300 table-fixed">
+                                        <tbody>
+                                            <tr class="bg-neutral-50">
+                                                <th class="text-neutral-700 text-left px-2 py-1 font-bold w-4/6">Description</th>
+                                                <th class="text-neutral-700 text-left px-2 py-1 w-1/6">System name</th>
+                                                <th class="text-neutral-700 text-left px-2 py-1 font-bold w-1/6">Granted? </th>
+                                            </tr>
+                                            <tr hx-ext="response-targets">
+                                                <td class="px-2 py-1 border border-neutral-200">Log in to the maintenance module</td>
+                                                <td class="font-mono text-sm px-2 py-1 border border-neutral-200">underhåll.login</td>
+                                                <td class="px-2 py-1 pr-1 border border-neutral-200 ">
+                                                    <div class="flex items-center justify-between space-x-4">
+                                                        <p class="text-green-700 font-bold">Yes</p><button class="rounded shadow border px-2 py-1 bg-neutral w-32 bg-neutral-100 font-bold" name="revoke" value="underhåll.login" hx-post="/uadmin/users/erik.andersson/grants" hx-target="closest tr" hx-target-error="closest tr" hx-swap="outerHTML">Revoke</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr hx-ext="response-targets">
+                                                <td class="px-2 py-1 border border-neutral-200">Administer the maintenance module</td>
+                                                <td class="font-mono text-sm px-2 py-1 border border-neutral-200">underhåll.admin</td>
+                                                <td class="px-2 py-1 pr-1 border border-neutral-200 ">
+                                                    <div class="flex items-center justify-between space-x-4">
+                                                        <p class="text-red-700 font-bold">No</p><button class="rounded shadow border px-2 py-1 bg-neutral w-32 bg-neutral-100 font-bold" name="grant" value="underhåll.admin" hx-post="/uadmin/users/erik.andersson/grants" hx-target="closest tr" hx-target-error="closest tr" hx-swap="outerHTML">Grant</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr hx-ext="response-targets">
+                                                <td class="px-2 py-1 border border-neutral-200">Delete maintenance records</td>
+                                                <td class="font-mono text-sm px-2 py-1 border border-neutral-200">underhåll.delete</td>
+                                                <td class="px-2 py-1 pr-1 border border-neutral-200 ">
+                                                    <div class="flex items-center justify-between space-x-4">
+                                                        <p class="text-red-700 font-bold">No</p><button class="rounded shadow border px-2 py-1 bg-neutral w-32 bg-neutral-100 font-bold" name="grant" value="underhåll.delete" hx-post="/uadmin/users/erik.andersson/grants" hx-target="closest tr" hx-target-error="closest tr" hx-swap="outerHTML">Grant</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr hx-ext="response-targets">
+                                                <td class="px-2 py-1 border border-neutral-200">Assign or reassign work orders to other users</td>
+                                                <td class="font-mono text-sm px-2 py-1 border border-neutral-200">underhåll.assign</td>
+                                                <td class="px-2 py-1 pr-1 border border-neutral-200 ">
+                                                    <div class="flex items-center justify-between space-x-4">
+                                                        <p class="text-red-700 font-bold">No</p><button class="rounded shadow border px-2 py-1 bg-neutral w-32 bg-neutral-100 font-bold" name="grant" value="underhåll.assignothers" hx-post="/uadmin/users/erik.andersson/grants" hx-target="closest tr" hx-target-error="closest tr" hx-swap="outerHTML">Grant</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr hx-ext="response-targets">
+                                                <td class="px-2 py-1 border border-neutral-200">Log in and use the Plock app on mobile app</td>
+                                                <td class="font-mono text-sm px-2 py-1 border border-neutral-200">plockapp.login</td>
+                                                <td class="px-2 py-1 pr-1 border border-neutral-200 ">
+                                                    <div class="flex items-center justify-between space-x-4">
+                                                        <p class="text-green-700 font-bold">Yes</p><button class="rounded shadow border px-2 py-1 bg-neutral w-32 bg-neutral-100 font-bold" name="revoke" value="plockapp.login" hx-post="/uadmin/users/erik.andersson/grants" hx-target="closest tr" hx-target-error="closest tr" hx-swap="outerHTML">Revoke</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr hx-ext="response-targets">
+                                                <td class="px-2 py-1 border border-neutral-200">Use the web backoffice with image search</td>
+                                                <td class="font-mono text-sm px-2 py-1 border border-neutral-200">plock.login</td>
+                                                <td class="px-2 py-1 pr-1 border border-neutral-200 ">
+                                                    <div class="flex items-center justify-between space-x-4">
+                                                        <p class="text-green-700 font-bold">Yes</p><button class="rounded shadow border px-2 py-1 bg-neutral w-32 bg-neutral-100 font-bold" name="revoke" value="plock.login" hx-post="/uadmin/users/erik.andersson/grants" hx-target="closest tr" hx-target-error="closest tr" hx-swap="outerHTML">Revoke</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr hx-ext="response-targets">
+                                                <td class="px-2 py-1 border border-neutral-200">See photos submitted by any user, not just their own photos</td>
+                                                <td class="font-mono text-sm px-2 py-1 border border-neutral-200">plock.seeall</td>
+                                                <td class="px-2 py-1 pr-1 border border-neutral-200 ">
+                                                    <div class="flex items-center justify-between space-x-4">
+                                                        <p class="text-green-700 font-bold">Yes</p><button class="rounded shadow border px-2 py-1 bg-neutral w-32 bg-neutral-100 font-bold" name="revoke" value="plock.seeall" hx-post="/uadmin/users/erik.andersson/grants" hx-target="closest tr" hx-target-error="closest tr" hx-swap="outerHTML">Revoke</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr hx-ext="response-targets">
+                                                <td class="px-2 py-1 border border-neutral-200">Delete submitted photos</td>
+                                                <td class="font-mono text-sm px-2 py-1 border border-neutral-200">plock.delete</td>
+                                                <td class="px-2 py-1 pr-1 border border-neutral-200 ">
+                                                    <div class="flex items-center justify-between space-x-4">
+                                                        <p class="text-red-700 font-bold">No</p><button class="rounded shadow border px-2 py-1 bg-neutral w-32 bg-neutral-100 font-bold" name="grant" value="plock.delete" hx-post="/uadmin/users/erik.andersson/grants" hx-target="closest tr" hx-target-error="closest tr" hx-swap="outerHTML">Grant</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr hx-ext="response-targets">
+                                                <td class="px-2 py-1 border border-neutral-200">Manage users, set passwords, add new users et.c.</td>
+                                                <td class="font-mono text-sm px-2 py-1 border border-neutral-200">uadmin</td>
+                                                <td class="px-2 py-1 pr-1 border border-neutral-200 ">
+                                                    <div class="flex items-center justify-between space-x-4">
+                                                        <p class="text-red-700 font-bold">No</p><button class="rounded shadow border px-2 py-1 bg-neutral w-32 bg-neutral-100 font-bold" name="grant" value="uadmin" hx-post="/uadmin/users/erik.andersson/grants" hx-target="closest tr" hx-target-error="closest tr" hx-swap="outerHTML">Grant</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr hx-ext="response-targets">
+                                                <td class="px-2 py-1 border border-neutral-200">Admin tab in backoffice</td>
+                                                <td class="font-mono text-sm px-2 py-1 border border-neutral-200">plock.admin</td>
+                                                <td class="px-2 py-1 pr-1 border border-neutral-200 ">
+                                                    <div class="flex items-center justify-between space-x-4">
+                                                        <p class="text-red-700 font-bold">No</p><button class="rounded shadow border px-2 py-1 bg-neutral w-32 bg-neutral-100 font-bold" name="grant" value="plock.admin" hx-post="/uadmin/users/erik.andersson/grants" hx-target="closest tr" hx-target-error="closest tr" hx-swap="outerHTML">Grant</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr hx-ext="response-targets">
+                                                <td class="px-2 py-1 border border-neutral-200">Administrate reference images</td>
+                                                <td class="font-mono text-sm px-2 py-1 border border-neutral-200">plock.adminrefim</td>
+                                                <td class="px-2 py-1 pr-1 border border-neutral-200 ">
+                                                    <div class="flex items-center justify-between space-x-4">
+                                                        <p class="text-red-700 font-bold">No</p><button class="rounded shadow border px-2 py-1 bg-neutral w-32 bg-neutral-100 font-bold" name="grant" value="plock.adminrefim" hx-post="/uadmin/users/erik.andersson/grants" hx-target="closest tr" hx-target-error="closest tr" hx-swap="outerHTML">Grant</button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </section>
+                            <section class="bg-white shadow border border-neutral-200 w-1/2 max-w-lg">
+                                <header class="w-full px-4 py-2 bg-white border-b border-neutral-100">
+                                    <h3 class="font-bold text-neutral-800">Set password</h3>
+                                </header>
+                                <div class="p-4 space-y-4 bg-gradient-to-b from-neutral-50 via-white to-white">
+                                    <form id="edit-user-password" hx-put="/uadmin/users/erik.andersson" hx-swap="outerHTML" class="flex flex-col space-y-2"><label for="new-password" class="space-y-1">
+                                            <p>Enter new password for erik.andersson:</p><input type="text" id="new-password" name="password" class="w-full border border-neutral-300 shadow-inner">
+                                            <p class="text-sm">Once set, the password won't be displayed again</p>
+                                        </label>
+                                        <div class="flex justify-end"><button type="submit" class="rounded shadow border px-4 py-2 bg-neutral-100 font-bold">Set password</button></div>
+                                    </form>
+                                    <div class="flex"><button hx-delete="/uadmin/users/erik.andersson" hx-target="#edit-user-password" hx-swap="outerHTML" class="rounded shadow border px-4 py-2 bg-red-100 text-red-800 font-bold">Delete user </button></div>
+                                    <p class="text-sm">Once deleted, user will not be able to log in. The user will disappear from this list. But you can re-add the same username if you change your mind.</p>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

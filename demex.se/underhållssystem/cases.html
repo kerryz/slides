@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ärendeöversikt</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<style>
+		body {
+			font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+		}
+
+		.cases-grid {
+			display: grid;
+			grid-template-columns: 3rem minmax(13rem, 1.4fr) minmax(8rem, 0.9fr) minmax(12rem, 1fr) minmax(8rem, 0.8fr) minmax(7rem, 0.7fr) minmax(8rem, 0.75fr) minmax(8rem, 0.8fr) minmax(7rem, 0.7fr) minmax(8rem, 0.8fr) minmax(7rem, 0.7fr);
+			min-width: 84rem;
+		}
+
+		.case-header-cell {
+			min-width: 0;
+			border-right: 1px solid rgb(82 82 82);
+			background: rgb(64 64 64);
+			color: white;
+			font-size: 0.75rem;
+			font-weight: 600;
+			letter-spacing: 0.03em;
+			line-height: 1rem;
+			padding: 0.65rem 0.75rem;
+			text-transform: uppercase;
+		}
+
+		.case-filter-cell {
+			background: rgb(64 64 64);
+			border-right: 1px solid rgb(82 82 82);
+			border-top: 1px solid rgb(82 82 82);
+			min-width: 0;
+			padding: 0 0.45rem 0.55rem;
+		}
+
+		.case-filter-input {
+			background: rgb(82 82 82);
+			border: 1px solid rgb(115 115 115);
+			color: white;
+			font-size: 0.75rem;
+			line-height: 1rem;
+			min-width: 0;
+			outline: none;
+			padding: 0.25rem 0.4rem;
+			width: 100%;
+		}
+
+		.case-filter-input::placeholder {
+			color: rgb(212 212 212);
+		}
+
+		.case-filter-input:focus {
+			background: rgb(229 229 229);
+			color: rgb(23 23 23);
+		}
+
+		.case-cell {
+			align-items: center;
+			background: white;
+			border-bottom: 1px solid rgb(163 163 163);
+			border-right: 1px solid rgb(163 163 163);
+			display: flex;
+			min-height: 3.25rem;
+			min-width: 0;
+			padding: 0.55rem 0.75rem;
+		}
+
+		.case-row-alt .case-cell {
+			background: rgb(250 250 250);
+		}
+
+		.badge {
+			align-items: center;
+			border: 1px solid;
+			display: inline-flex;
+			font-size: 0.75rem;
+			font-weight: 700;
+			justify-content: center;
+			line-height: 1rem;
+			padding: 0.25rem 0.5rem;
+			white-space: nowrap;
+			width: 5.5rem;
+		}
+	</style>
+</head>
+<body class="h-screen w-screen overflow-hidden bg-neutral-600 text-neutral-900">
+	<div class="flex h-full min-h-0 flex-col">
+		<header class="grid flex-none grid-cols-[1fr_auto_1fr] items-center bg-neutral-900 px-3 py-2 text-white">
+			<div class="min-w-0" aria-hidden="true"></div>
+			<div class="flex items-center gap-4 text-medium tracking-tight">
+				<span class="text-neutral-400">Plock Backoffice</span>
+				<span class="font-bold text-white">Underhåll</span>
+				<span class="text-neutral-400">Utleverans</span>
+				<span class="text-neutral-400">Flakplanering</span>
+			</div>
+			<div class="flex min-w-0 justify-end">
+				<button type="button" class="inline-flex items-center gap-1.5 rounded border border-neutral-600 bg-neutral-800 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-100 hover:bg-neutral-700" aria-label="Språk: svenska" aria-haspopup="true">
+					SV
+				</button>
+			</div>
+		</header>
+
+		<div class="flex min-h-0 flex-1">
+			<aside class="flex w-44 flex-none flex-col bg-neutral-800 px-2 py-3 text-sm text-neutral-200">
+				<button type="button" class="mb-2 flex w-full items-center justify-center gap-1.5 rounded bg-yellow-400 px-3 py-2 text-sm font-semibold text-neutral-900 hover:bg-yellow-300">
+					<i class="fas fa-plus text-[0.65rem]" aria-hidden="true"></i>
+					Skapa ärende
+				</button>
+				<nav class="flex flex-col gap-1">
+					<a href="#" class="rounded bg-neutral-700 px-3 py-2 font-semibold text-yellow-300">Ärenden</a>
+					<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Tillgångar</a>
+					<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Material</a>
+					<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Inköp</a>
+					<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Dashboard</a>
+				</nav>
+			</aside>
+
+			<div class="flex min-w-0 flex-1 flex-col">
+				<main class="min-h-0 flex-1 overflow-hidden p-3">
+					<div class="h-full overflow-hidden rounded-lg border border-neutral-400 bg-neutral-600 shadow-xl">
+						<div class="overflow-auto h-full">
+							<div class="cases-grid sticky top-0 z-10">
+								<div class="case-header-cell">#</div>
+								<div class="case-header-cell">Titel</div>
+								<div class="case-header-cell">Tillgång</div>
+								<div class="case-header-cell">Material</div>
+								<div class="case-header-cell">Ärendetyp</div>
+								<div class="case-header-cell flex items-center justify-between gap-2">
+									<span class="truncate">Prioritet</span>
+									<span class="text-white">▼</span>
+								</div>
+								<div class="case-header-cell">Status</div>
+								<div class="case-header-cell">Tilldelad</div>
+								<div class="case-header-cell">Skapad</div>
+								<div class="case-header-cell">Planerad klar</div>
+								<div class="case-header-cell">Planerad tid</div>
+							</div>
+							<div class="cases-grid sticky top-[2.3rem] z-10">
+								<div class="case-filter-cell"></div>
+								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Titel" placeholder="Filter..."></div>
+								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Tillgång" placeholder="Filter..."></div>
+								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Material" placeholder="Filter..."></div>
+								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Ärendetyp" placeholder="Filter..."></div>
+								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Prioritet" placeholder="Filter..."></div>
+								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Status" placeholder="Filter..."></div>
+								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Tilldelad" placeholder="Filter..."></div>
+								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Skapad" placeholder="Filter..."></div>
+								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Planerad klar" placeholder="Filter..."></div>
+								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Planerad tid" placeholder="Filter..."></div>
+							</div>
+
+							<div class="cases-grid text-sm">
+								<div class="case-cell justify-center font-mono font-bold">1</div>
+								<div class="case-cell font-semibold">
+									<span class="truncate">Hydraulslang trasig på truck</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Truck 1</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Hydraulslang 1</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Felanmälan</span>
+								</div>
+								<div class="case-cell">
+									<span class="badge bg-red-300 text-red-900 border-red-900">Hög</span>
+								</div>
+								<div class="case-cell">
+									<span class="badge bg-red-300 text-red-900 border-red-800">Öppen</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate"></span>
+								</div>
+								<div class="case-cell font-mono text-xs">2026-04-30</div>
+								<div class="case-cell font-mono text-xs">2026-04-30</div>
+								<div class="case-cell font-mono text-xs">1 h</div>
+							</div>
+
+							<div class="cases-grid case-row-alt text-sm">
+								<div class="case-cell justify-center font-mono font-bold">2</div>
+								<div class="case-cell font-semibold">
+									<span class="truncate">Svetsdel saknar etikett</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Svetsstation</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Svetsdel</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Felanmälan</span>
+								</div>
+								<div class="case-cell">
+									<span class="badge bg-red-300 text-red-900 border-red-900">Hög</span>
+								</div>
+								<div class="case-cell">
+									<span class="badge bg-red-300 text-red-900 border-red-800">Öppen</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate"></span>
+								</div>
+								<div class="case-cell font-mono text-xs">2026-04-30</div>
+								<div class="case-cell font-mono text-xs">2026-04-30</div>
+								<div class="case-cell font-mono text-xs">30 min</div>
+							</div>
+
+							<div class="cases-grid text-sm">
+								<div class="case-cell justify-center font-mono font-bold">3</div>
+								<div class="case-cell font-semibold">
+									<span class="truncate">Veckovis underhåll truck</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Truck 2</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Hydraulslang 1, hydraulolja</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Planerad underhåll</span>
+								</div>
+								<div class="case-cell">
+									<span class="badge bg-yellow-300 text-yellow-900 border-yellow-900">Mdel</span>
+								</div>
+								<div class="case-cell">
+									<span class="badge bg-green-300 text-green-900 border-green-900">Pågående</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">erik.andersson</span>
+								</div>
+								<div class="case-cell font-mono text-xs">2026-04-29</div>
+								<div class="case-cell font-mono text-xs">2026-05-01</div>
+								<div class="case-cell font-mono text-xs">45 min</div>
+							</div>
+
+							<div class="cases-grid case-row-alt text-sm">
+								<div class="case-cell justify-center font-mono font-bold">4</div>
+								<div class="case-cell font-semibold">
+									<span class="truncate">Månadsvis underhåll kapmaskin</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Kapmaskin</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Kapskiva, smörjolja</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Planerad underhåll</span>
+								</div>
+								<div class="case-cell">
+									<span class="badge bg-green-300 text-green-900 border-green-900">Låg</span>
+								</div>
+								<div class="case-cell">
+									<span class="badge bg-green-300 text-green-900 border-green-900">Pågående</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">lina.bergstrand</span>
+								</div>
+								<div class="case-cell font-mono text-xs">2026-04-29</div>
+								<div class="case-cell font-mono text-xs">2026-05-29</div>
+								<div class="case-cell font-mono text-xs">1 h</div>
+							</div>
+						</div>
+					</div>
+				</main>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

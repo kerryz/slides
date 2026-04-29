@@ -63,14 +63,14 @@
 			<div class="content-text w-full">
 				<div class="group-column">
 					<ul>
-						<li>Få kontroll på underhållsarbetet, felanmälningar/arbetsordrar, maskiner och reservdelar i ett samlat system</li>
+						<li>Få kontroll på underhållsarbetet, felanmälningar/ärenden, maskiner och reservdelar i ett samlat system</li>
 						<li>Systemet möjliggör:
 							<ul>
 								<li>hierarkisk strukturering av företagets avdelningar och maskiner</li>
-								<li>insamling och överblick av felanmälningar/arbetsordrar</li>
+								<li>insamling och överblick av felanmälningar/ärenden</li>
 								<li>planering och schemaläggning av underhåll</li>
-								<li>fördelning av arbetsordrar till medarbetare</li>
-								<li>uppföljning av arbetsordrarnas utföranden</li>
+								<li>fördelning av ärenden till medarbetare</li>
+								<li>uppföljning av ärendenas utföranden</li>
 								<li>organisering av reservdelar</li>
 								<li>analys av vanliga fel per maskin</li>
 							</ul>
@@ -100,7 +100,7 @@
 				</div>
 				<div class="w-full screenshot-shadow" style="height: 410px; overflow: hidden; border-radius: 7px;">
 					<iframe
-						src="underhållssystem/tree.html"
+						src="underhållssystem/assets.html"
 						title="Anläggning som trädstruktur"
 						style="width: 100%; height: 100%; border: 0; background: white;"
 					></iframe>
@@ -128,7 +128,11 @@
 								<li>namn</li>
 								<li>beskrivning</li>
 								<li>artikelkod</li>
-								<li>QR-kod som går att skriva ut</li>
+								<li>QR-kod som går att skriva ut
+                                    <ul>
+                                        <li>Kan kopplas till Plock-appen för mobil utskrift</li>
+                                    </ul>
+                                </li>
 								<li>plats i trädstrukturen</li>
 								<li>kategori</li>
 								<li>märke</li>
@@ -142,8 +146,8 @@
 							</ul>
 						</li>
 						<li>QR-koden kan scannas med mobilkameran, tar en direkt till maskinen i webblösningen</li>
-						<li>Se alla öppna och historiska, och planerade arbetsordrar</li>
-						<li>Felanmälan kan skapas från maskinsidan</li>
+						<li>Se alla öppna, historiska, och planerade ärenden</li>
+						<li>Felanmälan kan skapas direkt från maskinsidan</li>
 						<li>Redigera det schemalagda, planerade underhållet</li>
 					</ul>
 				</div>
@@ -152,43 +156,50 @@
 	</section>
 
 	<!----------------------------------------------------------------------------->
-	<!-- Arbetsordrar -->
+	<!-- Ärenden -->
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
 		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
 		<div class="header">
-			<h1>Arbetsordrar</h1>
+			<h1>Ärenden</h1>
 		</div>
-		<div class="content-container" style="flex-direction: column;">
-			<div class="content-text w-full">
-				<div class="group-column">
-					<ul>
-						<li>Arbetsordrar är navet för det arbete som ska utföras</li>
-						<li>En arbetsorder kan skapas:
-							<ul>
-								<li>manuellt från startsidan</li>
-								<li>direkt från en maskin</li>
-								<li>automatiskt från ett underhållsschema</li>
-							</ul>
-						</li>
-						<li>Arbetsordern kan innehålla
-							<ul>
-								<li>ansvarig person</li>
-								<li>status</li>
-								<li>prioritet</li>
-								<li>planerat datum</li>
-								<li>kopplade reservdelar/förbrukningsmaterial</li>
-							</ul>
-						</li>
-						<li>Den kan också innehålla instruktioner, bilder och checklistor</li>
-						<li>Status gör det tydligt om jobbet är nytt, pågående, väntar på reservdel eller är klart</li>
-						<li>Historiken sparas på maskinen så att återkommande problem blir synliga</li>
-						<li>Överblickssida med alla öppna arbetsordrar med deras prioritet
-							<ul>
-								<li>Lätt att se, sortera och filtrera fram vad som behöver göras, när och vad som inte blivit gjort</li>
-							</ul>
-						</li>
-					</ul>
+		<div style="display: flex; flex: 1; flex-direction: column; min-height: 0; overflow: hidden; width: 100%;">
+			<div class="content-text w-full" style="box-sizing: border-box; flex: 0 1 auto; min-height: 0; padding: 1.6% 4.7% 1.2% 4.7%;">
+				<div class="group-row" style="display: flex; flex-wrap: nowrap; gap: 3%; align-items: flex-start; margin-bottom: 0; margin-right: 0;">
+					<div class="group-column" style="flex: 1; min-width: 0; margin-bottom: 0; margin-right: 0;">
+						<ul>
+							<li>Ärenden är navet för det arbete som ska utföras</li>
+							<li>Ett ärende kan skapas:
+								<ul>
+									<li>manuellt från startsidan</li>
+									<li>direkt från en maskin</li>
+									<li>automatiskt från ett underhållsschema</li>
+								</ul>
+							</li>
+							<li>Ärenden kan innehålla bilder, instruktioner och checklistor</li>
+						</ul>
+					</div>
+					<div class="group-column" style="flex: 1; min-width: 0; margin-bottom: 0; margin-right: 0;">
+						<ul>
+							<li>Status gör det tydligt om jobbet är nytt, pågående, väntar på reservdel eller är klart</li>
+							<li>Historiken sparas på maskinen så att återkommande problem blir synliga</li>
+							<li>Överblickssida med alla öppna ärenden med deras prioritet
+								<ul>
+									<li>Lätt att se, sortera och filtrera fram vad som behöver göras, när och vad som inte blivit gjort</li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="screenshot-shadow w-full" style="box-sizing: border-box; flex: 1 1 0; min-height: 240px; overflow: hidden; border-radius: 0;">
+				<div style="width: 100%; height: 100%; overflow: hidden;">
+					<iframe
+						src="underhållssystem/cases.html"
+						title="Ärendeöversikt"
+						scrolling="yes"
+						style="width: calc(100% / 0.65); height: calc(100% / 0.65); border: 0; background: white; transform: scale(0.65); transform-origin: top left;"
+					></iframe>
 				</div>
 			</div>
 		</div>
@@ -207,7 +218,7 @@
 				<div class="group-column">
 					<ul>
 						<li>Systemet ska stödja planerat underhåll som skapas automatiskt enligt schema</li>
-						<li>Rutiner kan läggas upp som:
+						<li>Det planerade underhållet kan läggas upp som:
 							<ul>
 								<li>dagliga</li>
 								<li>veckovisa</li>
@@ -231,14 +242,14 @@
 		<div class="header">
 			<h1>Felanmälan direkt från mobilen</h1>
 		</div>
-		<div class="content-container" style="flex-direction: column;">
-			<div class="content-text w-full">
+		<div class="content-container">
+			<div class="content-text">
 				<div class="group-column">
 					<ul>
 						<li>Operatörer och montörer ska kunna skapa felanmälan direkt från mobilen</li>
 						<li>Användaren kan ange:
 							<ul>
-								<li>vad som är trasigt</li>
+								<li>vad som är fel</li>
 								<li>vilken maskin eller reservdel det gäller</li>
 								<li>foto på felet (kan sättas till obligatoriskt)</li>
 								<li>kommentar (kan sättas till obligatoriskt)</li>
@@ -246,8 +257,26 @@
 							</ul>
 						</li>
 						<li>Foto gör det lättare att förstå problemet innan någon går ut till maskinen</li>
-						<li>Felanmälan är en arbetsorder</li>
+						<li>Felanmälan kan skapas direkt från en maskinsida och kopplas då till maskinen, eller från startsidan</li>
+						<li>Felanmälan är ett ärende</li>
 					</ul>
+				</div>
+			</div>
+			<div class="content-visual" style="align-items: flex-start; justify-content: flex-start;">
+				<div class="screenshot-shadow overflow-hidden rounded-[7px]">
+					<aside class="flex w-44 flex-none flex-col bg-neutral-800 px-2 py-3 text-sm text-neutral-200">
+						<button type="button" class="mb-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded bg-yellow-400 px-3 py-2 text-sm font-semibold text-neutral-900 hover:bg-yellow-300">
+							<i class="fas fa-plus text-[0.65rem]" aria-hidden="true"></i>
+							Skapa ärende
+						</button>
+						<nav class="flex flex-col gap-1">
+							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Ärenden</a>
+							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Tillgångar</a>
+							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Material</a>
+							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Inköp</a>
+							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Dashboard</a>
+						</nav>
+					</aside>
 				</div>
 			</div>
 		</div>
@@ -261,17 +290,34 @@
 		<div class="header">
 			<h1>Inköp och leverantörer</h1>
 		</div>
-		<div class="content-container" style="flex-direction: column;">
-			<div class="content-text w-full">
+		<div class="content-container">
+			<div class="content-text">
 				<div class="group-column">
 					<ul>
 						<li>När en reservdel eller ett förbrukningsmaterial saknas ska inköpsbehov kunna registreras</li>
 						<li>Inköp kan kopplas till maskin, reservdel och leverantör</li>
 						<li>Få bättre kontroll på vad som behöver beställas och varför</li>
 						<li>Leverantörsinformation kan sparas på reservdelen så att återbeställning går snabbare</li>
-						<li>Systemet kan visa om en arbetsorder väntar på inköp eller leverans</li>
+						<li>Systemet kan visa om ett ärende väntar på inköp eller leverans</li>
 						<li>Minskar risken att underhåll fastnar utan att någon ser orsaken</li>
 					</ul>
+				</div>
+			</div>
+			<div class="content-visual" style="align-items: flex-start; justify-content: flex-start;">
+				<div class="screenshot-shadow overflow-hidden rounded-[7px]">
+					<aside class="flex w-44 flex-none flex-col bg-neutral-800 px-2 py-3 text-sm text-neutral-200">
+						<button type="button" class="mb-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded bg-yellow-400 px-3 py-2 text-sm font-semibold text-neutral-900 hover:bg-yellow-300">
+							<i class="fas fa-plus text-[0.65rem]" aria-hidden="true"></i>
+							Skapa ärende
+						</button>
+						<nav class="flex flex-col gap-1">
+							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Ärenden</a>
+							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Tillgångar</a>
+							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Material</a>
+							<a href="#" class="rounded bg-neutral-700 px-3 py-2 font-semibold text-yellow-300">Inköp</a>
+							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Dashboard</a>
+						</nav>
+					</aside>
 				</div>
 			</div>
 		</div>
@@ -285,24 +331,42 @@
 		<div class="header">
 			<h1>Dashboard och analys</h1>
 		</div>
-		<div class="content-container" style="flex-direction: column;">
-			<div class="content-text w-full">
+		<div class="content-container">
+			<div class="content-text">
 				<div class="group-column">
 					<ul>
 						<li>Dashboarden ger en snabb lägesbild över underhållsarbetet</li>
-						<li>Den kan visa:
+						<li>Den kan exempelvis visa statistik över:
 							<ul>
-								<li>öppna arbetsordrar</li>
-								<li>försenade arbetsordrar</li>
-								<li>ej utförda dagliga rutiner</li>
-								<li>maskiner med många fel</li>
-								<li>truckar som ofta går sönder</li>
-								<li>arbetsordrar som väntar på reservdelar</li>
+								<li>öppna ärenden</li>
+								<li>försenade ärenden</li>
+								<li>ärenden som inväntar material eller reservdelar</li>
+								<li>andelden planerade mot oplanerade ärenden</li>
+								<li>schemaefterlevnad</li>
+								<li>andelen ärenden som slutförs i tid</li>
+								<li>snitttid för att slutföra ett ärende</li>
+                                <li>Vanligt förekommande fel per maskin</li>
 							</ul>
 						</li>
-						<li>Lätt att se vad som kräver åtgärd utan att leta i listor</li>
 						<li>Ledning kan följa trender och se om underhållsarbetet förbättras över tid</li>
 					</ul>
+				</div>
+			</div>
+			<div class="content-visual" style="align-items: flex-start; justify-content: flex-start;">
+				<div class="screenshot-shadow overflow-hidden rounded-[7px]">
+					<aside class="flex w-44 flex-none flex-col bg-neutral-800 px-2 py-3 text-sm text-neutral-200">
+						<button type="button" class="mb-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded bg-yellow-400 px-3 py-2 text-sm font-semibold text-neutral-900 hover:bg-yellow-300">
+							<i class="fas fa-plus text-[0.65rem]" aria-hidden="true"></i>
+							Skapa ärende
+						</button>
+						<nav class="flex flex-col gap-1">
+							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Ärenden</a>
+							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Tillgångar</a>
+							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Material</a>
+							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Inköp</a>
+							<a href="#" class="rounded bg-neutral-700 px-3 py-2 font-semibold text-yellow-300">Dashboard</a>
+						</nav>
+					</aside>
 				</div>
 			</div>
 		</div>
@@ -347,7 +411,7 @@
 		<div class="header">
 			<h1>Användare</h1>
 		</div>
-		<div class="content-container" style="flex-direction: column;">
+		<div class="content-container" style="flex-direction: column; min-height: 0;">
 			<div class="content-text w-full">
 				<div class="group-column">
 					<ul>
@@ -355,6 +419,19 @@
 						<li>Alla medarbetare kan få en egen användare, vilket förbättrar spårbarheten</li>
 						<li>Användare och behörigheter kan administreras genom samma gränssnitt som för Plock-appen</li>
 					</ul>
+				</div>
+			</div>
+			<div
+				class="screenshot-shadow rounded-xl overflow-hidden bg-white"
+				style="flex: 0 0 70%; width: 97%; max-width: 1240px; margin-top: 2rem; margin-bottom: 0.35rem; align-self: center;"
+			>
+				<div style="width: 100%; height: 100%; overflow: hidden; border-radius: 10px;">
+					<iframe
+						src="underhållssystem/uadmin.html"
+						title="Användare och behörigheter"
+						scrolling="yes"
+						style="width: calc(100% / 0.65); height: calc(100% / 0.65); border: 0; background: white; transform: scale(0.65); transform-origin: top left;"
+					></iframe>
 				</div>
 			</div>
 		</div>
@@ -375,10 +452,17 @@
 						<li>Plock-appen har ett webbgränssnitt för att se tagna foton kopplade till ordrar</li>
 						<li>Underhållssystemet kommer att finnas i samma system</li>
 						<li>Även framtida projekt som disktueras, som utleveransplanering och flakplanering finns i samma system</li>
-						<li>Synergieffekter med att ha allt samlat</li>
+						<li>Synergieffekter med att ha alla moduler samlade i ett system</li>
 					</ul>
 				</div>
 			</div>
+            <div class="w-full screenshot-shadow" style="height: 410px; overflow: hidden; border-radius: 7px;">
+                <iframe
+                    src="underhållssystem/assets.html"
+                    title="Anläggning som trädstruktur"
+                    style="width: 100%; height: 100%; border: 0; background: white;"
+                ></iframe>
+            </div>
 		</div>
 	</section>
 
@@ -401,6 +485,7 @@
 				<div class="content-text" style="flex: 1; min-width: 0;">
 					<div class="text-box-highlight">
 						<h2 style="margin-bottom: 0.6rem;">Månadsarvode: 1 tkr </h2>
+                        <p style="margin-bottom: 0.6rem;">Ingen gräns på antal användare.</p>
 						<p style="margin-top: 0.6rem;">Finansierar drift och löpande tillgång till systemet, och all nödvändig licens till mjukvaran.</p>
 					</div>
 				</div>
