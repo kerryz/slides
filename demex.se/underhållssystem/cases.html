@@ -13,8 +13,8 @@
 
 		.cases-grid {
 			display: grid;
-			grid-template-columns: 3rem minmax(13rem, 1.4fr) minmax(8rem, 0.9fr) minmax(12rem, 1fr) minmax(8rem, 0.8fr) minmax(7rem, 0.7fr) minmax(8rem, 0.75fr) minmax(8rem, 0.8fr) minmax(7rem, 0.7fr) minmax(8rem, 0.8fr) minmax(7rem, 0.7fr);
-			min-width: 84rem;
+			grid-template-columns: 3rem minmax(13rem, 1.4fr) minmax(7.5rem, 0.75fr) minmax(8rem, 0.9fr) minmax(12rem, 1fr) minmax(8rem, 0.8fr) minmax(7rem, 0.7fr) minmax(8rem, 0.75fr) minmax(8rem, 0.8fr) minmax(7rem, 0.7fr) minmax(8rem, 0.8fr) minmax(7rem, 0.7fr);
+			min-width: 92rem;
 		}
 
 		.case-header-cell {
@@ -115,7 +115,6 @@
 					<a href="#" class="rounded bg-neutral-700 px-3 py-2 font-semibold text-yellow-300">Ärenden</a>
 					<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Tillgångar</a>
 					<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Material</a>
-					<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Inköp</a>
 					<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Dashboard</a>
 				</nav>
 			</aside>
@@ -127,6 +126,7 @@
 							<div class="cases-grid sticky top-0 z-10">
 								<div class="case-header-cell">#</div>
 								<div class="case-header-cell">Titel</div>
+								<div class="case-header-cell">Avdelning</div>
 								<div class="case-header-cell">Tillgång</div>
 								<div class="case-header-cell">Material</div>
 								<div class="case-header-cell">Ärendetyp</div>
@@ -143,6 +143,7 @@
 							<div class="cases-grid sticky top-[2.3rem] z-10">
 								<div class="case-filter-cell"></div>
 								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Titel" placeholder="Filter..."></div>
+								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Avdelning" placeholder="Filter..."></div>
 								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Tillgång" placeholder="Filter..."></div>
 								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Material" placeholder="Filter..."></div>
 								<div class="case-filter-cell"><input class="case-filter-input" type="text" aria-label="Filter Ärendetyp" placeholder="Filter..."></div>
@@ -158,6 +159,9 @@
 								<div class="case-cell justify-center font-mono font-bold">1</div>
 								<div class="case-cell font-semibold">
 									<span class="truncate">Hydraulslang trasig på truck</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Logistik</span>
 								</div>
 								<div class="case-cell">
 									<span class="truncate">Truck 1</span>
@@ -188,6 +192,9 @@
 									<span class="truncate">Svetsdel saknar etikett</span>
 								</div>
 								<div class="case-cell">
+									<span class="truncate">Produktion</span>
+								</div>
+								<div class="case-cell">
 									<span class="truncate">Svetsstation</span>
 								</div>
 								<div class="case-cell">
@@ -216,6 +223,9 @@
 									<span class="truncate">Veckovis underhåll truck</span>
 								</div>
 								<div class="case-cell">
+									<span class="truncate">Produktion</span>
+								</div>
+								<div class="case-cell">
 									<span class="truncate">Truck 2</span>
 								</div>
 								<div class="case-cell">
@@ -242,6 +252,9 @@
 								<div class="case-cell justify-center font-mono font-bold">4</div>
 								<div class="case-cell font-semibold">
 									<span class="truncate">Månadsvis underhåll kapmaskin</span>
+								</div>
+								<div class="case-cell">
+									<span class="truncate">Nättillverkning</span>
 								</div>
 								<div class="case-cell">
 									<span class="truncate">Kapmaskin</span>

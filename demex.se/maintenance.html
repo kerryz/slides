@@ -75,7 +75,11 @@
 								<li>analys av vanliga fel per maskin</li>
 							</ul>
 						</li>
-						<li>Webblösning som fungerar bra i mobil, surfplatta och dator</li>
+						<li>Webblösning som fungerar bra på både mobil och dator
+							<ul>
+								<li>Tillval: operatörerna använder Android app istället för webblösning i mobilen. Byggs in i befintlig Plock-app.</li>
+							</ul>
+						</li>
 					</ul>
 				</div>
 			</div>
@@ -128,11 +132,7 @@
 								<li>namn</li>
 								<li>beskrivning</li>
 								<li>artikelkod</li>
-								<li>QR-kod som går att skriva ut
-                                    <ul>
-                                        <li>Kan kopplas till Plock-appen för mobil utskrift</li>
-                                    </ul>
-                                </li>
+								<li>QR-kod som går att skriva ut</li>
 								<li>plats i trädstrukturen</li>
 								<li>kategori</li>
 								<li>märke</li>
@@ -140,7 +140,7 @@
 								<li>serienummer</li>
 							</ul>
 						</li>
-						<li>Reservdelar kan kopplas till maskinen
+						<li>Reservdelar och dess saldo kan kopplas till maskinen
 							<ul>
 								<li>med samma fält som ovan</li>
 							</ul>
@@ -149,6 +149,7 @@
 						<li>Se alla öppna, historiska, och planerade ärenden</li>
 						<li>Felanmälan kan skapas direkt från maskinsidan</li>
 						<li>Redigera det schemalagda, planerade underhållet</li>
+						<li>Totala kostnaden för alla ärenden kopplade till maskinen</li>
 					</ul>
 				</div>
 			</div>
@@ -168,37 +169,20 @@
 				<div class="group-row" style="display: flex; flex-wrap: nowrap; gap: 3%; align-items: flex-start; margin-bottom: 0; margin-right: 0;">
 					<div class="group-column" style="flex: 1; min-width: 0; margin-bottom: 0; margin-right: 0;">
 						<ul>
-							<li>Ärenden är navet för det arbete som ska utföras</li>
-							<li>Ett ärende kan skapas:
-								<ul>
-									<li>manuellt från startsidan</li>
-									<li>direkt från en maskin</li>
-									<li>automatiskt från ett underhållsschema</li>
-								</ul>
-							</li>
-							<li>Ärenden kan innehålla bilder, instruktioner och checklistor</li>
-						</ul>
-					</div>
-					<div class="group-column" style="flex: 1; min-width: 0; margin-bottom: 0; margin-right: 0;">
-						<ul>
-							<li>Status gör det tydligt om jobbet är nytt, pågående, väntar på reservdel eller är klart</li>
-							<li>Historiken sparas på maskinen så att återkommande problem blir synliga</li>
-							<li>Överblickssida med alla öppna ärenden med deras prioritet
-								<ul>
-									<li>Lätt att se, sortera och filtrera fram vad som behöver göras, när och vad som inte blivit gjort</li>
-								</ul>
-							</li>
-						</ul>
+							<li>Ärenden är samlingsbegreppet för det arbete som ska utföras</li>
+							<li>Inkluderar både felanmälningar och planerat underhåll</li>
+							<li>Överblickssida med alla öppna ärenden med deras prioritet: lätt att se, sortera och filtrera fram vad som behöver göras när och vad som inte blivit gjort</li>
+					</ul>
 					</div>
 				</div>
 			</div>
-			<div class="screenshot-shadow w-full" style="box-sizing: border-box; flex: 1 1 0; min-height: 240px; overflow: hidden; border-radius: 0;">
+			<div class="screenshot-shadow w-full mt-2" style="box-sizing: border-box; flex: 1 1 0; min-height: 200px; overflow: hidden; border-radius: 0;">
 				<div style="width: 100%; height: 100%; overflow: hidden;">
 					<iframe
 						src="underhållssystem/cases.html"
 						title="Ärendeöversikt"
 						scrolling="yes"
-						style="width: calc(100% / 0.65); height: calc(100% / 0.65); border: 0; background: white; transform: scale(0.65); transform-origin: top left;"
+						style="width: 154%; height: 100%; border: 0; background: white; transform: scale(0.65); transform-origin: top left;"
 					></iframe>
 				</div>
 			</div>
@@ -206,28 +190,33 @@
 	</section>
 
 	<!----------------------------------------------------------------------------->
-	<!-- Planerat och återkommande underhåll -->
+	<!-- Ärende detaljer -->
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
 		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
 		<div class="header">
-			<h1>Planerat och återkommande underhåll</h1>
+			<h1>Ärendedetaljer</h1>
 		</div>
 		<div class="content-container" style="flex-direction: column;">
 			<div class="content-text w-full">
 				<div class="group-column">
 					<ul>
-						<li>Systemet ska stödja planerat underhåll som skapas automatiskt enligt schema</li>
-						<li>Det planerade underhållet kan läggas upp som:
+						<li>Kan skapas:
 							<ul>
-								<li>dagliga</li>
-								<li>veckovisa</li>
-								<li>månatliga</li>
-								<li>enligt annan återkommande frekvens</li>
+								<li>manuellt från startsidan</li>
+								<li>direkt från en maskin</li>
+								<li>automatiskt från ett underhållsschema</li>
 							</ul>
 						</li>
-						<li>Exempel är dagliga morgonrutiner, veckovis truckkontroll och återkommande maskinservice</li>
-						<li>Viktiga rutiner blir inte beroende av muntliga påminnelser</li>
+						<li>Kan innehålla bilder, instruktioner och checklistor</li>
+						<li>Ärendehistoriken sparas på den kopplade maskinen så att återkommande problem blir synliga</li>
+						<li>Kostnad kan registreras på ärenden
+							<ul>
+								<li>När ärendet stängs blir användaren påmind att fylla i kostnaden</li>
+								<li>Kan kopplas till faktura i Monitor</li>
+							</ul>
+						</li>
+						<li>Möjlighet att visa ärendet i kopierbar form, alternativt exportera som PDF. Så att det lätt kan klistras in/bifogas i mail till leverantörer</li>
 					</ul>
 				</div>
 			</div>
@@ -252,13 +241,13 @@
 								<li>vad som är fel</li>
 								<li>vilken maskin eller reservdel det gäller</li>
 								<li>foto på felet (kan sättas till obligatoriskt)</li>
-								<li>kommentar (kan sättas till obligatoriskt)</li>
+								<li>beskrivning (kan sättas till obligatoriskt)</li>
 								<li>prioritet</li>
 							</ul>
 						</li>
-						<li>Foto gör det lättare att förstå problemet innan någon går ut till maskinen</li>
+						<li>Obligatoriska fält, som foton och beskrivning, möjliggör att all nödvändig information kan samlas in redan från början</li>
 						<li>Felanmälan kan skapas direkt från en maskinsida och kopplas då till maskinen, eller från startsidan</li>
-						<li>Felanmälan är ett ärende</li>
+						<li>Felanmälan är en ärendetyp</li>
 					</ul>
 				</div>
 			</div>
@@ -273,48 +262,6 @@
 							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Ärenden</a>
 							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Tillgångar</a>
 							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Material</a>
-							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Inköp</a>
-							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Dashboard</a>
-						</nav>
-					</aside>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- Inköp och leverantörer -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-		<div class="header">
-			<h1>Inköp och leverantörer</h1>
-		</div>
-		<div class="content-container">
-			<div class="content-text">
-				<div class="group-column">
-					<ul>
-						<li>När en reservdel eller ett förbrukningsmaterial saknas ska inköpsbehov kunna registreras</li>
-						<li>Inköp kan kopplas till maskin, reservdel och leverantör</li>
-						<li>Få bättre kontroll på vad som behöver beställas och varför</li>
-						<li>Leverantörsinformation kan sparas på reservdelen så att återbeställning går snabbare</li>
-						<li>Systemet kan visa om ett ärende väntar på inköp eller leverans</li>
-						<li>Minskar risken att underhåll fastnar utan att någon ser orsaken</li>
-					</ul>
-				</div>
-			</div>
-			<div class="content-visual" style="align-items: flex-start; justify-content: flex-start;">
-				<div class="screenshot-shadow overflow-hidden rounded-[7px]">
-					<aside class="flex w-44 flex-none flex-col bg-neutral-800 px-2 py-3 text-sm text-neutral-200">
-						<button type="button" class="mb-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded bg-yellow-400 px-3 py-2 text-sm font-semibold text-neutral-900 hover:bg-yellow-300">
-							<i class="fas fa-plus text-[0.65rem]" aria-hidden="true"></i>
-							Skapa ärende
-						</button>
-						<nav class="flex flex-col gap-1">
-							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Ärenden</a>
-							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Tillgångar</a>
-							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Material</a>
-							<a href="#" class="rounded bg-neutral-700 px-3 py-2 font-semibold text-yellow-300">Inköp</a>
 							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Dashboard</a>
 						</nav>
 					</aside>
@@ -363,7 +310,6 @@
 							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Ärenden</a>
 							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Tillgångar</a>
 							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Material</a>
-							<a href="#" class="rounded px-3 py-2 hover:bg-neutral-700">Inköp</a>
 							<a href="#" class="rounded bg-neutral-700 px-3 py-2 font-semibold text-yellow-300">Dashboard</a>
 						</nav>
 					</aside>
@@ -394,7 +340,7 @@
 								<li>svenska</li>
 							</ul>
 						</li>
-						<li>Texter som Jesper skriver ska kunna översättas så att fler kan förstå instruktionerna</li>
+						<li>Texter som skrivs i ärenden ska kunna automatiskt översättas så att fler kan förstå instruktionerna</li>
 						<li>Bilder, QR-koder och checklistor minskar beroendet av långa textbeskrivningar</li>
 						<li>Målet är att systemet ska fungera även för användare som inte har svenska som modersmål</li>
 					</ul>
@@ -478,7 +424,8 @@
 			<div class="group-row" style="gap: 1.5rem; align-items: stretch;">
 				<div class="content-text" style="flex: 1; min-width: 0;">
 					<div class="text-box-highlight" style="height: 100%; display: flex; flex-direction: column;">
-						<h2 style="margin-bottom: 0.6rem;">Startarvode: 50 tkr</h2>
+						<h2 style="margin-bottom: 0.6rem;">Startarvode webblösning: 50 tkr</h2>
+						<h3 style="margin-bottom: 0.6rem;">Tillval Android app för operatörer: ytterligare 30 tkr</h2>
 						<p style="margin-top: auto;">Finansierar utvecklingsarbetet, anpassningar samt arbetet vi nedlägger för installation och framdrift i allmänhet.</p>
 					</div>
 				</div>
