@@ -112,7 +112,7 @@
 				
 				<div class="group-column">
 					<p>
-						Våra lösningar integrerar direkt med Monitor
+						Våra lösningar integrerar direkt med ERP-systemet
 					</p>
 				</div>
 				<div class="group-row flex-2">
@@ -168,7 +168,7 @@
 				<div class="grid grid-cols-5 gap-4">
 					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
 						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Produktkonfigurator</h3>
-						<p class="text-[0.65rem] leading-tight">Digital self-service för kundanpassade produkter. Automatiskt skapade underlag i Monitor från kundens val.</p>
+						<p class="text-[0.65rem] leading-tight">Digital self-service för kundanpassade produkter. Automatiskt skapade underlag i ERP från kundens val.</p>
 					</div>
 
 					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
@@ -181,7 +181,7 @@
 					</div>
 
 					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
-						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">OmniView</h3>
+						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">OmniView AI</h3>
 						<p class="text-[0.65rem] leading-tight">Realtidsöversikt över alla ordrar och deras artiklars status i samma vy. Kombinerar inköps, tillverknings- och kundordrar, och kvalitetsärenden.</p>
 					</div>
 
@@ -191,8 +191,8 @@
 					</div>
 
 					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
-						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Kundportal</h3>
-						<p class="text-[0.65rem] leading-tight">Webbportal för kundens godsmottagning: de checkar av att allt levererats korrekt. Möjliggör CE-märkning.</p>
+						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Kundportal och CoC</h3>
+						<p class="text-[0.65rem] leading-tight">Webbportal för kundens godsmottagning: de checkar av att allt levererats korrekt. Stöd för utfärdande av CoC.</p>
 					</div>
 				</div>
 
@@ -223,9 +223,9 @@
 
 				<!-- Vertical connector lines from bar to bottom cards -->
 				<div class="relative h-0">
-					<!-- Inköp -> Orderträngning (item 2 of 8 -> col 1 of 4) -->
+					<!-- Inköp -> Automatisk inköpsberäkning+Orderträngning (item 2 of 8 -> col 1 of 4) -->
 					<div class="absolute w-0.5 bg-slate-200" style="left: 15.5%; top: -16px; bottom: -16px;"></div>
-					<!-- Tillverkning -> Kapacitetsplanering+Mobilapp (item 4 of 8 -> col 2 of 4) -->
+					<!-- Tillverkning -> Produktionsplanering+Mobilapp (item 4 of 8 -> col 2 of 4) -->
 					<div class="absolute w-0.5 bg-slate-200" style="left: 43.75%; top: -16px; bottom: -16px;"></div>
 					<!-- Utleverans -> Utleveransplanering+Flakplanering (item 6 of 8 -> col 3 of 4) -->
 					<div class="absolute w-0.5 bg-slate-200" style="left: 68.75%; top: -16px; bottom: -16px;"></div>
@@ -234,50 +234,61 @@
 				</div>
 
 				<div class="grid grid-cols-4 gap-4 items-start">
-					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
-						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Orderträngning</h3>
-
-						<div class="flex justify-between text-[0.5rem] text-gray-500 pl-14 pr-1 mb-0.5">
-							<span>Beställning</span>
-							<span>Kundleverans</span>
+					<div class="flex flex-col gap-2">
+						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
+							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Automatisk inköpsberäkning</h3>
+							<p class="text-[0.65rem] leading-tight">Beräknar när materialinköp behöver göras baserat på kund- och tillverkningsordrar, produktionsplanering, lagersaldon och trendförändringar.</p>
 						</div>
 
-						<div class="flex flex-col gap-1 mb-1">
-							<div class="flex items-center text-[0.6rem] w-full">
-								<span class="w-12">Order A</span>
-								<div class="h-0.5 bg-slate-300 flex-1 relative rounded-full mx-1">
-									<div class="absolute left-0 w-1.5 h-1.5 bg-slate-400 rounded-full -top-[2px]"></div>
-									<div class="absolute right-0 w-1.5 h-1.5 bg-slate-400 rounded-full -top-[2px]"></div>
-								</div>
+						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
+							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Orderträngning</h3>
+
+							<div class="flex justify-between text-[0.5rem] text-gray-500 pl-14 pr-1 mb-0.5">
+								<span>Beställning</span>
+								<span>Kundleverans</span>
 							</div>
-							<div class="flex items-center text-[0.6rem] w-full">
-								<span class="w-12 font-bold">Order B</span>
-								<div class="flex-1 mx-1 relative">
-									<div class="h-0.5 bg-[var(--color-darkblue)] mx-6 relative rounded-full">
-										<div class="absolute left-0 w-1.5 h-1.5 bg-[var(--color-darkblue)] rounded-full -top-[2px]"></div>
-										<div class="absolute right-0 w-1.5 h-1.5 bg-[var(--color-darkblue)] rounded-full -top-[2px]"></div>
+
+							<div class="flex flex-col gap-1 mb-1">
+								<div class="flex items-center text-[0.6rem] w-full">
+									<span class="w-12">Order A</span>
+									<div class="h-0.5 bg-slate-300 flex-1 relative rounded-full mx-1">
+										<div class="absolute left-0 w-1.5 h-1.5 bg-slate-400 rounded-full -top-[2px]"></div>
+										<div class="absolute right-0 w-1.5 h-1.5 bg-slate-400 rounded-full -top-[2px]"></div>
+									</div>
+								</div>
+								<div class="flex items-center text-[0.6rem] w-full">
+									<span class="w-12 font-bold">Order B</span>
+									<div class="flex-1 mx-1 relative">
+										<div class="h-0.5 bg-[var(--color-darkblue)] mx-6 relative rounded-full">
+											<div class="absolute left-0 w-1.5 h-1.5 bg-[var(--color-darkblue)] rounded-full -top-[2px]"></div>
+											<div class="absolute right-0 w-1.5 h-1.5 bg-[var(--color-darkblue)] rounded-full -top-[2px]"></div>
+										</div>
 									</div>
 								</div>
 							</div>
+							<p class="text-[0.65rem] leading-tight">Upptäck när Order B "tränger ut" och konsumerar A:s artiklar</p>
 						</div>
-						<p class="text-[0.65rem] leading-tight">Upptäck när Order B "tränger ut" och konsumerar A:s artiklar</p>
 					</div>
 
 					<div class="flex flex-col gap-2">
 						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
-							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Kapacitetsplanering</h3>
-							<p class="text-[0.65rem] leading-tight">Översikt över kommande veckors tillverkningskapacitet för produktionsgrupper, jämfört med planerade ordrar.</p>
+							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Produktionsplanering</h3>
+							<p class="text-[0.65rem] leading-tight">Kapacitet och körplaner per produktionsgrupp: planerade ordrar, vad som är körbart, vad som bör prioriteras och var bemanning behövs.</p>
 						</div>
 						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
 							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Mobilapp för tillverkning</h3>
 							<p class="text-[0.65rem] leading-tight">Checklistor och instruktioner. Arbete dokumentaras med foto/streckkoder.</p>
+						</div>
+						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
+							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Materialbeställning till lagertruck</h3>
+							<p class="text-[0.65rem] leading-tight">Digitala avrop från produktionen till lagertruck: beställ material, följ kö, status och utförda uppdrag.</p>
 						</div>
 					</div>
 
 					<div class="flex flex-col gap-2">
 						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
 							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Utleveransplanering</h3>
-							<p class="text-[0.65rem] leading-tight">Beräkning av leveransklara ordrar och samleveransmöjligheter. Automatisk generering av tulldokumentation vid behov och hämtar varukoder (HS) för enhetlig klassificering av följesedlar.</p>
+							<p class="text-[0.65rem] leading-tight">Beräkning av leveransklara ordrar och samleveransmöjligheter. Systematiserar koordineringen mellan många olika avdelningar, som sälj, logistik, backoffice, tillverkning, etc. för transportbokning, plock, generering av fraktsedlar, tulldokument mm.</p>
 						</div>
 						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
 							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Flakplanering</h3>
@@ -285,9 +296,15 @@
 						</div>
 					</div>
 
-					<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white ml-auto">
-						<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Sökbara foton och checklistor</h3>
-						<p class="text-[0.65rem] leading-tight">Alla foton och checklistor från appen finns sökbart på order- och artikelnivå i webbgränssnittet. Används i eftermarknad och garantiförfrågningar.</p>
+					<div class="flex flex-col gap-2">
+						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
+							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Sökbara foton och checklistor</h3>
+							<p class="text-[0.65rem] leading-tight">Alla foton och checklistor från appen finns sökbart på order- och artikelnivå i webbgränssnittet. Används i eftermarknad och garantiförfrågningar.</p>
+						</div>
+						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
+							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Underhållssystem</h3>
+							<p class="text-[0.65rem] leading-tight">Samlat system för felanmälningar, planerat underhåll, maskiner och reservdelar. Överblick över ärenden, ansvar, prioritet och återkommande fel.</p>
+						</div>
 					</div>
 
 				</div>
