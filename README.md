@@ -18,7 +18,7 @@ PowerPoint-like slides, using plain HTML and CSS, enabling LLM-assisted slide cr
 
 To also hide browser url and tabs bar, one can launch e.g. Chrome with the `--app` argument:
 
-    /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --app=http://localhost:8000/demex.se/index.html 
+    /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --app=http://localhost:8000/digitaledge.se/index.html 
 
 # Export to PDF
 
