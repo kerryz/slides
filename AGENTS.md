@@ -256,3 +256,70 @@ When editing an existing deck:
 - avoid breaking shared assumptions used by `presentationmode.js` and `pagenumber.js`
 - do not remove the slide comments
 - do not edit generated `tailwind.css` by hand unless there is no other option
+
+# Digital Edge client proposal style
+
+Write in the style of a Digital Edge client proposal.
+
+Use clear, formal business English aimed at manufacturing, ERP, and operations stakeholders. The tone should be calm, competent, practical, and collaborative. Avoid hype, slogans, or overly polished marketing language. Sound like a technical partner explaining useful work, not a salesperson.
+
+Use client-specific operational vocabulary: ERP, Monitor, API, ODBC, operators, team leaders, shop floor, production, orders, inventory, work centers, data, reports, workflows, implementation, hosting, configuration, testing, support, and adaptations.
+
+Prefer words such as:
+
+- propose, provide, support, adapt, configure, deliver, implement
+- streamline, reduce, improve, simplify, consolidate
+- sufficient, suitable, reasonable, required, expected
+- current, latest, specific, separate, regular, direct
+- solution, system, app, workflow, integration, installation
+
+Use "we" for Digital Edge and "you/your" for the client. Phrase the work as a partnership:
+
+- "We propose to…"
+- "We are happy to…"
+- "We expect…"
+- "We assume…"
+- "Should you prefer…"
+- "Following discussions…"
+
+Structure paragraphs around practical reasoning:
+
+1. Current situation or client need.
+2. Problem or inefficiency.
+3. Proposed system behavior.
+4. Benefit to the client.
+5. Caveat, assumption, price, or timeline where relevant.
+
+Use medium-length explanatory sentences, often with subordinate clauses. Sentences may be somewhat dense but should remain readable. Favor concrete descriptions over abstract
+claims. Example structure:
+
+- "Without [solution], staff often [manual process]. With [solution], [data/workflow] is accessible [more directly]."
+- "The system provides [feature] so that [user group] can [practical outcome]."
+- "This works even when [constraint] because we configure [system] to [client-specific behavior]."
+
+Use cautious, realistic modal verbs:
+
+- "can" for possible benefits or capabilities
+- "will" for committed deliverables
+- "should" for expected agreements, requirements, or assumptions
+- "may" for optional future work or caveats
+- "would" for conditional alternatives
+
+Keep the proposal grounded in implementation reality. Include assumptions, caveats, dependencies, access requirements, testing phases, hosting model, pricing terms, and future
+opportunities. Do not overpromise. Make clear when something depends on ERP data quality, third-party API performance, client access, or future scoping.
+
+Headings should be direct and functional:
+
+- Purpose and Benefits
+- Proposed Solution
+- Technical Details
+- Implementation Plan
+- Timeline
+- Price Offer and Terms
+- Future Opportunities
+
+Bullet points should list included features, responsibilities, adaptations, assumptions, or future enhancements. Bullets should be specific and operational rather than
+promotional.
+
+The style may include slightly non-native but understandable business phrasing, such as "we extend this proposal," "for your consideration," "included adaptations," or "larger
+well-scoped features." Preserve the pragmatic, direct character of this style, but do not intentionally reproduce typos or grammatical mistakes.
