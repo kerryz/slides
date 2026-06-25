@@ -30,7 +30,7 @@
 			<div class="flex flex-col w-full z-10">
 				<img src="../img/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
 				<div class="group-column items-center" style="margin-bottom: 5%;">
-					<h1>Orderträngning, Produktionsplanering, Sökbara Foton</h1>
+					<h1>Orderträngning och Sökbara Foton</h1>
 				</div>
 				<div class="group-column items-center">
 					<h2>Diskussionsunderlag för Ekovent</h2>
@@ -248,7 +248,7 @@
 							<p class="text-[0.65rem] leading-tight">Beräknar när materialinköp behöver göras baserat på kund- och tillverkningsordrar, produktionsplanering, lagersaldon och trendförändringar.</p>
 						</div>
 
-						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
+						<div class="border-2 border-red-400 p-2 rounded-lg shadow-sm bg-white">
 							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Orderträngning</h3>
 
 							<div class="flex justify-between text-[0.5rem] text-gray-500 pl-14 pr-1 mb-0.5">
@@ -283,7 +283,7 @@
 							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Produktionsplanering</h3>
 							<p class="text-[0.65rem] leading-tight">Kapacitet och körplaner per produktionsgrupp: planerade ordrar, vad som är körbart, vad som bör prioriteras och var bemanning behövs.</p>
 						</div>
-						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
+						<div class="border-2 border-red-400 p-2 rounded-lg shadow-sm bg-white">
 							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Mobilapp för tillverkning</h3>
 							<p class="text-[0.65rem] leading-tight">Checklistor och instruktioner. Arbete dokumentaras med foto/streckkoder.</p>
 						</div>
@@ -305,7 +305,7 @@
 					</div>
 
 					<div class="flex flex-col gap-2">
-						<div class="border-2 border-slate-200 p-2 rounded-lg shadow-sm bg-white">
+						<div class="border-2 border-red-400 p-2 rounded-lg shadow-sm bg-white">
 							<h3 class="text-[var(--color-darkblue)] text-sm font-bold mb-1">Sökbara foton och checklistor</h3>
 							<p class="text-[0.65rem] leading-tight">Alla foton och checklistor från appen finns sökbart på order- och artikelnivå i webbgränssnittet. Används i eftermarknad och garantiförfrågningar.</p>
 						</div>
@@ -337,11 +337,11 @@
 
 				<div class="group-row" style="flex-wrap: nowrap; gap: 1.5rem; align-items: flex-start;">
 					<div class="group-column flex-1 items-center text-center">
-						<h3 style="margin-bottom: 1rem;">1. Orderträngning och Produktionsplanering</h3>
+						<h3 style="margin-bottom: 1rem;">1. Orderträngning</h3>
 						<div class="shadow-xl rounded-xl overflow-hidden h-60 w-full bg-white flex items-center justify-center p-4">
 							<img src="img/omniview.png" alt="OmniView" class="max-h-full max-w-full screenshot-shadow rounded-lg">
 						</div>
-						<p class="mt-4">Gränssnitt för skapande av kundorder som beräknar LTK med hänsyn till båda fabriker och orderträngning</p>
+						<p class="mt-4">Gränssnitt för skapande av kundorder som beräknar LTK med hänsyn till båda fabrikerna, och orderträngning</p>
 					</div>
 					
 					<div class="group-column flex-1 items-center text-center">
@@ -367,652 +367,141 @@
 	</section>
 
 	<!----------------------------------------------------------------------------->
-	<!-- Chapter: OmniView -->
+	<!-- Chapter: Orderträngning -->
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
 		<div
 			class="chapter-container"
-			style="background-color: var(--color-teal); justify-content: flex-start; min-height: 0;"
+			style="background-color: var(--color-teal); justify-content: center; min-height: 0;"
 		>
 			<img src="../img/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
 			<div
-				style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 100%; padding-top: 10rem; padding-bottom: 0.35rem;"
+				style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 100vh; padding-top: 0; padding-bottom: 0;"
 			>
-				<h1>Orderträngning och Produktionsplanering</h1>
+				<h1>Orderträngning</h1>
 			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- Orderträngning - Bakgrund -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Bakgrund - Orderträngning och LTK över flera fabriker</h1>
+		</div>
+		<div class="content-container" style="flex-direction: column;">
+			<div class="content-text w-full">
+				<div class="group-column">
+					<ul>
+						<li>Ekovent har produktion i två olika fabriker, där en kundorder kan vara beroende av både tillverkning och materialflöden mellan fabrikerna</li>
+						<li>Säljarna behöver redan när kundordern registreras kunna bedöma när hela ordern tidigast kan vara färdig för leverans
+							<ul>
+								<li>Tidiga leveransdatum är bra för försäljningen, men man ska inte kunna lägga in leveransdatum där beläggningen redan är full</li>
+							</ul>
+						</li>
+						<li>Flera slutprodukter använder samma ingående detaljer, vilket innebär att olika kundordrar kan konkurrera om samma framtida materialtillgång</li>
+						<li>För att planera rätt behöver produktionsplaneringen ha kontroll över vilka detaljer som
+							<ul>
+								<li>finns tillgängliga i respektive fabrik</li>
+								<li>redan behövs av andra kundordrar</li>
+								<li>först måste tillverkas i den ena fabriken och därefter förflyttas till den andra - och därmed ha koll på tillverkningskapacitet och beläggning i båda fabrikerna</li>
+								<li>riskerar att bli en begränsning för orderns leveransdatum</li>
+							</ul>
+						</li>
+						<li>Idag behövs manuella kontroller av detaljerna i slutprodukterna för att säkerställa att materialet räcker till rätt order vid rätt tidpunkt</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- Orderträngning - Utmaning -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Utmaningar med orderträngning i Monitor</h1>
+		</div>
+		<div class="content-container" style="flex-direction: column;">
+			<div class="content-text w-full">
+				<div class="group-column">
+					<ul>
+						<li>Informationen finns till stor del i Monitor, men presenteras och beräknas inte som en samlad leveranstidskontroll (LTK) över båda fabrikerna</li>
+						<li>Ekovent behöver växla mellan bolagen i Monitor, vilket gör det svårt att förstå hela produktions- och materialflödet bakom ett möjligt leveransdatum</li>
+						<li>Enligt Ekovents erfarenhet visar LTK förflyttningen mellan fabrikerna, men tar inte fullt hänsyn till att detaljen först kan behöva tillverkas i den första fabriken, vilket i sin tur beror på den fabrikens kapacitet och beläggning</li>
+						<li>Materialklarering används för att skydda material till ordrar, men görs vanligtvis bara ungefär en vecka framåt eftersom en tidigare klarering riskerar att låsa material som andra ordrar behöver</li>
+						<li>Kundordrar kan därför konkurrera om samma framtida material utan att sambandet blir tydligt</li>
+						<li>Orderknutna detaljer försvårar bilden ytterligare, eftersom material kan se tillgängligt ut för en order trots att det i praktiken redan är bundet till en annan</li>
+						<li>Allt detta leder till att manuellt arbete krävs för att upptäcka orderträngning, att säljarna kan lägga in ordrar trots att det redan är full beläggning i produktionen, och att konflikter mellan ordrar riskerar att upptäckas för sent</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- Orderträngning - Lösning: Delivery Flow -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
+		<div class="header">
+			<h1>Delivery Flow som föreslagen lösning</h1>
+		</div>
+		<div class="content-container" style="flex-direction: column;">
+			<div class="content-text w-full">
+				<div class="group-column">
+					<ul>
+						<li>För att adressera dessa problem föreslår Digital Edge ett nytt webbgränssnitt, <b>Delivery Flow</b>, för att skapa kundordrar med en leveranstidskontroll anpassad till Ekovents flöde över <strong>båda fabrikerna</strong></li>
+						<li>Leveranstidskontrollen beräknar orderns tidigast möjliga färdigdatum utifrån
+							<ul>
+								<li>aktuella och framtida lagersaldon i båda fabrikerna</li>
+								<li>materialbehov från befintliga och nya kundordrar</li>
+								<li>tillverkningstid för samtliga nödvändiga operationer</li>
+								<li>kapacitet och beläggning i berörda produktionsgrupper</li>
+								<li>nödvändiga förflyttningar mellan fabrikerna</li>
+							</ul>
+						</li>
+						<li>Systemet hindrar att en order bekräftas med ett färdigdatum som ligger före det tidigast genomförbara datumet</li>
+						<li>Orderträngningslogiken körs kontinuerligt i bakgrunden och analyserar även kundordrar som ännu saknar tillverkningsorder eller materialklarering</li>
+						<li>När en ny eller ändrad order orsakar trängning får relevanta personer en notis i systemet eller via e-post med information om vilka ordrar och material som påverkas</li>
+						<li>Delivery Flow ger en gemensam översikt över samtliga ordrar och gör det möjligt att se
+							<ul>
+								<li>när en order tidigast kan bli färdig</li>
+								<li>vilka material eller operationer som styr leveransdatumet</li>
+								<li>om en order tränger undan eller blir undanträngd av en annan order</li>
+								<li>vilka personer som behöver samordna en åtgärd</li>
+							</ul>
+						</li>
+						<li>Målet är att ge försäljning och produktionsplanering en gemensam och framåtblickande lägesbild, så att realistiska leveransdatum kan lämnas direkt och orderkonflikter kan hanteras innan de påverkar produktionen</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!----------------------------------------------------------------------------->
+	<!-- Chapter: Sökbara Foton -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<div
+			class="chapter-container"
+			style="background-color: var(--color-red); justify-content: flex-start; min-height: 0;"
+		>
+			<img src="../img/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
 			<div
-				class="screenshot-shadow rounded-xl overflow-hidden bg-white"
-				style="flex: 0 0 70%; width: 97%; max-width: 1240px; margin-top: 2rem; margin-bottom: 0.35rem; align-self: center;"
+				style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 100%; padding-top: 12rem; padding-bottom: 0.35rem;"
 			>
-				<div style="width: 100%; height: 100%; overflow: hidden; border-radius: 10px;">
-					<iframe
-						src="delflow/körplan-expanded.html"
-						title="OmniView – körplan"
-						scrolling="yes"
-						style="width: calc(100% / 0.65); height: calc(100% / 0.65); border: 0; background: white; transform: scale(0.65); transform-origin: top left;"
-					></iframe>
-				</div>
+				<h1>Sökbara Foton</h1>
 			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- OmniView - Bakgrund -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-		<div class="header">
-			<h1>Bakgrund - Skiftledare och produktionsplanering</h1>
-		</div>
-		<div class="content-container" style="flex-direction: column;">
-			<div class="content-text w-full">
-				<div class="group-column">
-					<ul>
-						<li>Ekovent har skiftledare i produktionen som ansvarar för ett flertal avdelningar, där varje avdelning har flera maskiner</li>
-						<li>Flera skiftledare jobbar parallellt och de behöver kontinuerligt se till att rätt personal jobbar på rätt order i rätt maskin vid rätt tillfälle</li>
-						<li>Personal delas mellan avdelningarna och behöver fördelas där behovet är störst</li>
-						<li>För att planera rätt behöver skiftledarna snabbt kunna för en överblick av bl.a. vilka ordrar som
-							<ul>
-								<li>är planerade att köras idag i vilka maskiner</li>
-								<li>faktiskt är redo att köras eller egentligen är blockerad av någon anledning</li>
-								<li>släpar och ligger efter leveransplanen</li>
-								<li>redan är bemannad eller saknar personal</li>
-							</ul>
-						</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- OmniView - Utmaning -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-		<div class="header">
-			<h1>Utmaningar som leder till felprioriteringar</h1>
-		</div>
-		<div class="content-container" style="flex-direction: column;">
-			<div class="content-text w-full">
-				<div class="group-column">
-					<ul>
-						<li>Informationen finns i Monitor, men presenteras inte i en samlad och tydlig operativ vy</li>
-						<li>En order kan ligga i körplanen men ändå inte vara möjlig att köra, till exempel eftersom material eller verktyg saknas, eller andra förutsättningar inte är uppfyllda</li>
-						<li>Informationen är begravd i klick, då man behöver klicka sig in i varje enskild order och operation för att se många av de blockerande faktorerna och bemanningen per ordrer</li>
-						<li>Systemet är inte helt utformat för hur man faktiskt jobbar, exempelvis förväntas man klarera materialet innan man påbörjar jobbet, vilket inte är praktiskt och därmed inte görs</li>
-						<li>Allt detta leder till att planeringen blir svår att styra och prioriteringen av vad som körs kan bli fel</li>
-						<li>Personalen delas mellan avdelningar och ibland uppstår situationer där en avdelning har satt personal på nästa veckas ordrar medan en annan avdelning har brist på personal för redan släpande ordrar</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- OmniView - Lösning för skiftledare -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-		<div class="header">
-			<h1>OmniView för skiftledare som föreslagen lösning</h1>
-		</div>
-		<div class="content-container" style="flex-direction: column;">
-			<div class="content-text w-full">
-				<div class="group-column">
-					<ul>
-						<li>För att adressera dessa problem har Ekovent bett Digital Edge anpassa sin lösning, OmniView, för skiftledarna</li>
-						<li>Lösningen samlar all information som skiftledarna behöver för den operativa körplaneringen i en enda webbvy</li>
-						<li>Vyn utformas för att stödja de dagliga frågorna:
-							<ul>
-								<li>Vilka ordrar ska vi köra idag?</li>
-								<li>Vad är försenat eller riskerar att bli försenat?</li>
-								<li>Var ska vi sätta personalen nu?</li>
-							</ul>
-						</li>
-						<li>Fokus flyttas från maskinplanering till operativ bemannings- och körbarhetsplanering, som tar hänsyn till verkligheten på golvet</li>
-						<li>Målet är att ge en gemensam lägesbild över flera avdelningar samtidigt</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- OmniView - Överblick -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-		<div class="header">
-			<h1>OmniView ger en överblick över aktuella ordrar över flera produktionsgrupper</h1>
-		</div>
-		<div class="content-container" style="flex-direction: column; align-items: stretch; justify-content: stretch; min-height: 0; gap: 0.75rem; overflow: visible;">
-			<div class="content-text w-full" style="flex: 0 1 auto; min-width: 0;">
-				<div class="group-grid grid-cols-2" style="gap: 0.5rem 1.2rem; align-items: start;">
-					<div class="group-column min-w-0">
-						<ul>
-							<li>En rad per maskin eller produktionsgrupp</li>
-							<li>Varje order som är aktuell för produktionsgruppen visas som en box i raden</li>
-							<li>Färgkodning visar direkt orderns status, exempelvis:
-								<ul>
-									<li>pågående körning</li>
-									<li>redo att köras</li>
-									<li>blockerad (saknad material / verktyg)</li>
-									<li>sen order</li>
-									<li>riskerar att bli sen baserat på rest-tiden</li>
-								</ul>
-							</li>
-						</ul>
-					</div>
-					<div class="group-column min-w-0">
-						<ul>
-							<li>Visa vilka ordrar som redan har personal instämplad och lyfter fram de som saknar bemanning</li>
-							<li>Viktig data kan lyftas fram direkt i order-boxen
-								<ul>
-									<li>planerad färdigdatum</li>
-									<li>resterande tid</li>
-									<li>namn på instämplad personal</li>
-								</ul>
-							</li>
-							<li>Skiftledaren får direkt en överblick över vad som är möjligt att köra utan att behöva klicka in på varje order</li>
-							<li>Varje användare kan spara vilka produktionsgrupper de vill se i överblicken</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-			<div class="screenshot-shadow rounded-xl overflow-hidden bg-white" style="flex: 1; min-height: 0; width: calc(100% + 10.345%); margin-left: -5.172%; margin-right: -5.172%; border-radius: 10px;">
-				<div style="width: 100%; height: 100%; overflow: hidden; border-radius: 10px;">
-					<iframe
-						src="delflow/körplan.html"
-						title="OmniView – överblick"
-						scrolling="yes"
-						style="width: calc(100% / 0.65); height: calc(100% / 0.65); border: 0; background: white; transform: scale(0.65); transform-origin: top left;"
-					></iframe>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- OmniView - Expandera produktionsgrupp -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-		<div class="header">
-			<h1>Expandera för att se alla ordrar för en produktionsgrupp</h1>
-		</div>
-		<div class="content-container" style="flex-direction: column; align-items: stretch; justify-content: stretch; min-height: 0; gap: 0.75rem; overflow: visible;">
-			<div class="content-text w-full" style="flex: 0 1 auto; min-width: 0;">
-				<div class="group-column">
-					<ul>
-						<li>I överblicken visas de mest brådskande ordrarna i raden för varje produktionsgrupp</li>
-						<li>Skiftledaren kan expandera raden för en vald produktionsgrupp och få hela kön – alla ordrar som hör till gruppen</li>
-						<li>Då syns både vad som körs nu, vad som står näst på tur och ordrar längre fram i tiden</li>
-					</ul>
-				</div>
-			</div>
-			<div class="screenshot-shadow rounded-xl overflow-hidden bg-white" style="flex: 1; min-height: 0; width: calc(100% + 10.345%); margin-left: -5.172%; margin-right: -5.172%; border-radius: 10px;">
-				<div style="width: 100%; height: 100%; overflow: hidden; border-radius: 10px;">
-					<iframe
-						src="delflow/körplan-expanded.html"
-						title="OmniView – expanderad produktionsgrupp"
-						scrolling="yes"
-						style="width: calc(100% / 0.65); height: calc(100% / 0.65); border: 0; background: white; transform: scale(0.65); transform-origin: top left;"
-					></iframe>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- OmniView - Affärsregler -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-		<div class="header">
-			<h1>Stöder affärsregler anpassade fabrikens faktiska arbetssätt</h1>
-		</div>
-		<div class="content-container" style="flex-direction: column;">
-			<div class="content-text w-full">
-				<div class="group-column">
-					<ul>
-						<li>Lösningen tar hänsyn till att kunden inte fullt ut arbetar med materialklarering i Monitor</li>
-						<li>I stället bedöms körbarhet utifrån tillgängliga signaler, exempelvis:
-							<ul>
-								<li>saldo på material</li>
-								<li>status på föregående operation</li>
-								<li>spärrar eller verktygsinformation</li>
-							</ul>
-						</li>
-						<li>Artiklar som inte är saldohanterade, exempelvis vissa förbrukningsartiklar, kan undantas så att de inte blockerar körbarhet i onödan</li>
-						<li>Lösningen kan också ta hänsyn till undantag i operationsordning, där vissa operationer kan köras parallellt</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- Chapter: Skärmar i fabriken -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<div class="chapter-container" style="background-color: var(--color-red);">
-			<h1>Skärmar i fabriken</h1>
-			<div style="position: absolute; bottom: -52%; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-end; height: 36%;">
-				<div style="width: 92%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 22px; background: white;" class="screenshot-shadow">
-					<iframe
-						src="screens/mockup_summary.html"
-						title="Skärmar i fabriken"
-						scrolling="no"
-						style="width: 100%; height: 100%; border: 0; border-radius: 22px; background: white;"
-					></iframe>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- Skärmar: mockup_summary -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<div class="content-container" style="flex-direction: column; align-items: stretch; justify-content: stretch; min-height: 0; padding: 4px 10px 8px 10px;">
-			<div class="screenshot-shadow rounded-xl overflow-hidden bg-white" style="flex: 1; min-height: 0; width: 100%; border-radius: 10px;">
-				<iframe
-					src="screens/mockup_summary.html"
-					title="Översiktsmockup skärm vid maskin"
-					scrolling="no"
-					style="width: 100%; height: 100%; border: 0; border-radius: 10px; background: white;"
-				></iframe>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- Skärmar: mockup_detailed -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<div class="content-container" style="flex-direction: column; align-items: stretch; justify-content: stretch; min-height: 0; padding: 4px 10px 8px 10px;">
-			<div class="screenshot-shadow rounded-xl overflow-hidden bg-white" style="flex: 1; min-height: 0; width: 100%; border-radius: 10px;">
-				<iframe
-					src="screens/mockup_detailed.html"
-					title="Detaljmockup skärm vid maskin"
-					scrolling="no"
-					style="width: 100%; height: 100%; border: 0; border-radius: 10px; background: white;"
-				></iframe>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- Chapter: Digitala Rekvisitioner -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<div class="chapter-container" style="background-color: var(--color-purple);">
-			<img src="../img/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-			<h1>Digitala Rekvisitioner</h1>
-			<div style="position: absolute; bottom: -52%; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-end; height: 36%;">
-				<div style="width: 92%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 22px; background: white;" class="screenshot-shadow">
-					<iframe
-						src="rekvisition/truck.html"
-						title="Digitala Rekvisitioner"
-						scrolling="no"
-						style="width: 100%; height: 100%; border: 0; border-radius: 22px; background: white;"
-					></iframe>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- Digitala Rekvisitioner - Mobilapp -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-		
-		<!-- Header -->
-		<div class="header">
-			<h1>Operatör kan göra avrop från webb-app</h1>
-		</div>
-		
-		<!-- Content -->
-		<div class="content-container">
-			
-			<!-- Features -->
-			<div class="content-text">
-				
-				<div class="group-column flex-1" style="margin-bottom: 1%;">
-					<div class="box-border-left" style="margin-bottom: 1%; padding-top: 12px; padding-bottom: 12px;">
-						<i class="icon fas fa-search"></i>
-						<div class="text-box">
-							<h3>Sök upp material</h3>
-							<p>
-								Sök upp material att göra avrop på från Monitors materialregister
-							</p>
-						</div>
-					</div>
-					
-					<div class="box-border-left" style="margin-bottom: 1%; padding-top: 12px; padding-bottom: 12px;">
-						<i class="icon fas fa-list"></i>
-						<div class="text-box">
-							<h3>Lista från order</h3>
-							<p>
-								Eller få upp en lista av material att avropa från ordern (tillverknings-, kund-, inköps-order, plocklistor)
-							</p>
-						</div>
-					</div>
-
-					<div class="box-border-left" style="margin-bottom: 1%; padding-top: 12px; padding-bottom: 12px;">
-						<i class="icon fas fa-box-open"></i>
-						<div class="text-box">
-							<h3>Stöd för tömning och emballage</h3>
-							<p>
-								Även avrop som inte är relaterade till specifika material kan göras, som bokning av tömning och emballage
-							</p>
-						</div>
-					</div>
-
-					<div class="box-border-left" style="margin-bottom: 1%; padding-top: 12px; padding-bottom: 12px;">
-						<i class="icon fas fa-stream"></i>
-						<div class="text-box">
-							<h3>Se kö av pågående avrop</h3>
-							<ul>
-								<li>Vilken plats i kön ens avrop har</li>
-								<li>Timer på hur lång tid pågående uppdrag har pågått</li>
-							</ul>
-						</div>
-					</div>
-					
-					<div class="box-border-left" style="margin-bottom: 1%; padding-top: 12px; padding-bottom: 12px;">
-						<i class="icon fas fa-desktop"></i>
-						<div class="text-box">
-							<h3>Tillgänglig genom datorn</h3>
-							<p>
-								Avropen ska kunna göras från datorerna vid varje avdelning
-							</p>
-						</div>
-					</div>
-					
-					<div class="box-border-left" style="margin-bottom: 1%; padding-top: 12px; padding-bottom: 12px;">
-						<i class="icon fas fa-comments"></i>
-						<div class="text-box">
-							<h3>Chatta och kommentera</h3>
-							<p>
-								Chatta / kommentera på sitt avrop
-							</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- Digitala Rekvisitioner - Truckförare & För ledaren -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-
-		<div class="header">
-			<h1>Truckförare kan hantera uppdrag från webb-app</h1>
-		</div>
-
-		<div class="content-container" style="gap: 1.25rem; align-items: flex-start;">
-			<div class="content-text" style="flex: 1; min-width: 0;">
-				<h2 style="margin: 0 0 0.5rem 0;">För truckföraren</h2>
-				<div class="group-column flex-1" style="gap: 0.35rem;">
-					<div class="box-border-left">
-						<i class="icon fas fa-stream"></i>
-						<div class="text-box">
-							<h3>Se kön</h3>
-							<p>Se kön av avrop från operatörer med eventuella bilder på material</p>
-						</div>
-					</div>
-
-					<div class="box-border-left">
-						<i class="icon fas fa-sort"></i>
-						<div class="text-box">
-							<h3>Ändra ordning</h3>
-							<p>Kan ändra i ordningen, valt uppdrag hamnar längst upp i kön</p>
-						</div>
-					</div>
-
-					<div class="box-border-left">
-						<i class="icon fas fa-barcode"></i>
-						<div class="text-box">
-							<h3>Scanna material</h3>
-							<p>Möjlighet at scanna materialets streckkod för att bekräfta att materialet har hämtats i rätt kvantitet</p>
-						</div>
-					</div>
-
-					<div class="box-border-left">
-						<i class="icon fas fa-clock"></i>
-						<div class="text-box">
-							<h3>Styr avrapportering</h3>
-							<p>Kan ställa in när avrapporteringen av material ska göras mot Monitor</p>
-						</div>
-					</div>
-
-					<div class="box-border-left">
-						<i class="icon fas fa-boxes"></i>
-						<div class="text-box">
-							<h3>Registrera utfall</h3>
-							<p>Faktisk hämtad antal och eventuella nya lagerplatser kan registreras</p>
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<div class="content-text" style="flex: 1; min-width: 0;">
-				<h2 style="margin: 0 0 0.5rem 0;">För ledaren</h2>
-				<div class="group-column flex-1" style="gap: 0.35rem;">
-					<div class="box-border-left">
-						<i class="icon fas fa-chart-line"></i>
-						<div class="text-box">
-							<h3>All statistik sparas</h3>
-							<p>All statistik sparas och kan tillgängliggöras i webbgränssnitt</p>
-						</div>
-					</div>
-
-					<div class="box-border-left">
-						<i class="icon fas fa-warehouse"></i>
-						<div class="text-box">
-							<h3>Optimera lagerplacering</h3>
-							<p>Analysera vilka artiklar som är mest efterfrågade / tar längst tid och optimera lagerplacering därefter</p>
-						</div>
-					</div>
-
-					<div class="box-border-left">
-						<i class="icon fas fa-stopwatch"></i>
-						<div class="text-box">
-							<h3>Mät effektivitet</h3>
-							<p>Mät effektivitet av olika truckförare</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- Rekvisition: truck -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<div class="content-container" style="flex-direction: column; align-items: stretch; justify-content: stretch; min-height: 0; padding: 4px 10px 8px 10px;">
-			<div class="screenshot-shadow rounded-xl overflow-hidden bg-white" style="flex: 1; min-height: 0; width: 100%; border-radius: 10px;">
-				<iframe
-					src="rekvisition/truck.html"
-					title="Truckvy – materialavrop"
-					scrolling="no"
-					style="width: 100%; height: 100%; border: 0; border-radius: 10px; background: white;"
-				></iframe>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- Förutsättningar -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-		<div class="header">
-			<h1>Hur lösningarna tillhandahålls och förutsättningar</h1>
-		</div>
-		<div class="content-container" style="align-items: stretch;">
-			<div class="content-text w-full">
-				<div class="group-column" style="gap: 0.9rem;">
-					<div class="box-border-left">
-						<i class="icon fas fa-plug"></i>
-						<div class="text-box">
-							<p>Åtkomst till Monitors API krävs för att lösningarna ska integreras med Monitor.</p>
-						</div>
-					</div>
-					<div class="box-border-left">
-						<i class="icon fas fa-database"></i>
-						<div class="text-box">
-							<p>Finns det möjlighet till databaskoppling via ODBC så är det fördelaktigt, men inte ett krav.</p>
-						</div>
-					</div>
-					<div class="box-border-left">
-						<i class="icon fas fa-cloud"></i>
-						<div class="text-box">
-							<p>Lösningarna driftas och underhålls via Digital Edges molntjänst.</p>
-						</div>
-					</div>
-					<div class="box-border-left">
-						<i class="icon fas fa-users"></i>
-						<div class="text-box">
-							<p>Ingen begränsning på antal användare, datorer eller skärmar.</p>
-						</div>
-					</div>
-					<div class="box-border-left">
-						<i class="icon fas fa-desktop"></i>
-						<div class="text-box">
-							<p>För lösningen "Skärmar i fabriken" stöds upp till 5 olika vyer.</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- Tidsplan -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-		<div class="header">
-			<h1>Tidsplan</h1>
-		</div>
-		<div class="content-container" style="align-items: stretch;">
-			<div class="content-text w-full">
-				<div class="group-column" style="gap: 0.9rem;">
-					<div class="box-border-left">
-						<i class="icon fas fa-user-cog"></i>
-						<div class="text-box">
-							<p>Tar gärna kontakt med IT-ansvarig så fort som möjligt. Koppling till Monitor, nätverkskonfiguration etc. kan dra ut på tiden.</p>
-						</div>
-					</div>
-					<div class="box-border-left">
-						<i class="icon fas fa-hourglass-start"></i>
-						<div class="text-box">
-							<p>Ca 8 veckors implementationstid från att vi får tillgång till Monitors API tills att första lösningen kan vara på plats.</p>
-						</div>
-					</div>
-					<div class="box-border-left">
-						<i class="icon fas fa-layer-group"></i>
-						<div class="text-box">
-							<p>Därefter ca 6 veckors implementationstid för varje ny lösning.</p>
-						</div>
-					</div>
-					<div class="box-border-left">
-						<i class="icon fas fa-pencil-ruler"></i>
-						<div class="text-box">
-							<p>Bilderna i denna presentation är en utgångspunkt. Slutgiltig utformning bestäms under projektets första två veckor.</p>
-						</div>
-					</div>
-					<div class="box-border-left">
-						<i class="icon fas fa-vial"></i>
-						<div class="text-box">
-							<p>Efter att en lösning lanseras inleds en testperiod på 3 veckor där Ekovent kan komma med feedback.</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<!----------------------------------------------------------------------------->
-	<!-- Budget -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<img src="../img/DE_black.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-		<div class="header">
-			<h1>Budget</h1>
-		</div>
-		<div class="content-container" style="flex-direction: column; align-items: stretch; gap: 1.5rem;">
-			<div class="group-row" style="gap: 1.5rem; align-items: stretch;">
-				<div class="content-text" style="flex: 1; min-width: 0;">
-					<div class="text-box-highlight" style="height: 100%; display: flex; flex-direction: column;">
-						<h2 style="margin-bottom: 0.6rem;">Installationsavgift per lösning: 50 tkr</h2>
-						<p style="margin-top: auto;">Finansierar utvecklingsarbetet avseende anpassningar samt arbetet vi nedlägger för installation och framdrift i allmänhet.</p>
-					</div>
-				</div>
-				<div class="content-text" style="flex: 1; min-width: 0;">
-					<div class="text-box-highlight">
-						<h2 style="margin-bottom: 0.6rem;">Baslicensavgift inkl. en lösning: 5 tkr / månad</h2>
-						<p>Därefter ytterligare 1 tkr / månad för varje extra lösning.</p>
-						<p style="margin-top: 0.6rem;">Finansierar drift och löpande tillgång till systemet, och all nödvändig licens till mjukvaran.</p>
-					</div>
-				</div>
-			</div>
-			<div class="content-text w-full">
-				<div class="group-row" style="gap: 1.5rem; align-items: stretch;">
-					<div class="box-border-left" style="flex: 1;">
-						<i class="icon fas fa-microchip"></i>
-						<div class="text-box">
-							<p>Kostnader för eventuell hårdvara ingår inte i priset.</p>
-						</div>
-					</div>
-					<div class="box-border-left" style="flex: 1;">
-						<i class="icon fas fa-file-invoice-dollar"></i>
-						<div class="text-box">
-							<p>Alla priser anges exkl. moms.</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<p style="position: absolute; bottom: 2.5%; left: 4.7%; margin: 0; font-size: 0.85rem; color: var(--color-gray);">Priserna är giltiga till 2026-10-31</p>
-	</section>
-	<!----------------------------------------------------------------------------->
-	<!-- Chapter: Thank you and contact -->
-	<!----------------------------------------------------------------------------->
-	<section class="slide-container">
-		<div class="chapter-container" style="background-color: var(--color-red);">
-			<img src="../img/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-			<h1>Vi ser fram emot ett bra samarbete!</h1>
-			<div class="content-container" style="align-self: stretch;">
-				<div class="content-text" style="color: var(--color-white);">
-					<div style="width: 100%; text-align: center;">
-						<p style="margin: 0; text-align: center;">
-							Vid frågor och funderingar, vänligen kontakta:
-							<br/>
-							<br/>Kerry Zhang
-							<br/><u><a href="mailto:kerry@digitaledge.se">kerry@digitaledge.se</a></u>
-							<br/>+46 73 763 37 21
-						</p>
-					</div>
-				</div>
-			</div>
-			<!-- Background image -->
-			<div class="absolute inset-0 z-0 overflow-hidden">
+			<div style="position: absolute; bottom: -5%; left: 0; right: 0; display: flex; justify-content: center; align-items: flex-end; height: 36%;">
 				<img
-					src="../img/hands.png"
-					class="absolute opacity-50
-						top-[20%] left-[30%] opacity-60
-						w-[900px] shadow_custom"
-					style="transform: scaleX(-1);"
-					>
+					src="img/plock0.png"
+					alt="Sökbara Foton"
+					class="screenshot-shadow"
+					style="border-radius: 22px; max-height: 420px; width: auto; transform: rotate(-6deg);"
+				>
 			</div>
 		</div>
 	</section>

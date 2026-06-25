@@ -8,6 +8,7 @@
   - finns tillgängliga i respektive fabrik
   - redan behövs av andra kundordrar
   - först måste tillverkas i den ena fabriken och därefter förflyttas till den andra
+    - tillverkningskapacitet och beläggning i respektive fabrik, för att kunna beräkna färdigställandedatum för ny tillverkning
   - riskerar att bli en begränsning för orderns leveransdatum
 - Idag behövs manuella kontroller av detaljerna i slutprodukterna för att säkerställa att materialet räcker till rätt order vid rätt tidpunkt
 
@@ -15,7 +16,7 @@
 
 - Informationen finns till stor del i Monitor, men presenteras inte som en samlad leveranstidskontroll (LTK) över båda fabrikerna
 - Ekovent behöver växla mellan bolagen i Monitor, vilket gör det svårt för säljarna att förstå hela produktions- och materialflödet bakom ett möjligt leveransdatum
-- Enligt Ekovents erfarenhet visar LTK förflyttningen mellan fabrikerna, men tar inte fullt hänsyn till att detaljen först kan behöva tillverkas i den första fabriken innan den kan flyttas och användas i den andra
+- Enligt Ekovents erfarenhet visar LTK förflyttningen mellan fabrikerna, men tar inte fullt hänsyn till att detaljen först kan behöva tillverkas i den första fabriken, vilket i sin tur beror på den fabrikens kapacitet och beläggning
 - Materialklarering används för att skydda material till ordrar, men görs vanligtvis bara ungefär en vecka framåt eftersom en tidigare klarering riskerar att låsa material som andra ordrar behöver
 - Kundordrar kan därför konkurrera om samma framtida material utan att sambandet blir tydligt
 - Orderknutna detaljer försvårar bilden ytterligare, eftersom material kan se tillgängligt ut för en order trots att det i praktiken redan är bundet till en annan
@@ -23,7 +24,7 @@
 
 # Solution
 
-- För att adressera dessa problem föreslår Digital Edge ett nytt webbgränssnitt för att skapa kundordrar med en leveranstidskontroll anpassad till Ekovents flöde över båda fabrikerna
+- För att adressera dessa problem föreslår Digital Edge ett nytt webbgränssnitt, Delivery Flow, för att skapa kundordrar med en leveranstidskontroll anpassad till Ekovents flöde över __båda fabrikerna__
 - Leveranstidskontrollen beräknar orderns tidigast möjliga färdigdatum utifrån
   - aktuella och framtida lagersaldon i båda fabrikerna
   - materialbehov från befintliga och nya kundordrar
