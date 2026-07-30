@@ -231,11 +231,42 @@ Use distinct, intentional colors that still fit the DE visual language.
 - If a deck uses local JS modules or iframe demos, serve the repo locally, for example:
 
 ```bash
-python3 -m http.server
+uv run python -m http.server
 ```
 
 - `presentationmode.js` depends on the shared play button markup and `.slide-container`
 - `pagenumber.js` depends on each slide being a `.slide-container`
+
+### Rendering and validating slides
+
+Use the root-level `render_slides.py` utility to render presentation slides with
+Playwright:
+
+```bash
+uv run python render_slides.py <presentation>/index.html
+```
+
+- The script renders every `.slide-container` at 1280x720 and writes PNG files
+  to `/tmp/slides-render` by default
+- The script checks for text outside the slide bounds and exits with a non-zero
+  status when overflow is detected
+- Render selected slides with `--slides`, for example:
+
+```bash
+uv run python render_slides.py demex.se/utleverans/index.html --slides 3 7
+```
+
+- Set a separate screenshot directory with `--output-dir`
+- Use `--chromium-executable` only when automatic Playwright Chromium discovery
+  does not find a usable browser
+- Inspect the generated screenshots after rendering; a passing geometry check
+  does not replace visual review
+- Run the utility as a plain command. Do not embed Playwright code in
+  `python - <<'PY'` heredocs, because shell redirection prevents persistent
+  command approval from matching
+- Use the persistent approval prefix
+  `["uv", "run", "python", "render_slides.py"]` when Chromium must run outside
+  the sandbox
 
 ## Practical Guidance For Agents
 

@@ -26,3 +26,14 @@ In `style.css` the `@media print` section handles print settings.
 Chrome doesn't render shadows correctly, so I used Safari instead. 
 In Safari print settings, I created a custom page size with width=304 mm, height = 171 mm, keeping the 1280x720 ratio. And 0 margins. 
 Ensure that `Print backgrounds` is checked.
+
+# Playwright
+
+Used by LLMs to render and validate slides. Install with:
+
+```
+uv sync
+uv run playwright install chromium
+```
+
+Verify works: `uv run playwright open -b chromium https://example.com`
