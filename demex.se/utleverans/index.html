@@ -85,6 +85,43 @@
 			margin-top: 0.7rem;
 		}
 
+		.module-planning-callout {
+			background-color: var(--color-lightblue);
+			border-radius: 7px;
+			color: var(--color-white);
+			font-size: 1.05rem;
+			font-weight: bold;
+			margin: 1.5rem auto 0;
+			padding: 0.75rem 1rem;
+			text-align: center;
+			width: fit-content;
+		}
+
+		.module-overview-content {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.module-overview-content .module-planning-callout {
+			margin-top: auto;
+		}
+
+		.module-column {
+			display: flex;
+			flex-direction: column;
+			gap: 1rem;
+		}
+
+		.module-card {
+			border: 2px solid var(--color-lightblue);
+			border-radius: 7px;
+			padding: 0.8rem 1rem;
+		}
+
+		.module-card h2:first-child {
+			margin-top: 0;
+		}
+
 		.chapter-flow {
 			display: flex;
 			flex-direction: column;
@@ -211,7 +248,7 @@
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
 		<div class="header">
-			<h1>Övergripande flöde</h1>
+			<h1>Användarperspektiv: övergripande flöde</h1>
 		</div>
 		<div class="utleverans-content compact">
 			<div class="bullet-columns">
@@ -263,6 +300,74 @@
 						<li>Foton för bekräftelse</li>
 					</ul>
 				</div>
+			</div>
+		</div>
+	</section>
+
+	<!----------------------------------------------------------------------------->
+	<!-- Teknisk indelning i de moduler som behöver utvecklas -->
+	<!----------------------------------------------------------------------------->
+	<section class="slide-container">
+		<div class="header">
+			<h1>Tekniskt perspektiv: tre moduler som behöver utvecklas</h1>
+		</div>
+		<div class="utleverans-content compact module-overview-content">
+			<div class="bullet-columns">
+				<div class="flow-column module-card">
+					<h2>Webbgränssnitt</h2>
+					<h3>Skapa utleverans (kundorder → utleverans)</h3>
+					<ul>
+						<li>Syfte: omvandla kundordrar (kundorderrader) till utleveranser</li>
+						<li>Kalendervy med alla kundordrar efter leveransdatum</li>
+						<li>En utleverans är en grupp av kundorderrader med samma kund, leveransadress, leveransdatum</li>
+					</ul>
+					<h3>Skapa sändning och boka speditör (utleverans → sändning)</h3>
+					<ul>
+						<li>Syfte: omvandla utleveranser till bokade sändningar hos speditör</li>
+						<li>Registrera sändning
+							<ul>
+								<li>Skapar en sändning i Monitor</li>
+								<li>Kan exporteras till speditör via Monitor</li>
+							</ul>
+						</li>
+					</ul>
+					<h3>Heijunka</h3>
+					<ul>
+						<li>Kalendervy med registrerade sändningar och deras status</li>
+						<li>Sälj kan se status på sändningarna och även lägga in beställningar på utleveranser</li>
+						<li>Logistik kan få tillgång till listor och instruktioner för plockning, packning, lastning, hämtning</li>
+					</ul>
+				</div>
+				<div class="module-column">
+					<div class="flow-column module-card">
+						<h2>Flakplanering och palletering</h2>
+						<ul>
+							<li>Inläsning av artikeldimensioner</li>
+							<li>Definiera staplingsregler</li>
+							<li>Algoritm för att kombinera ovan till optimal palletering och flakplanering</li>
+							<li>3D-visualisering</li>
+							<li><strong>Valfria avancerade inställningar:</strong> möjlighet att redigera palleteringen och flakmeterberäkningen</li>
+						</ul>
+					</div>
+					<div class="flow-column module-card">
+						<h2>Plock-app</h2>
+						<ul>
+							<li>Plocklistor</li>
+							<li>Palleteringsinstruktioner</li>
+							<li>Flakmeterberäkning</li>
+							<li>Utskrift av dokument: följesedlar, pallflaggor
+								<ul>
+									<li>Fraktsedlar och speditörsetiketter om vi kan få tag på dessa från speditören</li>
+								</ul>
+							</li>
+							<li>Signering av speditör</li>
+							<li>Foton för bekräftelse</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="module-planning-callout">
+				Projektplanering: behövs alla moduler och i vilken ordning kan de implementeras?
 			</div>
 		</div>
 	</section>
@@ -565,12 +670,13 @@
 	</section>
 
 	<!----------------------------------------------------------------------------->
-	<!-- Chapter: Förutsättningar -->
+	<!-- Chapter: Flakplanering och palletering -->
 	<!----------------------------------------------------------------------------->
 	<section class="slide-container">
 		<div class="chapter-container" style="background-color: var(--color-purple);">
 			<img src="../../img/DE_white.svg" alt="Digital Edge Logo" class="de-logo-watermark">
-			<h1>Förutsättningar</h1>
+			<h1>Flakplanering och palletering</h1>
+			<h2>Algoritm, inläsning av artikeldimensioner och staplingsregler</h2>
 		</div>
 	</section>
 
