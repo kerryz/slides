@@ -4,7 +4,7 @@ PowerPoint-like slides, using plain HTML and CSS, enabling LLM-assisted slide cr
 
 * CSS classes as default building blocks for slides, see `demex.se/style.css`
 * Tailwind: `tailwindcss -i demex.se/index.css -w -o demex.se/tailwind.css`
-* Local server if you need js functionality, e.g. presentation mode: `python3 -m http.server`
+* Local server if you need js functionality, e.g. presentation mode: `uv run python -m http.server 8020`
 * see `demex.se/README.md` for demex-specific `three.js` part, this will probably not be needed for most other presentations
 
 # Presentation mode
@@ -18,7 +18,7 @@ PowerPoint-like slides, using plain HTML and CSS, enabling LLM-assisted slide cr
 
 To also hide browser url and tabs bar, one can launch e.g. Chrome with the `--app` argument:
 
-    /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --app=http://localhost:8000/digitaledge.se/index.html 
+    /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --app=http://localhost:8020/digitaledge.se/index.html 
 
 # Export to PDF
 
