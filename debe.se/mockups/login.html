@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Inloggning</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<style>
+		body { display: grid; grid-template-columns: 1fr 1fr; }
+		.brand { display: flex; flex-direction: column; padding: 56px 50px; background: var(--prussian); color: #fff; }
+		.brand img { width: 220px; }
+		.brand div { margin: auto 0; }
+		.brand h1 { color: #fff; font-size: 46px; }
+		.brand p { margin-top: 14px; font-size: 19px; font-weight: 300; }
+		.login { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 50px; }
+		.code { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+		.code .field { text-align: center; font-size: 21px; min-height: 52px; }
+	</style>
+</head>
+<body>
+	<div class="brand">
+		<img src="../img/debe_logo_white.svg" alt="Debe">
+		<div>
+			<h1>Välkommen till Debes B2B-portal</h1>
+			<p>Er partner för rent vatten, avlopp och geoenergi</p>
+		</div>
+	</div>
+	<div class="login">
+		<h1>Logga in</h1>
+		<div><span class="label">E-postadress</span><div class="field">anna@exempelvvs.example</div></div>
+		<div>
+			<span class="label">Engångskod, skickad till din e-post</span>
+			<div class="code"><div class="field">4</div><div class="field">8</div><div class="field">1</div><div class="field"></div><div class="field"></div><div class="field"></div></div>
+		</div>
+		<span class="btn full">Logga in</span>
+		<span class="link">Skicka en ny kod</span>
+		<p class="card tint">Portalen är endast för företagskunder. Saknar du inloggning? Kontakta din säljare.</p>
+	</div>
+</body>
+</html>

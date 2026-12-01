@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Produktlista</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<script src="mock.js"></script>
+	<style>
+		.layout { grid-template-columns: 190px 1fr; }
+		.filter p { padding: 6px 0; }
+		.filter h3 { margin: 16px 0 4px; }
+		.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+		.product { display: flex; flex-direction: column; gap: 4px; height: 244px; padding: 10px 12px; }
+		.product img { width: 100%; height: 82px; }
+		.product .row { margin-top: auto; }
+		.product .btn { padding: 8px 11px; font-size: 15px; }
+		.product s { font-size: 13px; }
+	</style>
+</head>
+<body data-nav="Produkter">
+	<main class="cols layout">
+		<div class="filter">
+			<h2>Kategorier</h2>
+			<p>Vattenrening</p><p>Geoenergi</p><p><b>Cirkulation</b></p><p>Värmereglering</p><p>V/A</p><p>Vattenförsörjning</p>
+			<h3>Lagerstatus</h3>
+			<p><i class="far fa-square"></i>&nbsp; I lager</p><p><i class="far fa-square"></i>&nbsp; Få kvar</p><p><i class="far fa-square"></i>&nbsp; Beställningsvara</p>
+		</div>
+		<div>
+			<h1>Cirkulationspumpar</h1>
+			<div class="grid">
+				<div class="card product"><img src="../img/products/core2.jpg" alt=""><small>2506180</small><h3>Core2 25U-6-180 P</h3><span class="stock in">I lager</span><div class="row between"><div><small><s>2 450 kr</s> −30 %</small><div class="price">1 715 kr</div></div><span class="btn">Köp</span></div></div>
+				<div class="card product"><img src="../img/products/core2.jpg" alt=""><small>2508180</small><h3>Core2 25U-8-180 P</h3><span class="stock in">I lager</span><div class="row between"><div><small><s>2 950 kr</s> −30 %</small><div class="price">2 065 kr</div></div><span class="btn">Köp</span></div></div>
+				<div class="card product"><img src="../img/products/core2.jpg" alt=""><small>3208180</small><h3>Core2 32U-8-180 P</h3><span class="stock few">Få kvar</span><div class="row between"><div><small><s>3 200 kr</s> −30 %</small><div class="price">2 240 kr</div></div><span class="btn">Köp</span></div></div>
+				<div class="card product"><img src="../img/products/6307180.jpg" alt=""><small>6307180</small><h3>Delta 65-9/36</h3><span class="stock in">I lager</span><div class="row between"><div><small><s>24 800 kr</s> −25 %</small><div class="price">18 600 kr</div></div><span class="btn">Köp</span></div></div>
+				<div class="card product"><img src="../img/products/6307280.jpg" alt=""><small>6307280</small><h3>Delta D65-12/40</h3><span class="stock order">Beställningsvara</span><div class="row between"><div><small><s>46 000 kr</s> −25 %</small><div class="price">34 500 kr</div></div><span class="btn">Köp</span></div></div>
+				<div class="card product"><img src="../img/products/6306120.jpg" alt=""><small>6306120</small><h3>Delta 150-10/290</h3><span class="stock order">Beställningsvara</span><div class="row between"><small>Pris via offert</small><span class="btn alt">Lägg i varukorg</span></div></div>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

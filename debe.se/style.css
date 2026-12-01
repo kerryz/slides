@@ -1,0 +1,724 @@
+:root {
+    /* PumpSoft's colours, from debefrontend/src/index.css */
+    --font-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+    --color-darkblue: #1f3f7a;       /* --brand-deep */
+    --color-darkblue-2: #0f1d33;     /* --ink */
+    --color-blue: #2c5aa6;           /* --brand */
+    --color-red: #d9532f;            /* --coral */
+    --color-lightblue: #16b8c6;      /* --chart-2 */
+    --color-lightblue-tint: #eaf1fb; /* --brand-soft */
+    --color-teal: #0c8a4e;           /* --good */
+    --color-gray: #6b7891;           /* --ink-3 */
+    --color-line: #c2d3ec;           /* --brand-line */
+    --color-background: #f6f8fb;     /* --background */
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+}
+
+/* Make each <section.slide-container> a separate printed page when printing as PDF */
+@media print {
+    /* set the actual PDF page size to match slides (1280×720) */
+    @page { size: 1280px 720px; margin: 0; }
+
+    html, body { margin: 0; padding: 0; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+    .slide-container {
+        border: 0;
+    }
+}
+
+/* 
+    HTML elements
+*/
+body {
+    font-family: var(--font-sans);
+    color: var(--color-darkblue-2);
+    background-color: var(--color-white);
+}
+
+/* Prevent image stretching */
+img {
+    object-fit: contain;
+    height: auto;
+}
+
+h1 {
+    font-family: var(--font-sans);
+    font-size: clamp(1.5rem, 1.8rem, 2rem);
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: clamp(1.1rem, 1.7rem, 1.4rem);
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 1%;
+}
+
+h3 {
+    font-size: clamp(0.9rem, 1.4rem, 1.1rem);
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 0.5%;
+}
+p {
+    font-size: clamp(0.7rem, 1.2rem, 1.0rem);
+    line-height: 1.4;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+ul {
+    list-style: disc;
+    list-style-position: inside;
+}
+ul>li {
+    padding: 0.5% 0;  /* y, x */
+    font-size: clamp(0.8rem, 1.2rem, 1rem);
+    line-height: 1.5;
+}
+
+/* Nested lists */
+ul > li > ul {
+    list-style: none !important;
+    margin-left: 1.5em;
+    margin-top: 0.2%;
+    margin-bottom: -0.5%;  /* Reduce space before next main list item */
+}
+
+ul > li > ul > li {
+    position: relative;
+    padding-left: 1em;
+    padding-top: 0.2%;
+    padding-bottom: 0.2%;
+}
+
+ul > li > ul > li::before {
+    content: "-";
+    position: absolute;
+    left: 0;
+}
+/* Modern Table Styles */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 1rem 0;
+    background: var(--color-white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+th {
+    background-color: var(--color-darkblue);
+    color: var(--color-white);
+    font-weight: 600;
+    text-align: left;
+    padding: 1rem;
+    font-size: clamp(0.8rem, 1rem, 1.2rem);
+}
+
+td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(100, 116, 139, 0.2);
+    font-size: clamp(0.7rem, 1.1rem, 0.9rem);
+    color: var(--color-darkblue);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:nth-child(even) {
+    background-color: var(--color-lightblue-tint);
+}
+
+tr:hover {
+    background-color: rgba(85, 179, 228, 0.1);
+}
+
+
+
+/* 
+    Slide container
+*/
+.slide-container {
+    width: 1280px;
+    height: 720px;
+    background: #FFFFFF;
+    position: relative;
+    break-after: page;
+    overflow: hidden;
+    border: 1px solid rgba(100, 116, 139, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.ps-logo-watermark {
+    position: absolute;
+    top: 28px;
+    right: 48px;
+    width: 120px;
+}
+
+/*
+    Title page
+*/
+.title-container {
+    padding: 2.5% 4.7% 1.6% 4.7%;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-lightblue-tint);
+    color: var(--color-darkblue);
+}
+/* Light title page: override the white page number set inline by pagenumber.js */
+.slide-container:has(.title-container) .page-number {
+    color: var(--color-darkblue) !important;
+}
+.title-container h1 {
+    font-size: clamp(1.5rem, 2.5rem, 3rem);
+    font-weight: bold;
+    line-height: 1.3;
+    text-align: center;
+}
+.title-container h2 {
+    font-size: clamp(1.1rem, 1.7rem, 1.4rem);
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 0;
+}
+.title-container h3 {
+    font-size: clamp(0.9rem, 1.4rem, 1.1rem);
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+/*
+    Chapter page
+*/
+.chapter-container {
+    padding: 2.5% 4.7% 1.6% 4.7%;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-teal);
+    color: var(--color-white);
+}
+/* Soft chapter color: dark text and page number */
+.chapter-container.chapter-soft { color: var(--color-darkblue); }
+.slide-container:has(.chapter-pyramid) .page-number,
+.slide-container:has(.chapter-soft) .page-number {
+    color: var(--color-darkblue) !important;
+}
+.chapter-container h1 {
+    font-size: clamp(1.5rem, 2.5rem, 3rem);
+    font-weight: bold;
+    line-height: 1.3;
+    text-align: center;
+}
+.chapter-container h2 {
+    font-size: clamp(1.1rem, 1.7rem, 1.4rem);
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 0;
+}
+.chapter-container h3 {
+    font-size: clamp(0.9rem, 1.4rem, 1.1rem);
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+/* Alternative approach for separate title lines */
+.title-lines {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 5% 0;
+}
+
+.title-lines h1 {
+    font-size: clamp(1.5rem, 2.5rem, 3rem);
+    font-weight: bold;
+    line-height: 1.2;
+    margin: 0;
+    text-align: center;
+}
+
+/*
+    Slide sections
+*/
+.header {
+    padding: 2.5% 4.7% 1.6% 4.7%;
+    color: var(--color-darkblue);
+    min-height: 8%;
+    max-height: 15%;
+    box-sizing: border-box;
+}
+.content-container {
+    padding: 1.6% 4.7% 2.5% 4.7%;
+    flex: 1;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    gap: 1%;
+}
+/* 
+    Inside the content-container, there's usually 
+
+    * a text section
+    * an optional visual section.
+    
+    The text section is usually on the left side
+    The optional visual section is on the right side.
+
+    If there's no visual section, the text section will be full width.
+    Minimal width is 25% of the container.
+*/
+.content-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 25%;
+    color: var(--color-darkblue-2);
+}
+.content-visual {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    min-width: 25%;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/*
+    Content groups
+*/
+.group-column {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5%;
+    margin-right: 1.5%; 
+}
+
+.flex-align-center {
+    align-items: center;
+    text-align: center;
+}
+
+.group-row {
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 1.5%;
+    margin-right: 1.5%;
+    flex-wrap: wrap;
+}
+.group-grid {
+    display: grid;
+    gap: 1.5%;
+    margin-bottom: 1.5%;
+    margin-right: 1.5%; 
+}
+
+/*
+    Content boxes
+*/
+.box-border-left {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 1.5%;
+    margin-right: 1.5%;
+    border-radius: 7px;
+    background: var(--color-lightblue-tint);
+    border-left: 3px solid var(--color-darkblue);
+    min-height: 0;
+    color: var(--color-darkblue);
+    padding: min(2.5%, 20px);
+}
+.text-box {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.text-box-highlight {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    border-radius: 7px;
+    min-width: 0;
+    padding: min(2.5%, 20px);
+    background-color: var(--color-lightblue);
+    color: var(--color-white);
+    text-align: center;
+    margin-bottom: 1.5%;
+    margin-right: 1.5%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+.box-center {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    border-radius: 7px;
+    min-width: 0;
+    padding: min(2.5%, 20px);
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5%;
+    margin-right: 1.5%;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.icon {
+    font-size: clamp(1.1rem, 1.7rem, 1.4rem);
+    margin-inline-end: max(2.5%, 20px);
+    margin-top: 0.2%;
+    width: 3.5%;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/*
+    Screenshot styling
+*/
+.screenshot-shadow {
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+/* Two overlapping, slightly rotated screenshots */
+.screenshot-stack {
+    position: relative;
+    width: 660px;
+    height: 550px;
+}
+.screenshot-stack img {
+    position: absolute;
+    max-width: none;
+    border-radius: 6px;
+}
+.screenshot-stack .stack-back {
+    width: 560px;
+    top: 14px;
+    left: 8px;
+    transform: rotate(-3deg);
+}
+.screenshot-stack .stack-front {
+    width: 400px;
+    top: 244px;
+    left: 190px;
+    transform: rotate(3deg);
+}
+
+
+/*
+    Slideshow Player
+*/
+#presentation-controls {
+    position: fixed;
+    bottom: 0rem;
+    left: 640px;
+    transform: translate(-50%, -50%);
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    pointer-events: none;
+}
+
+#presentation-controls.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#play-button {
+    font-size: 2rem;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    border-radius: 50%;
+    width: 3rem;
+    height: 3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#play-button:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* When in presentation mode */
+html.presentation-active {
+    overflow: hidden;
+}
+
+html.presentation-active body {
+    overflow: hidden;
+}
+
+.slide-container.presentation {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    background: white; /* to hide other content */
+}
+
+.slide-container.presentation.active {
+    display: flex; 
+}
+
+
+/*
+    Text slides
+*/
+.text-list {
+    list-style-position: outside;
+    padding-left: 1.2em;
+}
+.text-list > li {
+    font-size: 1.125rem;
+    line-height: 1.45;
+    padding: 5px 0;
+}
+.text-list > li > ul { margin: 4px 0 0 0; }
+.text-list > li > ul > li { font-size: inherit; line-height: inherit; padding-top: 2px; padding-bottom: 2px; }
+
+/*
+    Mockup slides: text on the left, mockup on the right.
+    Each mockup is a page in mockups/ built for 1000x720 and shown at 80%.
+    Clicks are turned off so the arrow keys still change slide.
+*/
+.mockup-slide {
+    gap: 28px;
+    padding-top: 0;
+}
+.mockup-slide .content-text {
+    min-width: 0;
+    justify-content: flex-start;
+}
+.mockup-slide .text-list { padding-left: 1.1em; }
+.mockup-slide .text-list > li { font-size: 1rem; padding: 6px 0; }
+.mockup-frame {
+    flex: 0 0 802px;
+    height: 578px;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    background: var(--color-white);
+    box-shadow: 0 4px 16px rgba(15, 29, 51, 0.10), 0 12px 36px rgba(15, 29, 51, 0.10);
+}
+.mockup-frame iframe {
+    width: 1000px;
+    height: 720px;
+    border: 0;
+    transform: scale(0.8);
+    transform-origin: 0 0;
+    pointer-events: none;
+}
+/*
+    Below the chapter title, down to the bottom of the slide. Uses a screenshot,
+    because an iframe here comes out blank when printed from Safari. The image
+    ends just above the page break, so it isn't moved to the next page.
+*/
+.chapter-mockup {
+    position: absolute;
+    top: 440px;
+    left: 50%;
+    width: 802px;
+    height: 279px;
+    border-bottom: 0;
+    transform: translateX(-50%);
+    box-shadow: 0 6px 18px rgba(15, 29, 51, 0.25), 0 16px 56px rgba(15, 29, 51, 0.40);
+}
+.chapter-mockup img { display: block; width: 800px; max-width: none; }
+.mockup-note {
+    position: absolute;
+    bottom: 10px;
+    left: 60px;
+    font-size: 0.75rem;
+    color: var(--color-gray);
+}
+.note-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 7px;
+    background: var(--color-lightblue-tint);
+    color: var(--color-darkblue);
+}
+.note-box p { font-size: 0.875rem; hyphens: manual; }
+
+/*
+    Tenant diagram
+*/
+.tenant-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+}
+.tenant {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: var(--color-background);
+}
+.tenant h3 { color: var(--color-darkblue); text-align: center; margin-bottom: 2px; }
+.tenant p {
+    padding: 14px 6px;
+    border: 1px solid var(--color-line);
+    border-radius: 7px;
+    background: var(--color-white);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    text-align: center;
+    hyphens: manual;
+}
+.tenant p.tenant-erp {
+    background: var(--color-darkblue);
+    border-color: var(--color-darkblue);
+    color: var(--color-white);
+}
+.tenant.future { border-style: dashed; border-color: var(--color-gray); }
+
+/* Frame around all tenants. The 34px label column keeps the arrows aligned with the tenants. */
+.tenant-platform {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    width: 100%;
+    padding: 14px 12px 14px 0;
+    border: 2px solid var(--color-blue);
+    border-radius: 14px;
+    background: var(--color-lightblue-tint);
+}
+.tenant-platform-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-darkblue);
+    font-weight: bold;
+}
+
+/* Users and their login arrows. The arrows reach into the platform frame. */
+.tenant-user {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 14px;
+    border: 1px solid var(--color-blue);
+    border-radius: 10px;
+    background: var(--color-white);
+    color: var(--color-darkblue-2);
+    font-size: 0.875rem;
+    line-height: 1.3;
+}
+/* Same offset as the Anställd arrows, so the box sits above the middle tenant */
+.content-visual > .tenant-user { position: relative; left: 11px; }
+.tenant-user i { color: var(--color-blue); font-size: 1.25rem; }
+.login-arrow { position: relative; z-index: 1; flex: none; max-width: none; }
+.login-arrow .line { fill: none; stroke: var(--color-blue); stroke-width: 2; }
+.login-arrow .head { fill: var(--color-blue); }
+.staff-arrows { margin-bottom: -16px; }
+
+/* Two-way arrow across the 38px between two PIM boxes */
+.tenant-pim { position: relative; }
+.pim-arrow {
+    position: absolute;
+    top: calc(50% - 6px);
+    left: calc(100% + 1px);
+    z-index: 1;
+    max-width: none;
+}
+.pim-arrow .line { fill: none; stroke: var(--color-red); stroke-width: 2; }
+.pim-arrow .head { fill: var(--color-red); }
+
+.tenant-customers { padding: 0 14px 0 36px; }
+.tenant-customer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -29px;
+}
+
+/*
+    Flow diagrams (inline SVG) in the Pyramid slides
+*/
+.flow { display: block; overflow: visible; flex: none; max-width: none; margin: 0 auto; }
+.flow rect { fill: var(--color-lightblue-tint); stroke: var(--color-blue); stroke-width: 1.5; }
+.flow rect.erp { fill: var(--color-darkblue); stroke: var(--color-darkblue); }
+.flow rect.file { fill: var(--color-white); stroke-dasharray: 6 4; }
+.flow text {
+    fill: var(--color-darkblue-2);
+    font-size: 15px;
+    text-anchor: middle;
+    dominant-baseline: central;
+}
+.flow text.strong, .flow text.start { fill: var(--color-darkblue); font-size: 17px; font-weight: bold; }
+.flow text.start { text-anchor: start; }
+.flow text.on-dark { fill: var(--color-white); }
+.flow .line { fill: none; stroke: var(--color-blue); stroke-width: 2; }
+.flow .head { fill: var(--color-blue); }
+
+/*
+    Pyramid chapter page: full-slide photo, cropped at the bottom.
+    At 1495px wide the top of the pyramid is in the middle of the slide.
+*/
+.chapter-pyramid {
+    justify-content: flex-start;
+    padding-top: 0;
+    background: url("img/Pyramid-of-Khafre-Giza-Egypt.jpg.webp") 0 0 / 1495px auto no-repeat;
+}
+.chapter-pyramid h1 { font-size: 3.25rem; }
+.pyramid-logo {
+    position: absolute;
+    top: 290px;
+    width: 290px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--color-white);
+    box-shadow: 0 6px 20px rgba(15, 29, 51, 0.3);
+}
+
+/*
+    Price slide
+*/
+.price-list > li { padding: 3px 0; }
+.price-list ul ul { list-style: none; margin-left: 1.5em; }
+.price-list ul ul > li { font-size: inherit; line-height: inherit; padding-top: 2px; padding-bottom: 2px; }
+.price-list s { color: var(--color-gray); }
+.terms-box { width: 100%; margin-top: 8px; padding: 20px 22px; }
+.terms-box h2 { margin-bottom: 8px; }
+
+/*
+    Market table on the language slide
+*/
+.market-table { margin: 0; }
+.market-table th, .market-table td { padding: 14px 16px; font-size: 1rem; line-height: 1.4; }
+.market-table td { color: var(--color-darkblue-2); }

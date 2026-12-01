@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Order och fakturor</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<script src="mock.js"></script>
+	<style>table { margin: 12px 0 20px; } td { padding-top: 9px; padding-bottom: 9px; }</style>
+</head>
+<body data-nav="Order &amp; fakturor">
+	<main>
+		<div class="row between"><h1>Order</h1><div class="tabs"><span class="active">Öppna (2)</span><span>Historik</span></div></div>
+		<table>
+			<thead><tr><th>Order</th><th>Datum</th><th>Godsmärkning</th><th>Status</th><th class="num">Summa</th><th></th></tr></thead>
+			<tbody>
+				<tr><td><b>100482</b></td><td>2026-12-01</td><td>Kv. Eken, undercentral</td><td><span class="tag">Ej levererad</span></td><td class="num">33 214 kr</td><td class="num"><span class="link">Visa</span></td></tr>
+				<tr><td><b>100467</b></td><td>2026-11-27</td><td>Servicebil 2</td><td><span class="tag">Dellevererad</span></td><td class="num">21 160 kr</td><td class="num"><span class="link">Visa</span></td></tr>
+			</tbody>
+		</table>
+		<div class="row between"><h1>Fakturor</h1><span class="muted">Senaste 3</span></div>
+		<table>
+			<thead><tr><th>Faktura</th><th>Order</th><th>Fakturadatum</th><th>Förfallodatum</th><th class="num">Summa</th><th></th></tr></thead>
+			<tbody>
+				<tr><td><b>500913</b></td><td>100431</td><td>2026-11-18</td><td>2026-12-18</td><td class="num">6 860 kr</td><td class="num"><span class="link">Visa</span></td></tr>
+				<tr><td><b>500874</b></td><td>100398</td><td>2026-11-05</td><td>2026-12-05</td><td class="num">18 600 kr</td><td class="num"><span class="link">Visa</span></td></tr>
+				<tr><td><b>500820</b></td><td>100352</td><td>2026-10-21</td><td>2026-11-20</td><td class="num">3 360 kr</td><td class="num"><span class="link">Visa</span></td></tr>
+			</tbody>
+		</table>
+	</main>
+</body>
+</html>

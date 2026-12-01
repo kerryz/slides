@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Produktsida</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<script src="mock.js"></script>
+	<style>
+		.layout { grid-template-columns: 230px 1fr 270px; }
+		.photo { height: 272px; display: flex; align-items: center; justify-content: center; }
+		.photo img { height: 235px; width: 195px; }
+		.specs td { padding: 7px 10px; font-size: 14px; }
+		.docs p { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+		.docs i { width: 22px; color: var(--prussian); }
+		.parts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+		.parts .card { padding: 10px 12px; }
+		.parts img { width: 100%; height: 54px; }
+		.parts h3 { min-height: 40px; margin: 2px 0 4px; }
+		.parts .price { font-size: 17px; }
+	</style>
+</head>
+<body data-nav="Produkter">
+	<main>
+		<div class="cols layout">
+			<div class="card photo"><img src="../img/products/6307180.jpg" alt=""></div>
+			<div>
+				<small>Artikelnr 6307180</small>
+				<h1>Pump Delta 65-9/36</h1>
+				<p style="margin: 6px 0 10px;">Cirkulationspump för kalla och varma vätskor i bland annat värmesystem.</p>
+				<table class="specs"><tbody>
+					<tr><td>Anslutning</td><td>DN65</td></tr>
+					<tr><td>Max lyfthöjd</td><td>9,3 m</td></tr>
+					<tr><td>Märkeffekt</td><td>1,1 kW, 3-fas</td></tr>
+					<tr><td>Bygglängd</td><td>340 mm</td></tr>
+				</tbody></table>
+			</div>
+			<div>
+				<small>Listpris <s>24 800 kr</s> &nbsp;Rabatt 25 %</small>
+				<div class="row between" style="margin: 2px 0 10px;"><span class="price" style="font-size: 28px;">18 600 kr</span><span class="stock in">I lager</span></div>
+				<div class="row"><span class="qty">1</span><span class="btn" style="flex: 1;">Lägg i varukorg</span><i class="far fa-heart" style="font-size: 22px; color: var(--prussian);"></i></div>
+				<div class="docs" style="margin-top: 14px;">
+					<h3>Ladda ner</h3>
+					<p><i class="fas fa-file-pdf"></i>Produktblad</p>
+					<p><i class="fas fa-file-pdf"></i>Manual</p>
+					<p><i class="fas fa-image"></i>Produktbild</p>
+				</div>
+			</div>
+		</div>
+		<div class="tabs" style="margin-top: 14px;"><span class="active">Tillbehör (6)</span><span>Reservdelar</span><span>Likvärdiga artiklar</span></div>
+		<div class="parts">
+			<div class="card"><img src="../img/products/6298020.jpg" alt=""><small>6298020</small><h3>Frekvensomformare 0,37–1,1 kW</h3><span class="stock in">I lager</span><div class="row between"><span class="price">5 760 kr</span><span class="link">Lägg till</span></div></div>
+			<div class="card"><img src="../img/products/6298060.jpg" alt=""><small>6298060</small><h3>Differenstryckvakt 0–16 mvp</h3><span class="stock in">I lager</span><div class="row between"><span class="price">1 520 kr</span><span class="link">Lägg till</span></div></div>
+			<div class="card"><img src="../img/products/6305130.jpg" alt=""><small>6305130</small><h3>Pelare H (425–700 mm)</h3><span class="stock few">Få kvar</span><div class="row between"><span class="price">1 000 kr</span><span class="link">Lägg till</span></div></div>
+			<div class="card"><img src="../img/products/6305160.jpg" alt=""><small>6305160</small><h3>Dropplåt H1 450x350</h3><span class="stock in">I lager</span><div class="row between"><span class="price">720 kr</span><span class="link">Lägg till</span></div></div>
+		</div>
+	</main>
+</body>
+</html>

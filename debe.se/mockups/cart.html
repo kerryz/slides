@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Varukorg</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<script src="mock.js"></script>
+	<style>.layout { grid-template-columns: 1fr 265px; align-items: start; } td, th { padding-left: 9px; padding-right: 9px; }</style>
+</head>
+<body>
+	<main>
+		<div class="row between"><h1>Varukorg</h1><span class="link">Spara varukorgen</span></div>
+		<div class="steps"><span class="active">1. Varukorg</span><span>2. Adress</span><span>3. Summering</span><span>4. Klart</span></div>
+		<div class="cols layout">
+			<table>
+				<thead><tr><th></th><th>Artikel</th><th>Antal</th><th class="num">Ditt pris</th><th class="num">Summa</th></tr></thead>
+				<tbody>
+					<tr><td><img src="../img/products/6307180.jpg" alt=""></td><td><b>Pump Delta 65-9/36</b><br><small>6307180</small><br><span class="stock in">I lager</span></td><td><span class="qty">1</span></td><td class="num">18 600 kr</td><td class="num">18 600 kr</td></tr>
+					<tr><td><img src="../img/products/6298020.jpg" alt=""></td><td><b>Frekvensomformare 0,37–1,1 kW</b><br><small>6298020</small><br><span class="stock in">I lager</span></td><td><span class="qty">1</span></td><td class="num">5 760 kr</td><td class="num">5 760 kr</td></tr>
+					<tr><td><img src="../img/products/core2.jpg" alt=""></td><td><b>Pump Core2 25U-6-180 P</b><br><small>2506180</small><br><span class="stock in">I lager</span></td><td><span class="qty">4</span></td><td class="num">1 715 kr</td><td class="num">6 860 kr</td></tr>
+					<tr><td><img src="../img/products/6300150.jpg" alt=""></td><td><b>Avstängningsventil 2-pack, DN25</b><br><small>6300150</small><br><span class="stock few">Få kvar</span></td><td><span class="qty">4</span></td><td class="num">336 kr</td><td class="num">1 344 kr</td></tr>
+				</tbody>
+			</table>
+			<div class="card tint">
+				<h2>Summa</h2>
+				<div class="sum"><span>Artiklar</span><span>32 564 kr</span></div>
+				<div class="sum"><span>Frakt</span><span>650 kr</span></div>
+				<div class="sum total"><span>Totalt</span><span>33 214 kr</span></div>
+				<span class="btn full" style="margin-top: 16px;">Till adress</span>
+				<span class="btn alt full" style="margin-top: 10px;">Begär offert</span>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

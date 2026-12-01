@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Användare och roller</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<script src="mock.js"></script>
+	<style>.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; } .roles p { margin-top: 6px; }</style>
+</head>
+<body data-nav="Användare">
+	<main>
+		<div class="row between"><h1>Användare</h1><span class="btn">Bjud in användare</span></div>
+		<table style="margin: 14px 0 24px;">
+			<thead><tr><th>Namn</th><th>E-postadress</th><th>Roller</th><th></th></tr></thead>
+			<tbody>
+				<tr><td><b>Anna Andersson</b></td><td>anna@exempelvvs.example</td><td><span class="tag">Kundadministratör</span> <span class="tag">Inköpare</span></td><td class="num"><span class="link">Ändra</span></td></tr>
+				<tr><td><b>Bo Berg</b></td><td>bo@exempelvvs.example</td><td><span class="tag">Inköpare</span></td><td class="num"><span class="link">Ändra</span></td></tr>
+				<tr><td><b>Cecilia Ceder</b></td><td>cecilia@exempelvvs.example</td><td><span class="tag">Ekonomi</span></td><td class="num"><span class="link">Ändra</span></td></tr>
+				<tr><td><b>David Dahl</b></td><td>david@exempelvvs.example</td><td><span class="tag">Inköpare</span></td><td class="num"><span class="link">Ändra</span></td></tr>
+			</tbody>
+		</table>
+		<h2>Roller</h2>
+		<div class="roles">
+			<div class="card tint"><h3>Inköpare</h3><p>Ser produkter och priser, lägger order och begär offert</p></div>
+			<div class="card tint"><h3>Ekonomi</h3><p>Ser order och fakturor</p></div>
+			<div class="card tint"><h3>Kundadministratör</h3><p>Bjuder in användare och väljer deras roller</p></div>
+		</div>
+	</main>
+</body>
+</html>

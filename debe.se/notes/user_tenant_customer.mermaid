@@ -1,0 +1,85 @@
+classDiagram
+    direction LR
+
+    class User {
+        UUID id
+        str? email
+        str display_name
+    }
+
+    class Tenant {
+        UUID id
+        str code
+        str name
+        ERP erp
+    }
+
+    class ERP {
+        <<enumeration>>
+        PYRAMID
+        SAP
+    }
+
+    class Customer {
+        UUID id
+        UUID tenant_id
+        str name
+        str? erp_customer_number
+    }
+
+    class CustomerMembership {
+        UUID id
+        UUID user_id
+        UUID customer_id
+        frozenset~CustomerRole~ roles
+        datetime? revoked_at
+    }
+
+    class StaffMembership {
+        UUID id
+        UUID user_id
+        UUID tenant_id
+        frozenset~StaffRole~ roles
+        datetime? revoked_at
+    }
+
+    class CustomerRole {
+        <<enumeration>>
+        BUYER
+        FINANCE
+        CUSTOMER_ADMIN
+    }
+
+    class StaffRole {
+        <<enumeration>>
+        SALES
+        PIM_EDITOR
+        TENANT_ADMIN
+    }
+
+    class AccessContext {
+        <<union>>
+    }
+
+    class CustomerAccess {
+        portal = customer
+    }
+
+    class StaffAccess {
+        portal = staff
+    }
+
+    User "1" --> "0..*" CustomerMembership : customer access
+    User "1" --> "0..*" StaffMembership : staff access
+    Tenant "1" --> "0..*" Customer : customers
+    CustomerMembership "0..*" --> "1" Customer : grants access to
+    StaffMembership "0..*" --> "1" Tenant : grants access to
+
+    Tenant ..> ERP : uses
+    CustomerMembership ..> CustomerRole
+    StaffMembership ..> StaffRole
+
+    AccessContext ..> CustomerAccess : customer variant
+    AccessContext ..> StaffAccess : staff variant
+    CustomerAccess --> "1" CustomerMembership : active membership
+    StaffAccess --> "1" StaffMembership : active membership

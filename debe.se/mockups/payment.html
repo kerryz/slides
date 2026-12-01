@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Förskottsbetalning</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<script src="mock.js"></script>
+	<style>
+		.layout { grid-template-columns: 1fr 1fr; align-items: start; }
+		.option { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+		.option i { width: 24px; font-size: 21px; color: var(--prussian); }
+		.selected { border: 2px solid var(--capri); }
+	</style>
+</head>
+<body data-basket="2" data-user="Erik Eriksson" data-customer="Exempel Rör AB">
+	<main>
+		<h1>Betalning</h1>
+		<div class="steps"><span class="done">1. Varukorg</span><span class="done">2. Adress</span><span class="done">3. Summering</span><span class="active">4. Betalning</span><span>5. Klart</span></div>
+		<div class="cols layout">
+			<div>
+				<h2>Välj betalsätt</h2>
+				<div class="card option selected"><i class="fas fa-credit-card"></i><div><b>Kort</b><br><small>Betala hos betalleverantören</small></div></div>
+				<div class="card option"><i class="fas fa-mobile-alt"></i><div><b>Swish</b><br><small>Betala i mobilen</small></div></div>
+				<p class="card tint" style="margin-top: 18px;">Ordern betalas i förskott. Den skickas till Debe när betalningen är bekräftad.</p>
+			</div>
+			<div class="card tint">
+				<h2>Din order</h2>
+				<div class="sum"><span>2 × Pump Core2 25U-6-180 P</span><span>4 900 kr</span></div>
+				<div class="sum"><span>2 × Avstängningsventil 2-pack</span><span>960 kr</span></div>
+				<div class="sum"><span>Frakt</span><span>150 kr</span></div>
+				<div class="sum total"><span>Totalt</span><span>6 010 kr</span></div>
+				<span class="btn full" style="margin-top: 14px;">Gå till betalning</span>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

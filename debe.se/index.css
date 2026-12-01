@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --color-darkblue: #1f3f7a;
+  --color-darkblue-2: #0f1d33;
+  --color-blue: #2c5aa6;
+  --color-red: #d9532f;
+  --color-lightblue: #16b8c6;
+  --color-lightblue-tint: #eaf1fb;
+  --color-teal: #0c8a4e;
+  --color-gray: #6b7891;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+}

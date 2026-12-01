@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Favoriter och sparade varukorgar</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<script src="mock.js"></script>
+	<style>.carts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; } td { padding-top: 7px; padding-bottom: 7px; } td .btn { padding: 7px 14px; }</style>
+</head>
+<body data-nav="Favoriter">
+	<main>
+		<h1>Favoriter</h1>
+		<table style="margin: 12px 0 20px;">
+			<thead><tr><th></th><th>Artikel</th><th>Lagerstatus</th><th class="num">Ditt pris</th><th></th></tr></thead>
+			<tbody>
+				<tr><td><img src="../img/products/core2.jpg" alt=""></td><td><b>Pump Core2 25U-6-180 P</b><br><small>2506180</small></td><td><span class="stock in">I lager</span></td><td class="num">1 715 kr</td><td class="num"><span class="btn">Köp</span></td></tr>
+				<tr><td><img src="../img/products/6300150.jpg" alt=""></td><td><b>Avstängningsventil 2-pack, DN25</b><br><small>6300150</small></td><td><span class="stock few">Få kvar</span></td><td class="num">336 kr</td><td class="num"><span class="btn">Köp</span></td></tr>
+				<tr><td><img src="../img/products/6298060.jpg" alt=""></td><td><b>Differenstryckvakt 0–16 mvp</b><br><small>6298060</small></td><td><span class="stock in">I lager</span></td><td class="num">1 520 kr</td><td class="num"><span class="btn">Köp</span></td></tr>
+			</tbody>
+		</table>
+		<h1>Sparade varukorgar</h1>
+		<div class="carts">
+			<div class="card"><h2>Kv. Eken, undercentral</h2><p class="muted" style="margin: 4px 0 12px;">4 artiklar, sparad 2026-11-24</p><div class="row between"><span class="price">32 564 kr</span><span class="btn">Öppna varukorg</span></div></div>
+			<div class="card"><h2>Påfyllning servicebil</h2><p class="muted" style="margin: 4px 0 12px;">2 artiklar, sparad 2026-11-10</p><div class="row between"><span class="price">20 510 kr</span><span class="btn">Öppna varukorg</span></div></div>
+		</div>
+	</main>
+</body>
+</html>

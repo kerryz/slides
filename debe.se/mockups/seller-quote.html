@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Säljarportal: Hantera offert</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<script src="mock.js"></script>
+	<style>.layout { grid-template-columns: 1fr 275px; align-items: start; } .item { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; margin-top: 10px; padding: 10px 14px; } .item img { width: 56px; height: 50px; } .edit { display: grid; grid-template-columns: 1fr 130px; gap: 12px; } .field { white-space: nowrap; }</style>
+</head>
+<body data-portal="seller" data-nav="Offerter">
+	<main>
+		<div class="row between"><h1>Offert OFF-2041</h1><span>Kund: <b>Exempel VVS AB</b></span></div>
+		<div class="steps"><span class="done">1. Förfrågan</span><span class="active">2. Artikel och pris</span><span>3. Offert skickad</span><span>4. Order</span></div>
+		<div class="cols layout">
+			<div>
+				<div class="card">
+					<div class="row"><img src="../img/products/6306120.jpg" alt="" style="width: 56px; height: 56px;"><div><h3>1 × Pump Delta 150-10/290</h3><small>6306120</small> &nbsp;<span class="tag">Offertartikel</span></div></div>
+					<div class="edit" style="margin-top: 14px;">
+						<div><span class="label">Faktisk artikel</span><div class="field row between"><span>EX-1001 Delta 150-10/290, vald variant</span><i class="fas fa-chevron-down"></i></div></div>
+						<div><span class="label">Pris</span><div class="field num">84 500 kr</div></div>
+					</div>
+					<p style="margin-top: 10px;"><small><i class="fas fa-eye-slash"></i>&nbsp; Artikeln visas inte i kundens sortiment</small></p>
+				</div>
+				<div class="card item"><img src="../img/products/6298020.jpg" alt=""><div><b>2 × Frekvensomformare 0,37–1,1 kW</b><br><small>6298020</small></div><span class="num">11 520 kr</span></div>
+				<div class="card item"><img src="../img/products/6298060.jpg" alt=""><div><b>1 × Differenstryckvakt 0–16 mvp</b><br><small>6298060</small></div><span class="num">1 520 kr</span></div>
+			</div>
+			<div class="card tint">
+				<h2>Summa</h2>
+				<div class="sum"><span>Artiklar</span><span>97 540 kr</span></div>
+				<div class="sum" style="align-items: center;"><span>Frakt <small>(kan justeras)</small></span><span class="qty">1 850 kr</span></div>
+				<div class="sum total"><span>Totalt</span><span>99 390 kr</span></div>
+				<span class="btn full" style="margin-top: 16px;">Skicka offert</span>
+				<span class="btn alt full" style="margin-top: 10px;">Gör om till order</span>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

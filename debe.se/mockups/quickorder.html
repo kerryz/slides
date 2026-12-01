@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Snabborder och Excel-import</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<script src="mock.js"></script>
+	<style>
+		.layout { grid-template-columns: 1fr 1fr; margin: 14px 0 18px; }
+		.line { display: grid; grid-template-columns: 1fr 70px auto; gap: 8px; margin-top: 10px; }
+		.drop { border: 2px dashed #8fa3b2; text-align: center; padding: 14px; margin-top: 10px; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Snabborder</h1>
+		<div class="cols layout">
+			<div class="card"><h2>Skriv artikelnummer</h2><div class="line"><div class="field">Artikelnummer</div><div class="field">1</div><span class="btn">Lägg till</span></div><p style="margin-top: 12px;"><small>Tryck Enter för att lägga till nästa rad.</small></p></div>
+			<div class="card"><h2>Importera från Excel</h2><div class="drop"><i class="fas fa-file-excel" style="color: var(--ok);"></i>&nbsp; <b>bestallning.xlsx</b> – 5 rader lästa<br><span class="link">Ladda ner Excel-mall</span></div></div>
+		</div>
+		<table>
+			<thead><tr><th>Artikelnr</th><th>Artikel</th><th class="num">Antal</th><th>Status</th><th class="num">Summa</th></tr></thead>
+			<tbody>
+				<tr><td>2506180</td><td>Pump Core2 25U-6-180 P</td><td class="num">10</td><td><span class="stock in">I lager</span></td><td class="num">17 150 kr</td></tr>
+				<tr><td>6300150</td><td>Avstängningsventil 2-pack, DN25</td><td class="num">10</td><td><span class="stock few">Få kvar</span></td><td class="num">3 360 kr</td></tr>
+				<tr><td>6298060</td><td>Differenstryckvakt 0–16 mvp</td><td class="num">2</td><td><span class="stock in">I lager</span></td><td class="num">3 040 kr</td></tr>
+				<tr><td>6306120</td><td>Pump Delta 150-10/290</td><td class="num">1</td><td><span class="tag">Offertartikel</span></td><td class="num">Via offert</td></tr>
+				<tr><td class="error"><b>9999999</b></td><td class="error">Artikelnumret hittades inte</td><td class="num">2</td><td><span class="link">Rätta raden</span></td><td class="num">–</td></tr>
+			</tbody>
+		</table>
+		<div class="row between" style="margin-top: 16px;"><span>4 av 5 rader kan läggas i varukorgen</span><div class="row"><span class="price">23 550 kr</span><span class="btn">Lägg 4 rader i varukorgen</span></div></div>
+	</main>
+</body>
+</html>

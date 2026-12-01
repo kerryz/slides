@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Adress och summering</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<script src="mock.js"></script>
+	<style>
+		.layout { grid-template-columns: 1fr 1fr; align-items: start; }
+		.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 14px; }
+		.choice .card { padding: 12px; }
+		.choice .selected { border: 2px solid var(--capri); }
+		.form > div { margin-bottom: 12px; }
+		.two { display: grid; grid-template-columns: 120px 1fr; gap: 10px; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Adress och summering</h1>
+		<div class="steps"><span class="done">1. Varukorg</span><span class="done">2. Adress</span><span class="active">3. Summering</span><span>4. Klart</span></div>
+		<div class="cols layout">
+			<div class="form">
+				<h2>Leverans</h2>
+				<div class="choice"><div class="card selected"><b><i class="fas fa-truck"></i>&nbsp; Frakt</b><br><small>Inom Sverige</small></div><div class="card"><b><i class="fas fa-store"></i>&nbsp; Hämta själv</b><br><small>Välj lager</small></div></div>
+				<div><span class="label">Leveransadress</span><div class="field">Exempelgatan 1</div></div>
+				<div class="two"><div><span class="label">Postnummer</span><div class="field">123 45</div></div><div><span class="label">Ort</span><div class="field">Exempelstad</div></div></div>
+				<div><span class="label">Godsmärkning</span><div class="field">Kv. Eken, undercentral</div></div>
+				<div><span class="label">Er referens</span><div class="field">Anna Andersson</div></div>
+			</div>
+			<div class="card tint">
+				<h2>Din order</h2>
+				<div class="sum"><span>1 × Pump Delta 65-9/36</span><span>18 600 kr</span></div>
+				<div class="sum"><span>1 × Frekvensomformare</span><span>5 760 kr</span></div>
+				<div class="sum"><span>4 × Pump Core2 25U-6-180 P</span><span>6 860 kr</span></div>
+				<div class="sum"><span>4 × Avstängningsventil 2-pack</span><span>1 344 kr</span></div>
+				<div class="sum" style="border-top: 1px solid var(--line);"><span>Frakt</span><span>650 kr</span></div>
+				<div class="sum total"><span>Totalt</span><span>33 214 kr</span></div>
+				<div class="sum"><span>Betalning</span><b>Faktura</b></div>
+				<span class="btn full" style="margin-top: 10px;">Skicka order</span>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Säljarportal: Offertförfrågningar</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<script src="mock.js"></script>
+	<style>table { margin: 14px 0 22px; } .mail { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; } .mail > i { font-size: 24px; color: var(--prussian); }</style>
+</head>
+<body data-portal="seller" data-nav="Offerter">
+	<main>
+		<div class="row between"><h1>Offerter</h1><div class="tabs"><span class="active">Alla</span><span>Nya (2)</span><span>Pågående</span><span>Skickade</span></div></div>
+		<table>
+			<thead><tr><th>Offert</th><th>Datum</th><th>Kund</th><th>Orsak</th><th>Status</th><th class="num">Värde</th><th></th></tr></thead>
+			<tbody>
+				<tr><td><b>OFF-2041</b></td><td>2026-12-01</td><td>Exempel VVS AB</td><td>Begärd av kunden</td><td><span class="tag">Ny</span></td><td class="num">Pris saknas</td><td class="num"><span class="link">Visa</span></td></tr>
+				<tr><td><b>OFF-2040</b></td><td>2026-12-01</td><td>Exempel Fastigheter AB</td><td>Över 100 000 kr</td><td><span class="tag">Ny</span></td><td class="num">138 000 kr</td><td class="num"><span class="link">Visa</span></td></tr>
+				<tr><td><b>OFF-2036</b></td><td>2026-11-27</td><td>Exempel Energi AB</td><td>Begärd av kunden</td><td><span class="tag">Pågående</span></td><td class="num">42 300 kr</td><td class="num"><span class="link">Visa</span></td></tr>
+				<tr><td><b>OFF-2029</b></td><td>2026-11-24</td><td>Exempel VVS AB</td><td>Begärd av kunden</td><td><span class="tag">Skickad</span></td><td class="num">27 450 kr</td><td class="num"><span class="link">Visa</span></td></tr>
+			</tbody>
+		</table>
+		<h2 style="margin-bottom: 10px;">Mejl till säljaren</h2>
+		<div class="card tint mail">
+			<i class="fas fa-envelope"></i>
+			<div><b>Ny offertförfrågan OFF-2041 från Exempel VVS AB</b><br><small>3 artiklar, varav 1 offertartikel</small></div>
+			<span class="btn">Öppna förfrågan</span>
+		</div>
+	</main>
+</body>
+</html>

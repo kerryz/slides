@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Säljarportal: Produkter</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<script src="mock.js"></script>
+	<style>
+		.layout { grid-template-columns: 190px 1fr; }
+		.filter p { padding: 6px 0; }
+		.filter h3 { margin: 16px 0 4px; }
+		.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+		.product { display: flex; flex-direction: column; gap: 4px; height: 244px; padding: 10px 12px; }
+		.product img { width: 100%; height: 82px; }
+		.product .row { margin-top: auto; }
+		.product s { font-size: 13px; }
+		/* Seller: smaller image to make room for stock per warehouse */
+		.product { gap: 3px; }
+		.product img { height: 50px; }
+		.saldo { display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; padding: 4px 8px; background: var(--light); font-size: 13px; line-height: 1.45; }
+		.saldo span { display: flex; justify-content: space-between; }
+		.customer { padding: 6px 12px; }
+	</style>
+</head>
+<body data-portal="seller" data-nav="Produkter">
+	<main class="cols layout">
+		<div class="filter">
+			<h2>Kategorier</h2>
+			<p>Vattenrening</p><p>Geoenergi</p><p><b>Cirkulation</b></p><p>Värmereglering</p><p>V/A</p><p>Vattenförsörjning</p>
+			<h3>Lagerstatus</h3>
+			<p><i class="far fa-square"></i>&nbsp; I lager</p><p><i class="far fa-square"></i>&nbsp; Få kvar</p><p><i class="far fa-square"></i>&nbsp; Beställningsvara</p>
+		</div>
+		<div>
+			<div class="row between"><h1>Cirkulationspumpar</h1><div class="field customer">Kund: <b>Exempel VVS AB</b> &nbsp;<i class="fas fa-chevron-down"></i></div></div>
+			<div class="grid">
+				<div class="card product"><img src="../img/products/core2.jpg" alt=""><small>2506180</small><h3>Core2 25U-6-180 P</h3><span class="stock in">I lager, totalt 86</span><div class="saldo"><span>Borås D <b>40</b></span><span>Borås P <b>12</b></span><span>Växjö <b>10</b></span><span>Stockholm <b>24</b></span></div><div class="row between"><div><small><s>2 450 kr</s> −30 %</small><div class="price">1 715 kr</div></div></div></div>
+				<div class="card product"><img src="../img/products/core2.jpg" alt=""><small>2508180</small><h3>Core2 25U-8-180 P</h3><span class="stock in">I lager, totalt 33</span><div class="saldo"><span>Borås D <b>18</b></span><span>Borås P <b>6</b></span><span>Växjö <b>0</b></span><span>Stockholm <b>9</b></span></div><div class="row between"><div><small><s>2 950 kr</s> −30 %</small><div class="price">2 065 kr</div></div></div></div>
+				<div class="card product"><img src="../img/products/core2.jpg" alt=""><small>3208180</small><h3>Core2 32U-8-180 P</h3><span class="stock few">Få kvar, totalt 3</span><div class="saldo"><span>Borås D <b>1</b></span><span>Borås P <b>0</b></span><span>Växjö <b>2</b></span><span>Stockholm <b>0</b></span></div><div class="row between"><div><small><s>3 200 kr</s> −30 %</small><div class="price">2 240 kr</div></div></div></div>
+				<div class="card product"><img src="../img/products/6307180.jpg" alt=""><small>6307180</small><h3>Delta 65-9/36</h3><span class="stock in">I lager, totalt 7</span><div class="saldo"><span>Borås D <b>3</b></span><span>Borås P <b>0</b></span><span>Växjö <b>2</b></span><span>Stockholm <b>2</b></span></div><div class="row between"><div><small><s>24 800 kr</s> −25 %</small><div class="price">18 600 kr</div></div></div></div>
+				<div class="card product"><img src="../img/products/6307280.jpg" alt=""><small>6307280</small><h3>Delta D65-12/40</h3><span class="stock order">Beställningsvara, totalt 0</span><div class="saldo"><span>Borås D <b>0</b></span><span>Borås P <b>0</b></span><span>Växjö <b>0</b></span><span>Stockholm <b>0</b></span></div><div class="row between"><div><small><s>46 000 kr</s> −25 %</small><div class="price">34 500 kr</div></div></div></div>
+				<div class="card product"><img src="../img/products/6306120.jpg" alt=""><small>6306120</small><h3>Delta 150-10/290</h3><span class="stock order">Beställningsvara, totalt 0</span><div class="saldo"><span>Borås D <b>0</b></span><span>Borås P <b>0</b></span><span>Växjö <b>0</b></span><span>Stockholm <b>0</b></span></div><div class="row between"><small>Pris via offert</small></div></div>
+			</div>
+		</div>
+	</main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+	<meta charset="UTF-8">
+	<title>Orderbekräftelse via mejl</title>
+	<link rel="stylesheet" href="mock.css">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<style>
+		body { background: var(--light); padding: 24px 110px; }
+		.mail { height: 672px; border: 1px solid var(--line); background: #fff; }
+		.meta { padding: 14px 32px; border-bottom: 1px solid var(--line); font-size: 14px; }
+		.content { padding: 22px 32px; }
+		.content .logo { width: 160px; margin-bottom: 18px; }
+		.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+		td, th { padding-top: 7px; padding-bottom: 7px; }
+		.company { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+	</style>
+</head>
+<body>
+	<div class="mail">
+		<div class="meta"><b>Från:</b> Debe &nbsp;&nbsp; <b>Till:</b> anna@exempelvvs.example<br><b>Ämne:</b> Orderbekräftelse WEB-10482</div>
+		<div class="content">
+			<img class="logo" src="../img/debe_logo.svg" alt="Debe">
+			<h1>Tack för din order!</h1>
+			<div class="facts"><div><span class="label">Webborder</span><b>WEB-10482</b></div><div><span class="label">Leveransadress</span><b>Exempelgatan 1<br>123 45 Exempelstad</b></div><div><span class="label">Godsmärkning</span><b>Kv. Eken, undercentral</b></div></div>
+			<table>
+				<thead><tr><th>Artikel</th><th class="num">Antal</th><th class="num">Summa</th></tr></thead>
+				<tbody>
+					<tr><td>6307180 Pump Delta 65-9/36</td><td class="num">1</td><td class="num">18 600 kr</td></tr>
+					<tr><td>6298020 Frekvensomformare 0,37–1,1 kW</td><td class="num">1</td><td class="num">5 760 kr</td></tr>
+					<tr><td>2506180 Pump Core2 25U-6-180 P</td><td class="num">4</td><td class="num">6 860 kr</td></tr>
+					<tr><td>6300150 Avstängningsventil 2-pack, DN25</td><td class="num">4</td><td class="num">1 344 kr</td></tr>
+					<tr><td>Frakt</td><td></td><td class="num">650 kr</td></tr>
+				</tbody>
+			</table>
+			<div class="sum total"><span>Totalt</span><span>33 214 kr</span></div>
+			<div class="company"><b>Debe</b> &nbsp;Västbergavägen 41, 126 30 Hägersten &nbsp;|&nbsp; 08-628 11 85 &nbsp;|&nbsp; info@debe.se</div>
+		</div>
+	</div>
+</body>
+</html>
